@@ -5,7 +5,7 @@ without supported slicing; their geometry preserves access to the edge band.
 """
 from shapely.geometry import box
 from . import params as p
-from .geometry import solid_from_plan
+from .geometry import solid_from_plan, wall_label
 
 def make_band(variant):
     half=p.BLOCK_MM/2
@@ -34,4 +34,5 @@ def make_band(variant):
             result=result.fuse(roof,post,outer_post)
     # Roofs on bed; supports touch the plug's upper surface, leaving its
     # wood-contact face facing up and the gripping socket walls vertical.
-    return result.mirror(__import__('build123d').Plane.XY).translate((0,0,lift+p.ARCH_CLEAR_MM+w))
+    result = result.mirror(__import__('build123d').Plane.XY).translate((0,0,lift+p.ARCH_CLEAR_MM+w))
+    return wall_label(result, 'BAND '+variant, outer, lift+p.ARCH_CLEAR_MM+w-p.COLLAR_HEIGHT_MM/2, height=2.8)

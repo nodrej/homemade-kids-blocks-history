@@ -1,3 +1,49 @@
-dots-11.stl: 4296 triangles, material PLA (overhang limit 45 deg from vertical, bridge 20 mm)
+dots-11.stl: 10088 triangles, material PLA (overhang limit 45 deg from vertical, bridge 20 mm)
  #    score fail warn  overhang  bridges     bed height  down (model coords)   Orca rotate X/Y/Z
- 1   -152.5    0    0        0        0    2450    7.2  [0, 0, -1]             [0.0, -0.0, 0.0]  <- as modelled
+ 1   2073.4    0   44       26        0    2434    7.2  [0, 0, -1]             [0.0, -0.0, 0.0]  <- as modelled
+
+as modelled:
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (1 mm2) at z=0.2
+  WARN overhang   slope 82 deg from vertical (limit 45) (1 mm2) at z=5.7
+  WARN overhang   slope 82 deg from vertical (limit 45) (1 mm2) at z=5.7
+  WARN overhang   slope 84 deg from vertical (limit 45) (1 mm2) at z=3.1
+  WARN overhang   slope 76 deg from vertical (limit 45) (1 mm2) at z=3.9

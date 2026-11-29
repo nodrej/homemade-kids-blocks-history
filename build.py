@@ -60,7 +60,9 @@ def main():
     for module in (letters,numbers,dots):
         for id,cuts,bridges in module.designs():
             if args.only and args.only!=id: continue
-            model=make_cap(cuts)
+            label = id.split('-',1)[1]
+            if id.startswith('dots-'): label = str(int(label))+' dots'
+            model=make_cap(cuts,label)
             assert len(model.solids())==1, id
             assert model.is_valid, id
             b.export_stl(model,ROOT/'out/stl'/f'{id}.stl',tolerance=.025,angular_tolerance=.1)
