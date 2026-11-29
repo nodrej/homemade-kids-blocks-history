@@ -1,7 +1,7 @@
 # Block paint stencils
 
-107 reusable parts for 50.8 mm wooden blocks: 26 uppercase, 26 lowercase,
-26 numbers, 26 counting-dot caps, band masks A/B, and a fit ring.
+107 STL exports for 49.2 mm wooden blocks: 26 uppercase, 26 lowercase,
+26 numbers, 26 counting-dot caps, band masks A/B, and a six-part fit plate.
 Decisions live in `docs/DESIGN.md`. Animal/food SVG inputs are reserved in
 `art/`; no unapproved silhouettes are included.
 
@@ -26,36 +26,52 @@ Files:
 - `out/preview/<id>.png`: top-down **painting-side** view. Blue is plastic,
   white is the paint opening; gold marks the raised band arches. Cap STLs are
   mirrored so letters read correctly after flipping onto the wood.
-- `out/preview/contact-sheet.png`: all 107 parts.
+- `out/preview/contact-sheet.png`: all 107 designs; dot rows are also in
+  `out/preview/dot-contact-sheet.png`.
 - `out/manifest.json`, `out/checks/`: dimensional, mesh, orientation and actual
   slicing evidence. `orca/check_parts.py` and `orca/slice_parts.py` rerun the
-  full print checks; every cap/ring slice has no support, bridge or overhang paths.
+  full print checks; cap slices have no support, bridge or overhang paths.
 - `orca/fit-test.3mf`: editable AD5X / PLA project; this is not the printer file.
-- `orca/fit-test.gcode.3mf`: untouched Orca GUI native export, with its native
+- `orca/fit-test.gcode.3mf`: untouched Orca GUI native export, with its updated native
   thumbnails and estimates. Do not hand-edit or repackage it.
 - `orca/ad5x-fit-settings.json`: sanitized AD5X PLA settings, no connection data.
 
-Print the fit ring first, flat as supplied, PLA and 0.4 mm nozzle. Its square
-inside is 51.3 mm with the default dimensions. Check the actual painted blocks,
-including both axes and rounded corners, before printing the full collection.
-Adjust `CLEARANCE_MM` in CAD if needed, without scaling the slicer model.
-Caps print with the flat plate on the bed and the socket upward; flip around
-the Y axis onto the wood. Their wood-contact face is the inside of the socket.
-For the full cap collection use 0.16 mm layers, three walls, and 40 mm/s outer
-walls. The supplied fit-ring package uses the shared fit preset's 120 mm/s outer
-walls (native estimate **3 min 51 sec, 1.20 g**); its editable project matches
-that package. Keep the PLA preset's
-215 °C first layer / 210 °C remaining layers and 60 °C textured PEI bed.
+Print the **five fit collars** first, flat as supplied, PLA and 0.4 mm nozzle.
+Each is 4 mm tall with 1.2 mm walls; its tab is embossed with the per-side
+clearance (0.2, 0.3, 0.4, 0.5 or 0.6 mm). Inner sizes are 49.6, 49.8, 50.0,
+50.2 and 50.4 mm. Try fully dried **white-painted** blocks in both axes before
+printing the collection. The default cap clearance remains 0.35 mm per side,
+so the cap socket is 49.9 mm. Tune that parameter from the fit trial, without
+scaling models in the slicer. The separate 30 mm strip tests flat stencil webs
+of 0.8/1.0/1.2/1.6 mm across slots; labels identify each width.
+
+The fit package estimate is **24 min 2 sec, 8.43 g**. It uses 0.16 mm layers,
+three walls, 215 °C first layer / 210 °C subsequent layers and a 60 °C bed.
+No supports are needed. Small internal-bridge paths close the sparse infill
+under tab top surfaces. Caps print with the plate on the bed, socket upward;
+flip around Y to paint. The wood-contact face is inside the socket. For caps,
+use 40 mm/s outer walls; the fit coupon uses the shared fit preset's 120 mm/s.
+
+All capitals use one font scale, constrained by W and the total lowercase
+ascender/descender envelope. Flat cap height is about 27.5 mm; aiming for
+32 mm would overrun the 40 mm design area. Lowercase uses that same scale
+and one shared baseline. Numbers use one shared scale across 1–26, sized to
+the widest two-digit label. Andika's rounded overshoots and terminal heights
+are preserved: flat cap groups agree within 0.3 mm, and the full alphabets
+(excluding Q/J tails) and digits use the owner's 1.2 mm outline tolerance.
+Counting groups occupy centered 1x1/2x1/2x2/3x2 grids. Remainders occupy the
+next cell in reading order; edge-to-edge group gaps are at least 2.5 times
+the nearest dot gap.
 
 Band masks print arch-roofs down, as supplied. **Enable normal supports from
 the bed** under the center plug and collar spans, with 0.16 mm top gap and
 three interface layers. This supports the hidden surfaces while keeping the
 wood-contact face upward and flat. Remove supports before use. The actual
-band slices have about 3.3% bridge extrusion at the supported interface and
+band slices have about 3.1% bridge extrusion at the supported interface and
 under 1% overhang walls near support gaps. They need a trial print and support
-removal check. The caps and fit ring need no supports.
+removal check. The caps and fit collars need no supports.
 
-The masks cover a 47.8 mm center, with arch undersides 2.4 mm above the wood;
+The masks cover a 46.2 mm center, with arch undersides 2.4 mm above the wood;
 the collar begins 3 mm down the sides. Dab the band with A, let it dry, then
 use B to cover the small spots hidden by A's arches. A/B arch positions do
 not overlap. Paint adjacent faces to finish the full edge wrap.

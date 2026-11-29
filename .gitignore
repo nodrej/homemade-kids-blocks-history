@@ -12,3 +12,7 @@ out/checks/fit-gui.png
 out/checks/orca-gui.log
 out/checks/gui.png
 out/preview/Metadata/
+
+# Tool execution logs and development transcripts are local only.
+*.log
+out/checks/repair-development.txt

@@ -21,26 +21,51 @@ def centered(shape):
     x0,y0,x1,y1 = shape.bounds
     return affinity.translate(shape, -(x0+x1)/2, -(y0+y1)/2)
 
-def text_outline(text):
-    # Explicit extra inter-character space avoids fragile webs in two-digit labels.
+def raw_text(text):
+    """Unscaled font outlines retain the font's common baseline."""
     pieces, x = [], 0
     for char in text:
-        path = TextPath((0,0), char, size=30, prop=FontProperties(fname=str(FONT)))
-        outers,holes = [],[]
+        path = TextPath((0, 0), char, size=30, prop=FontProperties(fname=str(FONT)))
+        outers, holes = [], []
         for contour in path.to_polygons():
-            poly=Polygon(contour)
-            # FreeType uses clockwise filled contours; overlapping component
-            # strokes (e.g. K) must be UNIONED, never XORed.
+            poly = Polygon(contour)
             (holes if poly.exterior.is_ccw else outers).append(poly.buffer(0))
-        shape=unary_union(outers).difference(unary_union(holes))
-        shape = centered(shape)
-        width = shape.bounds[2]-shape.bounds[0]
-        pieces.append(affinity.translate(shape, x+width/2, 0))
-        x += width + 2.4
-    shape = unary_union(pieces)
-    x0,y0,x1,y1 = shape.bounds
-    scale = min((p.DESIGN_MM-2)/(x1-x0), (p.DESIGN_MM-2)/(y1-y0))
-    return centered(affinity.scale(shape, scale, scale, origin=(0,0)))
+        shape = unary_union(outers).difference(unary_union(holes))
+        x0, _, x1, _ = shape.bounds
+        pieces.append(affinity.translate(shape, x-x0, 0))
+        x += x1-x0 + 2.4
+    return unary_union(pieces)
+
+
+from functools import lru_cache
+import string
+
+@lru_cache(maxsize=1)
+def font_metrics():
+    upper = [raw_text(c) for c in string.ascii_uppercase]
+    lower = [raw_text(c) for c in string.ascii_lowercase]
+    cap = raw_text('H').bounds[3]
+    scale = min(32/cap, (p.DESIGN_MM-2)/max(g.bounds[2]-g.bounds[0] for g in upper))
+    # One baseline per alphabet, including Q/J tails and all lower descenders.
+    def midpoint(glyphs):
+        return (min(g.bounds[1] for g in glyphs)+max(g.bounds[3] for g in glyphs))/2
+    # Andika j's dot plus the deepest descender span slightly more than W's
+    # width; constrain the common font size to preserve every lower glyph.
+    scale = min(scale, (p.DESIGN_MM-0.2)/(max(g.bounds[3] for g in lower)-min(g.bounds[1] for g in lower)))
+    digits = [raw_text(str(n)) for n in range(1, 27)]
+    digit_scale = min(scale, (p.DESIGN_MM-2)/max(g.bounds[2]-g.bounds[0] for g in digits))
+    return scale, midpoint(upper), midpoint(lower), digit_scale, midpoint(digits)
+
+
+def text_outline(text):
+    scale, upper_mid, lower_mid, digit_scale, digit_mid = font_metrics()
+    mid = lower_mid if text.islower() else upper_mid
+    if text.isdigit():
+        scale, mid = digit_scale, digit_mid
+    shape = raw_text(text)
+    x0, _, x1, _ = shape.bounds
+    shape = affinity.translate(shape, -(x0+x1)/2, -mid)
+    return affinity.scale(shape, scale, scale, origin=(0,0))
 
 def stencil_text(text):
     shape = text_outline(text)

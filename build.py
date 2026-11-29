@@ -8,7 +8,7 @@ from cad import params as p
 from cad import letters,numbers,dots
 from cad.geometry import polygons,make_cap,cap_plan,measure_plan
 from cad.band_mask import make_band
-from cad.fit_test import make_fit
+from cad.fit_test import make_fit, fit_parts
 
 ROOT=Path(__file__).resolve().parent
 
@@ -25,9 +25,17 @@ def preview(id,cuts=None):
         inner=(p.BLOCK_MM+2*p.CLEARANCE_MM)/2
         d.rectangle([200-inner*scale,200-inner*scale,200+inner*scale,200+inner*scale],outline='#243e4e',width=2)
     elif id=='fit-test':
-        inner=(p.BLOCK_MM+2*p.CLEARANCE_MM)/2; outer=inner+p.WALL_MM
-        d.rectangle([200-outer*scale,200-outer*scale,200+outer*scale,200+outer*scale],fill='#597f90')
-        d.rectangle([200-inner*scale,200-inner*scale,200+inner*scale,200+inner*scale],fill='white')
+        # Top projection of actual arranged CAD, including embossed labels.
+        scale=2.0
+        for part in fit_parts():
+            for face in part.faces():
+                if face.normal_at().Z < 0.99: continue
+                # Face tessellation preserves holes and counter shapes.
+                vertices, triangles = face.tessellate(0.05)
+                for tri in triangles:
+                    d.polygon(xy([(vertices[j].X, vertices[j].Y) for j in tri]),
+                              fill='#253d4b' if face.center().Z>4.1 else '#597f90')
+
     else:
         half=p.BLOCK_MM/2; plug=half-p.BAND_MM; outer=half+p.CLEARANCE_MM+p.WALL_MM
         d.rectangle([200-outer*scale,200-outer*scale,200+outer*scale,200+outer*scale],fill='#597f90')
@@ -63,9 +71,9 @@ def main():
             print(id,flush=True)
     for id,fn in [('band-A',lambda:make_band('A')),('band-B',lambda:make_band('B')),('fit-test',make_fit)]:
         if args.only and args.only!=id: continue
-        model=fn(); assert len(model.solids())==1,id; assert model.is_valid,id
+        model=fn(); assert len(model.solids())==(6 if id=='fit-test' else 1),id; assert model.is_valid,id
         b.export_stl(model,ROOT/'out/stl'/f'{id}.stl',tolerance=.025,angular_tolerance=.1)
-        preview(id); manifest[id]={'solids':1,'volume_mm3':model.volume}
+        preview(id); manifest[id]={'solids':len(model.solids()),'volume_mm3':model.volume}
         print(id,flush=True)
     if not args.only:
         (ROOT/'out/manifest.json').write_text(json.dumps(manifest,indent=2))
@@ -73,6 +81,11 @@ def main():
         cols=9; sheet=Image.new('RGB',(cols*160,((len(tiles)+cols-1)//cols)*172),'#ece8df')
         for i,tile in enumerate(tiles):sheet.paste(tile,((i%cols)*160,(i//cols)*172))
         sheet.save(ROOT/'out/preview/contact-sheet.png')
+        dot_sheet=Image.new('RGB',(9*160,3*172),'#ece8df')
+        for i in range(26):
+            tile=Image.open(ROOT/'out/preview'/f'dots-{i+1:02}.png').resize((160,172))
+            dot_sheet.paste(tile,((i%9)*160,(i//9)*172))
+        dot_sheet.save(ROOT/'out/preview/dot-contact-sheet.png')
         from orca.prepare_fit import main as prepare_fit
         prepare_fit()
 

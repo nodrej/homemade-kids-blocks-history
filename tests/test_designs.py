@@ -38,7 +38,7 @@ def test_exported_mesh_is_one_closed_solid(path):
     assert mesh.is_watertight
     assert mesh.is_winding_consistent
     assert mesh.volume>0
-    assert len(mesh.split())==1
+    assert len(mesh.split())==(6 if path.stem=='fit-test' else 1)
     assert abs(mesh.bounds[0,2])<1e-5
 
 @pytest.mark.parametrize('id,cuts,bridges',list(dots.designs()),ids=[x[0] for x in dots.designs()])
@@ -58,7 +58,8 @@ def test_cap_socket_measured_from_cad():
     assert sizes[1]==pytest.approx(p.BLOCK_MM+2*p.CLEARANCE_MM+2*p.WALL_MM)
 
 def test_band_masks_and_fit_valid():
-    for model in (make_fit(),make_band('A'),make_band('B')):
+    assert make_fit().is_valid and len(make_fit().solids())==6
+    for model in (make_band('A'),make_band('B')):
         assert model.is_valid and len(model.solids())==1
     assert p.ARCH_CLEAR_MM>=2
     assert p.COLLAR_DROP_MM==3

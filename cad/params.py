@@ -1,6 +1,6 @@
 """All dimensions in mm. Clearance is PER SIDE. Rebuild after editing."""
-BLOCK_MM = 50.8
-CLEARANCE_MM = 0.25
+BLOCK_MM = 49.2
+CLEARANCE_MM = 0.35
 BAND_MM = 1.5
 MIN_WEB_MM = 1.0
 BRIDGE_MM = 1.6
