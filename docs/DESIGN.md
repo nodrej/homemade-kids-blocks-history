@@ -3,8 +3,8 @@
 Owner decisions from 2026-11-29. Change this file when a decision changes.
 
 ## The blocks
-- 84 blank wooden cubes, nominally 2" (50.8 mm). Real size varies, so everything is driven by one
-  parameter `BLOCK_MM` and a fit test decides the clearance.
+- 84 blank wooden cubes, sold as 2" but measured by the owner at 1 15/16" (**49.2 mm**). Everything
+  is driven by one parameter `BLOCK_MM` and a fit test (on a white-painted block) decides the clearance.
 - 78 get painted: 3 sets of 26 (A to Z), one set per kid. 6 spares for mistakes and test painting.
 - Paint: white acrylic everywhere first, then colored details.
 
@@ -17,6 +17,38 @@ Owner decisions from 2026-11-29. Change this file when a decision changes.
 | 4 | n dots, grouped in fives like dice "five" patterns so they can be counted |
 | 5 | Animal starting with L (silhouette) |
 | 6 | Food starting with L (silhouette) |
+
+## Word list (owner-approved 2026-11-29)
+| | Animal | Food |
+|---|---|---|
+| A | Alligator | Apple |
+| B | Bear | Banana |
+| C | Cat | Carrot |
+| D | Dog | Donut |
+| E | Elephant | Egg |
+| F | Fox | Fish |
+| G | Goose | Grapes |
+| H | Hippo | Hamburger |
+| I | Iguana | Ice cream cone |
+| J | Jellyfish | Juice box |
+| K | Kangaroo | Kiwi |
+| L | Lion | Lemon |
+| M | Monkey | Muffin |
+| N | Narwhal | Noodles (bowl) |
+| O | Octopus | Olive |
+| P | Platypus | Potato |
+| Q | Quail | Quesadilla |
+| R | Raccoon | Raspberry |
+| S | Snake | Strawberry |
+| T | Turtle | Tomato |
+| U | Umbrellabird | Upside-down cake |
+| V | Vole | Veggies (broccoli) |
+| W | Whale | Watermelon slice |
+| X | X-ray fish | Twix (candy bar, "ends in x"; plain bar shape, no logo) |
+| Y | Yak | Yogurt |
+| Z | Zebra | Zucchini |
+
+Silhouettes must read from the outline alone at ~40 mm (one solid color, bridges allowed).
 
 ## Colors
 - One color per kid. Every block in a kid's set uses that kid's color for the band and all designs,
