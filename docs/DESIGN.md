@@ -15,8 +15,8 @@ Owner decisions from 2026-11-29. Change this file when a decision changes.
 | 2 | Lowercase letter |
 | 3 | Number n (A=1 ... Z=26) |
 | 4 | n dots, grouped in fives like dice "five" patterns so they can be counted |
-| 5 | Animal starting with L (silhouette) |
-| 6 | Food starting with L (silhouette) |
+| 5 | Animal starting with L (painted freehand) |
+| 6 | Food starting with L (painted freehand) |
 
 ## Word list (owner-approved 2026-11-29)
 | | Animal | Food |
@@ -48,7 +48,8 @@ Owner decisions from 2026-11-29. Change this file when a decision changes.
 | Y | Yak | Yogurt |
 | Z | Zebra | Zucchini |
 
-Silhouettes must read from the outline alone at ~40 mm (one solid color, bridges allowed).
+Owner decision 2026-11-29: animals and food are painted **freehand**, not stenciled. The drawings in
+`art/` (second draft) stay in the repo as optional reference only.
 
 ## Colors
 - One color per kid. Every block in a kid's set uses that kid's color for the band and all designs,
@@ -61,6 +62,7 @@ Silhouettes must read from the outline alone at ~40 mm (one solid color, bridges
 - Order: whole block white, let it dry, then the bands, then the face designs.
 
 ## Stencils (3D printed)
+- Stencil set: 26 uppercase, 26 lowercase, numbers 1-26, dots 1-26, band masks A and B (106 parts).
 - **Cap stencils:** each stencil is a thin plate with a short skirt that slips over the block, so the
   design lands centered and square with no measuring or tape. A stencil is reused for all 3 sets.
 - **Letters and numbers with holes** (A B D O P Q R a b d e g o p q 0 4 6 8 9, etc.) use a
