@@ -43,9 +43,9 @@ def test_thin_plastic_bridge_is_rejected():
 
 
 @pytest.mark.parametrize('id,count,area',[
-    ('upper-A',2,202.3829922520),
-    ('upper-B',3,237.6038513284),
-    ('number-12',2,309.4004767480),
+    ('upper-A',2,267.1488960941),
+    ('upper-B',2,330.3029165600),
+    ('number-12',2,306.5750348182),
 ])
 def test_handwritten_export_references(id,count,area):
     mesh=trimesh.load_mesh(ROOT/'out/stl'/f'{id}.stl')

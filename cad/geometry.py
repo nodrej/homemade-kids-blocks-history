@@ -10,7 +10,7 @@ import build123d as b
 from . import params as p
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT = ROOT / 'fonts/Andika-Regular.ttf'
+FONT = ROOT / 'fonts/Fredoka-SemiBold.ttf'  # owner pick 2026-11-29
 
 def polygons(shape):
     if shape.is_empty:
@@ -21,14 +21,14 @@ def centered(shape):
     x0,y0,x1,y1 = shape.bounds
     return affinity.translate(shape, -(x0+x1)/2, -(y0+y1)/2)
 
-def raw_text(text):
+def raw_text(text, font=None):
     """Unscaled font outlines retain the font's common baseline."""
     pieces, x = [], 0
     for char in text:
         if char.isspace():
             x += 2.4
             continue
-        path = TextPath((0, 0), char, size=30, prop=FontProperties(fname=str(FONT)))
+        path = TextPath((0, 0), char, size=30, prop=FontProperties(fname=str(font or FONT)))
         outers, holes = [], []
         for contour in path.to_polygons():
             poly = Polygon(contour)

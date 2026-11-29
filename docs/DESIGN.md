@@ -55,8 +55,9 @@ Silhouettes must read from the outline alone at ~40 mm (one solid color, bridges
   so the three sets never get mixed up.
 
 ## Edge band
-- The outer ~1.5 mm of every face is painted in the kid's color (range 1-2 mm, parameter `BAND_MM`).
-  The band wraps around each of the 12 cube edges. The face inside the band stays white.
+- The outer **1/5" (5.08 mm)** of every face is painted in the kid's color (owner 2026-11-29,
+  parameter `BAND_MM`). The band wraps around each of the 12 cube edges. The face inside the band
+  (about 39 mm square) stays white; designs use a 35 mm area (`DESIGN_MM`) so a white margin remains.
 - Order: whole block white, let it dry, then the bands, then the face designs.
 
 ## Stencils (3D printed)
@@ -65,6 +66,9 @@ Silhouettes must read from the outline alone at ~40 mm (one solid color, bridges
 - **Letters and numbers with holes** (A B D O P Q R a b d e g o p q 0 4 6 8 9, etc.) use a
   stencil font: thin bridges hold the middle pieces, which leaves small gaps the owner accepts
   (touch up by hand if wanted).
+- Fit: `CLEARANCE_MM` = 0.8 per side (owner fit test 2026-11-29: the 0.6 ring was snug on bare
+  blocks; extra room for the white coat and band paint). Bridges stay 1.6 mm (owner: sturdier is
+  better; the gaps get painted over by hand after the stencil comes off).
 - Kid-friendly letterforms: single-story "a" and "g" (school print style).
 - **Band mask:** covers the center of the face and leaves the outer band (plus the top strip of
   the side faces) open so the paint wraps the edge.

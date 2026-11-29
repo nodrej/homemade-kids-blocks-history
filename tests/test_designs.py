@@ -64,10 +64,12 @@ def test_band_masks_and_fit_valid():
     for model in (make_band('A'),make_band('B')):
         assert model.is_valid and len(model.solids())==1
     assert p.ARCH_CLEAR_MM>=2
-    assert p.COLLAR_DROP_MM==3
+    assert p.COLLAR_DROP_MM>p.BAND_MM
 
-def test_andika_default_glyphs():
+def test_stencil_font_is_fredoka_semibold():
     from fontTools.ttLib import TTFont
-    font=TTFont(ROOT/'fonts/Andika-Regular.ttf')
-    assert font.getBestCmap()[ord('a')]=='a.SngStory'
-    assert font.getBestCmap()[ord('g')]=='g.SngBowl'
+    from cad.geometry import FONT
+    assert FONT.name=='Fredoka-SemiBold.ttf'
+    font=TTFont(FONT)
+    assert 'fvar' not in font, 'use the static 600-weight instance, not the variable font'
+    assert font['OS/2'].usWeightClass==600

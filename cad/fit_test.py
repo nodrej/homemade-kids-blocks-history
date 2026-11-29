@@ -3,15 +3,19 @@ import build123d as b
 from shapely.geometry import box
 from shapely import affinity
 from . import params as p
-from .geometry import solid_from_plan, raw_text
+from .geometry import solid_from_plan, raw_text, ROOT
 
 CLEARANCES = (0.2, 0.3, 0.4, 0.5, 0.6)
 BRIDGE_WIDTHS = (0.8, 1.0, 1.2, 1.6)
 COLLAR_H = 4.0
 COLLAR_WALL = 1.2
 
+# The fit test was printed with Andika labels on 2026-11-29; keep them so the
+# printed package stays a valid record after the stencil font changed.
+FIT_LABEL_FONT = ROOT / 'fonts/Andika-Regular.ttf'
+
 def label(text, x, y):
-    shape = raw_text(text)
+    shape = raw_text(text, FIT_LABEL_FONT)
     x0,y0,x1,y1 = shape.bounds
     shape = affinity.scale(shape, 4/(y1-y0), 4/(y1-y0), origin=(0,0))
     x0,y0,x1,y1 = shape.bounds
