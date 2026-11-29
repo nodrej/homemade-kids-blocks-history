@@ -1,0 +1,2 @@
+plate 1: 0 h 24 min, 8 g
+  ok   bridges inside      1.27% of the filament

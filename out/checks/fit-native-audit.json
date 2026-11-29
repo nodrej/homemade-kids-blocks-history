@@ -1,0 +1,20 @@
+{
+  "package_sha256": "03387c6f59e998b21c4103a989aacfa8cbf680bd6de683e8e98842ba38438729",
+  "source_stl_sha256": "4889a998d2f45ba833331c210d3c4d3413aef80174042aa0e10dd8889f916eea",
+  "gcode_md5": "b9ff90c004acb8c1770fa9410e20783a",
+  "seconds": 231,
+  "grams": 1.2,
+  "tool_ids": [
+    "0"
+  ],
+  "physical_slot_intent": 1,
+  "physical_slot_verified": false,
+  "extrusion_mm_by_type": {
+    "Custom": 20.0,
+    "Inner wall": 176.24636000000004,
+    "Outer wall": 271.56729000000047,
+    "Top surface": 15.08791000000001
+  },
+  "native_export_untouched": true,
+  "printer_import_tested": false
+}

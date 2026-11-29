@@ -1,0 +1,43 @@
+{
+  "package_sha256": "9c31dc951ba68b8fb974318641fe6c9e21cc3eabdf5131ab6b3a810cd8831de0",
+  "source_stl_sha256": "8e2fcf5bacfd052848670f6a089e4cd15773d0e4ee7f3af7d131123022ed0525",
+  "gcode_md5": "5a14e469e191b2cc29b11a9068a56038",
+  "seconds": 1442,
+  "grams": 8.43,
+  "tools": [
+    0
+  ],
+  "physical_slot_intended": 1,
+  "physical_slot_verified": false,
+  "internal_bridge_endpoint_counts": {
+    "collar-0.2-label-tab": 68,
+    "collar-0.3-label-tab": 64,
+    "collar-0.4-label-tab": 65,
+    "collar-0.6-label-tab": 61,
+    "collar-0.5-label-tab": 68
+  },
+  "model_extrusion_bounds_mm": [
+    [
+      23.96,
+      44.41,
+      0.2
+    ],
+    [
+      196.04,
+      175.59,
+      4.52
+    ]
+  ],
+  "line_extrusion_mm": {
+    "Custom": 20.0,
+    "Inner wall": 1278.320560000005,
+    "Outer wall": 2217.677750000048,
+    "Bottom surface": 51.60976000000006,
+    "Gap infill": 10.01413,
+    "Internal solid infill": 367.9835500000003,
+    "Sparse infill": 242.71677999999994,
+    "Top surface": 91.64523000000011,
+    "Internal Bridge": 55.08879000000011
+  },
+  "printer_import_tested": false
+}

@@ -1,0 +1,3 @@
+fit-test.stl: 4720 triangles, material PLA (overhang limit 45 deg from vertical, bridge 20 mm)
+ #    score fail warn  overhang  bridges     bed height  down (model coords)   Orca rotate X/Y/Z
+ 1   -151.7    0    0        0        0    2206    4.6  [0, 0, -1]             [0.0, -0.0, 0.0]  <- as modelled
