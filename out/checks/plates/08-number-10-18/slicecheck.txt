@@ -1,0 +1,2 @@
+plate 1: 2 h 36 min, 55 g
+  ok   overhang walls      0.07% of the filament

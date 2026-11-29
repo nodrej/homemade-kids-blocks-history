@@ -1,0 +1,88 @@
+{
+  "name": "09-number-19-26",
+  "seconds": 8554,
+  "grams": 48.09,
+  "extrusion_percent": {
+    "Custom": 0.10103,
+    "Skirt": 0.14378,
+    "Inner wall": 24.77671,
+    "Outer wall": 28.83209,
+    "Bottom surface": 7.04173,
+    "Gap infill": 1.1848,
+    "Internal solid infill": 30.08575,
+    "Top surface": 7.69869,
+    "Overhang wall": 0.13541
+  },
+  "per_object_special_paths": {
+    "1": {
+      "Overhang wall": {
+        "segments": 7,
+        "z_min": 3.4,
+        "z_max": 6.28
+      }
+    },
+    "2": {
+      "Overhang wall": {
+        "segments": 6,
+        "z_min": 3.56,
+        "z_max": 6.28
+      }
+    },
+    "3": {
+      "Overhang wall": {
+        "segments": 8,
+        "z_min": 3.56,
+        "z_max": 6.28
+      }
+    },
+    "4": {
+      "Overhang wall": {
+        "segments": 10,
+        "z_min": 3.56,
+        "z_max": 6.28
+      }
+    },
+    "5": {
+      "Overhang wall": {
+        "segments": 10,
+        "z_min": 3.4,
+        "z_max": 6.28
+      }
+    },
+    "6": {
+      "Overhang wall": {
+        "segments": 8,
+        "z_min": 3.56,
+        "z_max": 6.28
+      }
+    },
+    "7": {
+      "Overhang wall": {
+        "segments": 8,
+        "z_min": 3.56,
+        "z_max": 6.28
+      }
+    },
+    "8": {
+      "Overhang wall": {
+        "segments": 8,
+        "z_min": 3.56,
+        "z_max": 6.28
+      }
+    }
+  },
+  "extrusion_bounds_mm": [
+    [
+      15.521,
+      15.521,
+      0.2
+    ],
+    [
+      204.479,
+      204.479,
+      7.24
+    ]
+  ],
+  "slicecheck_returncode": 0,
+  "source_project_sha256": "656c6dd3f486c7e16c36095055fc43bf13db7823d7569692d57963718a3874ab"
+}
