@@ -1,0 +1,7 @@
+PLA for fit: parts that slot, snap or press together: accuracy first
+  nozzle 200-220 C, bed 55-65 C, fan 80-100%, enclosure: no (door open is fine), warp: low
+  safe up to about 55 C; dry: rarely needed
+  good for: decor, prototypes, fit tests, indoor parts; avoid: hot cars, sun, outdoors, parts under constant load (creeps)
+
+00-band-masks.3mf: process 'Stencil fit PLA 0.16(fit-test.3mf)', filament ['Flashforge PLA Basic @FF AD5X']
+  all recommended settings already match

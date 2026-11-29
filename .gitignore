@@ -16,3 +16,8 @@ out/preview/Metadata/
 # Tool execution logs and development transcripts are local only.
 *.log
 out/checks/repair-development.txt
+
+# Plate-check working copies are local evidence, not deliverable native packages.
+out/checks/plates/gui-data/
+out/checks/plates/*/check-sliced.3mf
+out/checks/plates/*/plate_*.gcode
