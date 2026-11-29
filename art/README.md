@@ -37,9 +37,16 @@ test is a geometric screen, not an exact local-width proof at every point.
 - Grapes have a stem, side leaf, clustered round outline, and round gaps;
   the single olive has an enclosed pimento; the raspberry has a scalloped
   berry outline with a pointed leaf crown.
-- The upside-down cake has two pineapple-ring gaps with painted centers.
-  The raccoon has an enclosed face mask and tail-band gaps. The umbrellabird
-  has an overhanging crest and a hanging wattle. These are intentional cues.
+- The upside-down cake is a short round cake with three staggered pineapple
+  rings on its top and cherries along the top edge. It has no face or mouth.
+  The raccoon is a frontal black mask with round ears and eye gaps. The
+  umbrellabird has an overhanging crest, hanging wattle and perch.
+- Repair round 1 redraws animal B/D/F/H/I/L/N/P/R/U/Y and food C/G/Q/R/U.
+  The bear uses the approved teddy-style pose. The lion's oversized scalloped
+  mane surrounds a circular face island; the narwhal has a straight thick
+  tusk longer than half its plump body. Grapes form a six-fruit inverted
+  triangle; raspberry drupelets have a denser grid of twelve round gaps.
+  The quesadilla's wavy cheese edge is on its upper straight side.
 - The contact sheet was visually inspected after refinement. The vocabulary
   remains owner-approved; a child's ability to name uncommon species such as
   umbrellabird, vole, or platypus has not been tested. Some exact identities,
@@ -50,6 +57,7 @@ to islands and validating the eventual plastic plate and print package.
 
 ## Undo
 
-This change is confined to `art/` in an art-only git commit. Revert that commit
-with `git revert <art-commit>` to remove the artwork and tools; revert the revert
-to restore them. No existing project files or home-lab files are changed.
+Changes are confined to `art/` in art-only git commits. Use
+`git revert <repair-commit>` to restore the previous drawings and preview.
+The original artwork is preserved in commit `641d767`. No existing project
+files or home-lab files are changed.

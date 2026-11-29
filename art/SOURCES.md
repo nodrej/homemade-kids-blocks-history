@@ -7,6 +7,11 @@ traced, font, emoji, stock, or other third-party artwork is included. There are
 no third-party artwork licenses to carry forward. Intended use: JT's personal
 alphabet-block stencil project.
 
+Repair round 1 redraws animals B, D, F, H, I, L, N, P, R, U, Y and food C, G,
+Q, R, U with original hand-placed geometry in the same source script. All
+sixteen replacements remain **drawn**; no external reference assets or new
+licenses were introduced. Other SVG artwork is unchanged from `641d767`.
+
 | File | Approved word | Source / license |
 |---|---|---|
 | animals/A.svg | Alligator | drawn |

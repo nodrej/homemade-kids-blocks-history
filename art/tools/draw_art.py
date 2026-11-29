@@ -86,26 +86,31 @@ def animals():
                    line([(36,56),(32,69),(23,70)],8),
                    line([(62,55),(67,68),(76,68)],8), ellipse(75,35,12,13))
     a['A'] = cut(a['A'], line([(84,44),(101,44)],6.5), ellipse(75,33,3.1))
-    # B: bear in profile, round ears and blunt muzzle.
-    a['B'] = union(ellipse(43,48,29,24), ellipse(71,36,19,19),
-                   ellipse(66,18,7), ellipse(82,22,6), ellipse(86,41,13,9),
-                   line([(25,59),(23,81),(34,81)],11),
-                   line([(61,58),(65,80),(76,80)],11), ellipse(16,40,6))
-    a['B'] = cut(a['B'], ellipse(80,34,2.8))
+    # B: front-facing teddy bear: round ears, broad head, paws and belly.
+    a['B'] = union(ellipse(50,30,25,22), ellipse(29,12,10), ellipse(71,12,10),
+                   ellipse(50,67,22,25), ellipse(24,59,10,20,22),
+                   ellipse(76,59,10,20,-22), ellipse(31,89,14,10),
+                   ellipse(69,89,14,10), ellipse(29,78,6), ellipse(71,78,6))
+    a['B'] = cut(a['B'], ellipse(41,28,3.5), ellipse(59,28,3.5),
+                 ellipse(50,40,5,3.5))
     # C: seated cat, two ears and a tall curling tail.
     a['C'] = union(ellipse(52,65,20,26), ellipse(52,31,17,15),
                    poly((35,29),(35,9),(49,21),(59,21),(70,9),(68,32)),
                    ellipse(58,88,20,6), line([(57,56),(62,87)],9),
                    curve([(36,80),(18,77),(13,58),(18,45)],9))
     a['C'] = cut(a['C'], ellipse(45,31,2.8), ellipse(59,31,2.8))
-    # D: dog with floppy ear, protruding muzzle and lifted tail.
-    a['D'] = union(ellipse(43,50,27,16), ellipse(73,32,14,16),
-                   ellipse(86,36,12,8), ellipse(63,33,7,17,-15),
-                   line([(24,58),(22,82),(31,82)],9),
-                   line([(61,57),(65,82),(74,82)],9),
-                   curve([(22,47),(13,30),(8,22)],8),
-                   poly((59,47),(64,27),(81,41),(72,57)))
-    a['D'] = cut(a['D'], ellipse(78,29,2.8))
+    # D: four-legged hound, raised curling tail and a long drooping ear.
+    a['D'] = union(ellipse(49,51,29,14),
+                   blob([(65,52),(65,34),(71,19),(85,15),(94,25),
+                         (103,29),(104,39),(90,43),(82,57)]),
+                   ellipse(69,36,8,18,12), ellipse(84,31,16),
+                   line([(28,56),(24,86),(31,86)],8),
+                   line([(42,60),(43,81),(49,81)],7),
+                   line([(63,60),(62,86),(70,86)],8),
+                   line([(76,53),(81,80),(88,80)],7),
+                   curve([(23,48),(11,35),(10,18),(17,12)],8))
+    a['D'] = cut(a['D'], ellipse(89,32,3.2),
+                 curve([(76,28),(74,36),(76,43)],5.5))
     # E: unmistakable elephant trunk, big ear and pillarlike legs.
     a['E'] = union(ellipse(40,43,28,24), ellipse(69,39,20,21),
                    line([(24,55),(24,83)],12), line([(52,57),(52,83)],12),
@@ -113,13 +118,15 @@ def animals():
                    curve([(16,38),(7,49),(7,60)],6))
     a['E'] = cut(a['E'], curve([(62,30),(55,35),(56,45),(62,49)],5),
                  ellipse(75,34,2.8))
-    # F: fox, pointed ears and muzzle, oversized bushy tail.
-    a['F'] = union(ellipse(50,50,23,14),
-                   poly((62,48),(63,27),(65,11),(76,27),(85,18),(85,32),(98,39),(81,50)),
-                   blob([(34,47),(21,35),(4,37),(10,54),(29,65),(39,57)]),
-                   line([(42,58),(39,78),(47,78)],7),
-                   line([(67,55),(72,78),(80,78)],7))
-    a['F'] = cut(a['F'], ellipse(76,36,3.1))
+    # F: the swept bushy tail is as large as the fox's entire torso.
+    a['F'] = union(ellipse(64,54,22,13,-8),
+                   blob([(48,56),(36,39),(16,26),(3,28),(12,54),
+                         (27,71),(46,72),(57,63)]),
+                   poly((76,55),(74,32),(76,9),(88,28),(97,13),
+                        (97,34),(111,43),(95,51),(85,59)),
+                   line([(52,62),(48,84),(56,84)],8),
+                   line([(77,60),(81,84),(90,84)],8))
+    a['F'] = cut(a['F'], ellipse(86,40,3.5))
     # G: goose with long upright neck and projecting bill.
     a['G'] = union(ellipse(39,61,26,18,-8),
                    curve([(55,59),(65,45),(63,23),(69,14),(78,16)],11),
@@ -127,20 +134,28 @@ def animals():
                    poly((19,52),(4,44),(12,63)),
                    line([(39,75),(39,91),(51,91)],6))
     a['G'] = cut(a['G'], ellipse(75,16,3.1))
-    # H: broad hippo, very large low snout, tiny rounded ears.
-    a['H'] = union(ellipse(40,45,29,23), ellipse(71,46,21,21),
-                   ellipse(83,52,16,14), ellipse(61,26,6), ellipse(79,28,6),
-                   line([(25,58),(25,80),(33,80)],11),
-                   line([(60,60),(61,80),(69,80)],11),
-                   line([(14,42),(5,36)],6))
-    a['H'] = cut(a['H'], ellipse(78,39,3.1), ellipse(87,51,3.1))
-    # I: iguana, long curling tail and a tall dorsal comb.
-    a['I'] = union(ellipse(48,47,25,12), ellipse(76,38,14,11),
-                   poly((30,39),(33,25),(42,35),(46,21),(54,35),(60,23),(67,37)),
-                   curve([(30,47),(12,52),(7,68),(18,76),(27,70)],7),
-                   line([(43,54),(34,69),(44,72)],7),
-                   line([(65,48),(74,64),(84,65)],7), ellipse(79,47,8,8))
-    a['I'] = cut(a['I'], ellipse(76,39,3.1))
+    # H: low barrel and huge flat-ended muzzle, with very short feet.
+    a['H'] = union(ellipse(39,44,32,23),
+                   blob([(62,40),(72,35),(85,38),(88,46),(105,48),
+                         (109,54),(109,65),(103,70),(77,70),(66,61)]),
+                   ellipse(71,36,5), ellipse(84,39,5),
+                   line([(19,59),(19,75),(26,75)],11),
+                   line([(38,61),(38,73)],9),
+                   line([(57,59),(57,75),(64,75)],11),
+                   line([(77,62),(77,73)],9), line([(10,44),(4,40)],6))
+    a['H'] = cut(a['H'], ellipse(77,48,3.3), ellipse(98,60,3.3))
+    # I: long lizard with four splayed limbs, curling tail and dorsal spikes.
+    a['I'] = union(ellipse(66,45,23,9), ellipse(92,41,13,12),
+                   blob([(44,43),(29,48),(14,58),(6,72),(9,85),(19,90),
+                         (31,85),(34,77),(28,77),(23,83),(16,81),
+                         (15,73),(23,64),(37,58),(51,52)]),
+                   poly((45,40),(48,27),(56,38),(62,23),(69,36),
+                        (77,25),(83,37),(90,32),(93,41)),
+                   line([(54,44),(43,25),(33,23)],7.5),
+                   line([(76,41),(80,21),(91,18)],7.5),
+                   line([(55,50),(47,68),(57,73)],7.5),
+                   line([(80,48),(89,63),(101,62)],7.5))
+    a['I'] = cut(a['I'], ellipse(93,41,3.4))
     # J: bell and four separated, rounded waving tentacles.
     a['J'] = union(blob([(14,44),(17,26),(31,13),(50,9),(69,13),(83,26),(86,44),
                         (71,48),(58,43),(44,48),(29,43)]),
@@ -156,15 +171,17 @@ def animals():
                    curve([(46,75),(26,86),(6,88)],10),
                    line([(63,46),(78,51),(84,47)],7))
     a['K'] = cut(a['K'], ellipse(73,24,3.2))
-    # L: full mane, small head projecting to the right, tail with tuft.
-    mane = union(*(ellipse(68+15*math.cos(t),36+15*math.sin(t),8)
-                   for t in [i*math.tau/10 for i in range(10)]))
-    a['L'] = union(ellipse(39,53,25,15), mane, ellipse(73,37,13),
-                   ellipse(85,40,10,7),
-                   line([(23,61),(23,83),(32,83)],9),
-                   line([(61,57),(64,83),(73,83)],9),
-                   curve([(18,50),(6,39),(7,23)],6), ellipse(7,22,7,9))
-    a['L'] = cut(a['L'], ellipse(79,33,2.8))
+    # L: front-facing head in a huge scalloped mane above a seated body.
+    mane = union(ellipse(50,34,25),
+                 *(ellipse(50+22*math.cos(t),34+22*math.sin(t),10)
+                   for t in [i*math.tau/12 for i in range(12)]))
+    a['L'] = union(mane, ellipse(50,75,22,22),
+                   line([(40,65),(37,95),(46,95)],9),
+                   line([(60,65),(63,95),(72,95)],9),
+                   curve([(30,85),(6,83),(0,66),(2,54)],7),
+                   ellipse(2,53,7,9,-15))
+    a['L'] = cut(a['L'], cut(ellipse(50,34,23), ellipse(50,34,17)),
+                 ellipse(43,29,3), ellipse(57,29,3), ellipse(50,42,3.5))
     # M: seated monkey, broad ears, open curled tail.
     a['M'] = union(ellipse(52,60,18,25), ellipse(52,28,18,17),
                    ellipse(32,28,8), ellipse(72,28,8),
@@ -175,12 +192,15 @@ def animals():
                    curve([(39,75),(15,78),(6,61),(12,47),(23,48),(24,58)],8))
     a['M'] = cut(a['M'], ellipse(45,26,2.8), ellipse(59,26,2.8),
                  line([(47,37),(57,37)],5))
-    # N: narwhal with long thick tusk and lower flipper.
-    a['N'] = union(ellipse(54,53,29,17,-10),
-                   poly((76,44),(96,24),(94,34),(83,52)),
-                   poly((31,52),(13,34),(9,47),(18,57),(7,68),(19,72),(33,61)),
-                   poly((52,64),(57,82),(69,68)))
-    a['N'] = cut(a['N'], ellipse(75,49,2.8))
+    # N: plump whale, raised flukes and a horizontal tusk > half its body.
+    a['N'] = union(blob([(25,46),(38,32),(63,30),(82,37),(87,48),
+                         (82,60),(66,68),(44,65),(29,56)]),
+                   curve([(31,51),(20,43),(16,29)],9),
+                   blob([(17,33),(5,28),(0,16),(11,17),(17,23),
+                         (23,14),(34,12),(32,24),(23,33)]),
+                   line([(80,44),(125,44)],9),
+                   blob([(52,61),(58,78),(67,82),(70,73),(67,63)]))
+    a['N'] = cut(a['N'], ellipse(72,47,4))
     # O: octopus dome and eight thick curled arms, no fine suckers.
     a['O'] = union(ellipse(50,32,23,25),
                    curve([(30,43),(17,47),(10,37),(12,30)],8),
@@ -192,12 +212,14 @@ def animals():
                    curve([(70,49),(87,60),(95,55)],8),
                    curve([(70,43),(83,47),(90,37),(88,30)],8))
     a['O'] = cut(a['O'], ellipse(41,31,3.4), ellipse(59,31,3.4))
-    # P: platypus low oval body, oversized duckbill and flat paddle tail.
-    a['P'] = union(ellipse(48,49,24,15), ellipse(73,44,14,11),
-                   ellipse(89,48,14,6), ellipse(14,53,20,11,13),
-                   poly((34,57),(27,70),(42,67),(47,59)),
-                   poly((64,56),(66,70),(80,67),(74,55)))
-    a['P'] = cut(a['P'], ellipse(73,44,3.1))
+    # P: low body, broad beaver paddle, long duck bill and webbed feet.
+    a['P'] = union(ellipse(56,48,26,13),
+                   blob([(38,49),(20,36),(4,38),(0,47),(5,59),(22,64),(39,56)]),
+                   ellipse(82,43,13,14),
+                   blob([(89,43),(112,43),(118,48),(113,55),(91,55),(86,50)]),
+                   poly((44,55),(36,68),(39,75),(48,71),(53,74),(59,68),(52,55)),
+                   poly((73,53),(73,66),(82,74),(87,70),(94,70),(96,64),(84,54)))
+    a['P'] = cut(a['P'], ellipse(82,43,3.4))
     # Q: round quail with its characteristic comma-shaped crest.
     a['Q'] = union(ellipse(44,57,26,23), ellipse(66,35,14,15),
                    poly((74,32),(91,38),(75,42)), poly((23,49),(6,39),(16,64)),
@@ -205,14 +227,13 @@ def animals():
                    line([(42,75),(40,89),(48,89)],6),
                    line([(59,74),(61,89),(69,89)],6))
     a['Q'] = cut(a['Q'], ellipse(70,32,2.8))
-    # R: raccoon with masked face and three bold negative tail rings.
-    tail = ellipse(19,58,24,18,-10)
-    tail = cut(tail, line([(6,56),(6,62)],6), line([(18,53),(18,62)],6))
-    a['R'] = union(ellipse(51,51,25,17), tail, ellipse(76,39,16,14),
-                   ellipse(65,26,6), ellipse(84,25,6), ellipse(87,45,10,7),
-                   line([(42,62),(40,81),(49,81)],8),
-                   line([(68,58),(73,81),(81,81)],8))
-    a['R'] = cut(a['R'], ellipse(76,40,8,3.5,-10))
+    # R: only the dark raccoon mask is painted, with round ears and eye gaps.
+    a['R'] = union(blob([(50,27),(29,22),(13,29),(4,41),(9,57),(24,64),
+                         (38,55),(45,68),(50,72),(55,68),(62,55),(76,64),
+                         (91,57),(96,41),(87,29),(71,22)]),
+                   ellipse(23,17,11), ellipse(77,17,11))
+    a['R'] = cut(a['R'], ellipse(25,43,6,4.5,-12), ellipse(75,43,6,4.5,12),
+                 line([(50,24),(50,38)],6))
     # S: tall snake with rounded S body and broad head.
     a['S'] = union(curve([(22,87),(64,87),(78,70),(66,55),(31,52),
                           (20,35),(34,20),(64,20)],14), ellipse(73,21,17,11))
@@ -223,15 +244,18 @@ def animals():
                    line([(64,59),(68,74)],9), poly((20,54),(5,62),(21,64)))
     a['T'] = cut(a['T'], ellipse(80,49,3.1),
                  curve([(32,48),(39,35),(51,35),(61,48)],5))
-    # U: umbrellabird: immense overhanging crest, long throat wattle.
-    a['U'] = union(ellipse(43,53,19,26,-20),
-                   poly((32,67),(23,91),(40,85),(50,69)),
-                   ellipse(66,29,13,13),
-                   blob([(46,23),(45,12),(58,5),(78,7),(88,18),(87,23)]),
-                   poly((74,26),(93,31),(76,36)),
-                   line([(70,39),(73,65)],9), ellipse(73,67,6,9),
-                   line([(43,73),(48,87),(59,87)],6))
-    a['U'] = cut(a['U'], ellipse(71,28,2.6))
+    # U: perched bird, broad umbrella crest and separate long throat wattle.
+    a['U'] = union(ellipse(39,55,18,24,14),
+                   poly((27,67),(12,94),(31,90),(46,70)),
+                   blob([(43,50),(47,27),(62,24),(70,33),(64,50),(52,64)]),
+                   ellipse(60,35,13,14),
+                   blob([(34,23),(38,11),(53,4),(69,5),(82,13),(91,25),
+                         (77,25),(65,23),(52,26)]),
+                   poly((65,31),(87,35),(69,42)),
+                   curve([(65,43),(72,56),(73,73)],8), ellipse(73,77,6,10),
+                   line([(38,74),(42,90)],7), line([(51,73),(55,90)],7),
+                   line([(31,93),(67,93)],6))
+    a['U'] = cut(a['U'], ellipse(61,35,3.3))
     # V: vole, round squat body, short tail, tiny ears and pointed muzzle.
     a['V'] = union(ellipse(43,53,28,22), ellipse(72,55,18,14),
                    poly((80,45),(99,59),(80,65)), ellipse(66,39,6,7),
@@ -253,18 +277,17 @@ def animals():
     a['X'] = cut(a['X'], ellipse(27,46,3), line([(41,50),(68,50)],5),
                  line([(43,39),(43,61)],5), line([(55,38),(55,62)],5),
                  line([(66,42),(66,58)],5))
-    # Y: yak, shoulder hump, shaggy skirt, sweeping thick horns.
-    a['Y'] = union(blob([(13,40),(22,27),(42,22),(58,28),(66,39),(76,38),
-                        (82,60),(72,65),(65,58),(59,71),(51,63),(44,73),
-                        (35,65),(28,72),(21,64),(13,63)]),
-                   ellipse(78,43,15,16), ellipse(87,54,10,8),
-                   poly((60,27),(74,25),(76,41)),
-                   curve([(73,32),(63,21),(65,9)],7),
-                   curve([(84,31),(94,20),(94,9)],7),
-                   line([(26,62),(25,85),(33,85)],10),
-                   line([(59,61),(63,85),(71,85)],10),
-                   curve([(14,40),(6,53),(7,68)],6), ellipse(7,70,5,8))
-    a['Y'] = cut(a['Y'], ellipse(84,43,2.8))
+    # Y: low shaggy yak with a shoulder hump and outward-curving horns.
+    a['Y'] = union(blob([(12,42),(20,30),(43,24),(59,20),(72,27),(79,42),
+                         (78,66),(70,70),(65,64),(58,72),(51,66),(44,73),
+                         (37,66),(30,72),(23,66),(17,71),(11,61)]),
+                   ellipse(84,53,13,17,-18), ellipse(94,65,13,8),
+                   curve([(86,47),(84,29),(91,15)],8),
+                   curve([(98,48),(113,37),(114,22)],8),
+                   line([(25,63),(24,84),(31,84)],9),
+                   line([(63,64),(66,84),(73,84)],9),
+                   curve([(13,42),(4,52),(4,70)],8), ellipse(4,72,5,8))
+    a['Y'] = cut(a['Y'], ellipse(87,54,3.4))
     # Z: zebra in profile; bold short stripes are holes, not fragile cuts.
     a['Z'] = union(ellipse(43,48,27,15),
                    poly((60,49),(60,25),(67,12),(81,19),(80,33),(73,49)),
@@ -289,11 +312,13 @@ def foods():
     f['B'] = blob([(16,15),(24,18),(24,37),(34,58),(54,70),(75,70),(91,61),
                    (86,78),(67,88),(43,85),(22,71),(10,50),(9,29)])
     f['B'] = union(f['B'], line([(15,19),(12,10)],7))
-    # Carrot is a chunky taper with three leaves; not a needle tip.
-    f['C'] = union(blob([(36,30),(66,34),(67,50),(50,75),(27,94),(26,78),(29,51)]),
-                   ellipse(40,17,7,19,-32), ellipse(56,13,7,19,10),
-                   ellipse(70,22,7,19,48))
-    f['C'] = cut(f['C'], line([(34,47),(43,50)],5), line([(46,65),(55,68)],5))
+    # Straight tapered carrot, short leafy crown, horizontal ridge gaps.
+    f['C'] = union(blob([(31,29),(50,25),(69,29),(67,45),(59,72),
+                         (52,97),(48,97),(40,72),(33,46)]),
+                   ellipse(37,18,6,14,-35), ellipse(50,12,6,17),
+                   ellipse(64,18,6,14,35))
+    f['C'] = cut(f['C'], line([(43,41),(55,41)],5.5),
+                 line([(48,58),(53,58)],5.5))
     f['D'] = cut(ellipse(50,50,39), ellipse(50,50,14))
     f['E'] = cut(blob([(50,8),(66,16),(81,39),(86,63),(77,84),(50,93),
                        (23,84),(14,63),(19,39),(34,16)]), ellipse(50,61,15))
@@ -304,11 +329,12 @@ def foods():
     fillet = cut(fillet, line([(38,37),(32,49)],5),
                   line([(54,36),(48,50)],5), ellipse(25,42,3))
     f['F'] = union(plate, fillet)
-    # Bunch of overlapping grapes with a visible stem and leaf.
-    f['G'] = union(*(ellipse(x,y,13) for x,y in
-                   [(33,35),(57,35),(22,54),(46,54),(70,54),(34,73),(58,73),(46,89)]),
-                   curve([(46,30),(48,13),(60,5)],7), ellipse(69,16,17,8,-12))
-    f['G'] = cut(f['G'], ellipse(32,43,4.2), ellipse(60,56,4.2), ellipse(44,78,4.2))
+    # Inverted triangle of six large round grapes, plus stem and one leaf.
+    f['G'] = union(*(ellipse(x,y,15) for x,y in
+                   [(24,33),(50,33),(76,33),(37,57),(63,57),(50,81)]),
+                   curve([(49,29),(48,12),(54,1)],7), ellipse(69,11,16,7,-20))
+    f['G'] = cut(f['G'], *(ellipse(x,y,3.5) for x,y in
+                  [(37,40),(63,40),(50,64)]))
     f['H'] = union(blob([(10,40),(14,25),(31,14),(50,10),(69,14),(86,25),(90,40)]),
                    line([(11,52),(89,52)],9), line([(12,66),(88,66)],10),
                    blob([(10,78),(90,78),(86,90),(71,94),(29,94),(14,90)]))
@@ -339,16 +365,22 @@ def foods():
                        (68,82),(36,86),(15,73)]),
                  ellipse(30,39,3.8), ellipse(63,34,3.8), ellipse(70,62,3.8),
                  ellipse(39,67,3.8))
-    # Quesadilla: folded half-round with toasted marks and a crimped edge.
-    f['Q'] = blob([(8,63),(15,44),(32,26),(51,19),(71,26),(87,43),(94,63),
-                  (86,71),(75,67),(64,72),(52,68),(40,73),(28,68),(17,72)])
-    f['Q'] = cut(f['Q'], ellipse(34,48,4.5,7,25), ellipse(54,37,5,6),
-                 ellipse(71,51,4.5,7,-25))
-    # Raspberry: separate scalloped drupelet masses joined into a berry.
-    f['R'] = union(*(ellipse(x,y,r) for x,y,r in
-                  [(34,34,13),(55,31,14),(74,38,13),(24,52,13),(46,50,14),
-                   (68,55,15),(32,72,14),(54,74,15),(45,88,12)]),
-                   poly((28,24),(34,9),(48,19),(59,5),(65,22),(82,18),(74,32)))
+    # Folded half-circle, straight side uppermost with exposed wavy cheese.
+    f['Q'] = union(blob([(6,29),(94,29),(88,49),(72,66),(50,72),
+                         (28,66),(12,49)]),
+                   blob([(7,30),(13,19),(23,24),(33,18),(44,24),
+                         (55,18),(66,24),(77,18),(88,24),(94,30)]))
+    f['Q'] = cut(f['Q'], ellipse(28,40,6,3.5,-25),
+                 ellipse(60,38,7,3.5,12), ellipse(49,56,7,3.5,-15))
+    # Thimble-shaped raspberry with scalloped drupelets and a grid of gaps.
+    f['R'] = union(*(ellipse(x,y,12.5) for x,y in
+                  [(30,32),(50,32),(70,32),(23,50),(42,50),(61,50),(80,50),
+                   (31,68),(50,68),(69,68),(40,84),(60,84),(50,92)]),
+                   poly((26,26),(30,10),(43,21),(50,6),(58,21),
+                        (73,11),(76,28)))
+    f['R'] = cut(f['R'], *(ellipse(x,y,3.5) for x,y in
+                  [(30,34),(50,34),(70,34),(23,52),(42,52),(61,52),(80,52),
+                   (32,70),(51,70),(70,70),(42,87),(60,87)]))
     # Strawberry has a continuous taper and exactly four seed holes.
     f['S'] = union(blob([(50,29),(29,23),(12,36),(17,60),(35,83),(50,96),
                         (65,83),(83,60),(88,36),(71,23)]),
@@ -358,12 +390,14 @@ def foods():
     f['T'] = union(ellipse(50,57,41,33),
                    poly((27,29),(25,14),(43,22),(53,7),(59,24),(80,18),(73,34)),
                    line([(53,22),(56,5)],6))
-    # Cake slice with flat bottom, pineapple rings on top and on front.
-    f['U'] = union(poly((9,35),(67,12),(91,28),(91,91),(9,91)),
-                   line([(10,91),(91,91)],6))
-    f['U'] = cut(f['U'], cut(ellipse(36,39,12,8), ellipse(36,39,5,3)),
-                 cut(ellipse(70,33,12,8), ellipse(70,33,5,3)),
-                 line([(22,69),(78,69)],5))
+    # Short round cake: pineapple rings on a shallow top, no face-like marks.
+    f['U'] = union(poly((5,37),(95,37),(95,66),(5,66)),
+                   ellipse(50,37,45,24), ellipse(50,66,45,13),
+                   ellipse(21,17,5), ellipse(81,23,5), ellipse(53,11,5))
+    f['U'] = cut(f['U'],
+                 cut(ellipse(25,38,13,10), ellipse(25,38,5,3.5)),
+                 cut(ellipse(56,29,12,10), ellipse(56,29,4.5,3.5)),
+                 cut(ellipse(79,46,11,9), ellipse(79,46,4,3.3)))
     # Broccoli tree: wide cloud crown and branching stout stem.
     f['V'] = union(poly((42,50),(59,50),(64,94),(37,94)),
                    line([(49,64),(23,43)],11), line([(53,65),(78,42)],11),
