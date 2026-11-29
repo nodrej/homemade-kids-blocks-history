@@ -1,0 +1,10 @@
+band-B.stl: 188 triangles, material PLA (overhang limit 45 deg from vertical, bridge 20 mm)
+ #    score fail warn  overhang  bridges     bed height  down (model coords)   Orca rotate X/Y/Z
+ 1    446.1    0    5        0     2603      32   11.0  [0, 0, -1]             [0.0, -0.0, 0.0]  <- as modelled
+
+as modelled:
+  WARN bridge     bridge about 39.9 mm (limit 20 mm) (82 mm2) at z=7.0
+  WARN bridge     bridge about 64.5 mm (limit 20 mm) (2275 mm2) at z=2.8
+  WARN bridge     bridge about 34.6 mm (limit 20 mm) (53 mm2) at z=7.0
+  WARN bridge     bridge about 39.9 mm (limit 20 mm) (82 mm2) at z=7.0
+  WARN bridge     bridge about 71.2 mm (limit 20 mm) (111 mm2) at z=7.0

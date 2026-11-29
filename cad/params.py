@@ -1,0 +1,14 @@
+"""All dimensions in mm. Clearance is PER SIDE. Rebuild after editing."""
+BLOCK_MM = 50.8
+CLEARANCE_MM = 0.25
+BAND_MM = 1.5
+MIN_WEB_MM = 1.0
+BRIDGE_MM = 1.6
+DESIGN_MM = 40.0
+PLATE_MM = 1.2
+SKIRT_MM = 6.0
+WALL_MM = 1.6
+DOT_GAP_MM = 1.2
+ARCH_CLEAR_MM = 2.4
+COLLAR_DROP_MM = 3.0
+COLLAR_HEIGHT_MM = 4.0

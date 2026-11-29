@@ -1,0 +1,1470 @@
+{
+  "upper-A": {
+    "solids": 1,
+    "volume_mm3": 5113.836540016406,
+    "cut_bounds": [
+      -16.851413543721236,
+      -19.0,
+      16.851413543721236,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "upper-B": {
+    "solids": 1,
+    "volume_mm3": 5027.764793585215,
+    "cut_bounds": [
+      -12.583135135135134,
+      -19.0,
+      12.583135135135134,
+      19.0
+    ],
+    "cut_components": 3,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 2,
+    "bridge_mm": 1.6
+  },
+  "upper-C": {
+    "solids": 1,
+    "volume_mm3": 5190.027662761637,
+    "cut_bounds": [
+      -14.28120364484001,
+      -19.0,
+      14.28120364484001,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-D": {
+    "solids": 1,
+    "volume_mm3": 5035.578035473671,
+    "cut_bounds": [
+      -14.826162162162163,
+      -19.0,
+      14.826162162162163,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.6,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "upper-E": {
+    "solids": 1,
+    "volume_mm3": 5115.440263425783,
+    "cut_bounds": [
+      -11.450799912338375,
+      -19.0,
+      11.450799912338375,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-F": {
+    "solids": 1,
+    "volume_mm3": 5202.010463631162,
+    "cut_bounds": [
+      -11.321718167872014,
+      -19.0,
+      11.321718167872016,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-G": {
+    "solids": 1,
+    "volume_mm3": 5070.091614928062,
+    "cut_bounds": [
+      -14.844882390336936,
+      -19.0,
+      14.844882390336936,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-H": {
+    "solids": 1,
+    "volume_mm3": 5046.706523973024,
+    "cut_bounds": [
+      -14.702827087442474,
+      -19.0,
+      14.702827087442474,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-I": {
+    "solids": 1,
+    "volume_mm3": 5256.034439402894,
+    "cut_bounds": [
+      -8.781722550953322,
+      -19.0,
+      8.781722550953322,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-J": {
+    "solids": 1,
+    "volume_mm3": 5314.3787384943535,
+    "cut_bounds": [
+      -9.534798534798536,
+      -19.0,
+      9.534798534798536,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-K": {
+    "solids": 1,
+    "volume_mm3": 5091.043080438825,
+    "cut_bounds": [
+      -13.924172693403465,
+      -19.0,
+      13.924172693403465,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-L": {
+    "solids": 1,
+    "volume_mm3": 5278.027470851143,
+    "cut_bounds": [
+      -11.25509533201841,
+      -19.0,
+      11.255095332018408,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-M": {
+    "solids": 1,
+    "volume_mm3": 4844.132569889888,
+    "cut_bounds": [
+      -18.866754328292792,
+      -19.0,
+      18.866754328292792,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-N": {
+    "solids": 1,
+    "volume_mm3": 5002.580008427737,
+    "cut_bounds": [
+      -15.0276134122288,
+      -19.0,
+      15.0276134122288,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-O": {
+    "solids": 1,
+    "volume_mm3": 5088.820074153771,
+    "cut_bounds": [
+      -15.625724749316493,
+      -19.0,
+      15.626061644106176,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.5999999999999999,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "upper-P": {
+    "solids": 1,
+    "volume_mm3": 5152.5720465194245,
+    "cut_bounds": [
+      -12.341314758380497,
+      -19.0,
+      12.313821796824488,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.6000000000000005,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "upper-Q": {
+    "solids": 1,
+    "volume_mm3": 5133.886789176531,
+    "cut_bounds": [
+      -15.398320342410777,
+      -19.0,
+      15.425023877745938,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.6000000000000003,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "upper-R": {
+    "solids": 1,
+    "volume_mm3": 5047.104976595976,
+    "cut_bounds": [
+      -14.024597300827164,
+      -19.0,
+      14.024597300827164,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.6000000000000003,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "upper-S": {
+    "solids": 1,
+    "volume_mm3": 5159.279897138445,
+    "cut_bounds": [
+      -12.203644840008478,
+      -19.0,
+      12.203644840008478,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-T": {
+    "solids": 1,
+    "volume_mm3": 5235.274826168754,
+    "cut_bounds": [
+      -15.0276134122288,
+      -19.0,
+      15.0276134122288,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-U": {
+    "solids": 1,
+    "volume_mm3": 5110.577853949796,
+    "cut_bounds": [
+      -14.009480715363068,
+      -19.0,
+      14.009480715363068,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-V": {
+    "solids": 1,
+    "volume_mm3": 5148.693349139513,
+    "cut_bounds": [
+      -16.59325005478852,
+      -19.0,
+      16.59325005478852,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-W": {
+    "solids": 1,
+    "volume_mm3": 5155.135494686341,
+    "cut_bounds": [
+      -19.0,
+      -14.046824368114061,
+      19.0,
+      14.046824368114061
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-X": {
+    "solids": 1,
+    "volume_mm3": 5110.95558142691,
+    "cut_bounds": [
+      -15.877054569362262,
+      -19.0,
+      15.877054569362262,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-Y": {
+    "solids": 1,
+    "volume_mm3": 5225.571526127622,
+    "cut_bounds": [
+      -16.00613631382862,
+      -19.0,
+      16.00613631382862,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "upper-Z": {
+    "solids": 1,
+    "volume_mm3": 5128.126419790554,
+    "cut_bounds": [
+      -13.795090948937105,
+      -19.0,
+      13.795090948937103,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-a": {
+    "solids": 1,
+    "volume_mm3": 4839.551944815616,
+    "cut_bounds": [
+      -16.950420673076923,
+      -19.0,
+      16.95042067307692,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.6,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "lower-b": {
+    "solids": 1,
+    "volume_mm3": 5206.963106163127,
+    "cut_bounds": [
+      -10.876920047262702,
+      -19.0,
+      10.8769200472627,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "lower-c": {
+    "solids": 1,
+    "volume_mm3": 5059.317081626575,
+    "cut_bounds": [
+      -14.809495192307695,
+      -19.0,
+      14.809495192307695,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-d": {
+    "solids": 1,
+    "volume_mm3": 5198.2615523032255,
+    "cut_bounds": [
+      -11.692595510043322,
+      -19.0,
+      11.69259551004332,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "lower-e": {
+    "solids": 1,
+    "volume_mm3": 4879.995177413972,
+    "cut_bounds": [
+      -16.054086538461537,
+      -19.0,
+      16.054086538461537,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.6000000000000014,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "lower-f": {
+    "solids": 1,
+    "volume_mm3": 5323.487110596878,
+    "cut_bounds": [
+      -8.972743432747384,
+      -19.0,
+      8.972743432747384,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-g": {
+    "solids": 1,
+    "volume_mm3": 5114.295174308246,
+    "cut_bounds": [
+      -11.136681500317865,
+      -19.0,
+      11.136681500317865,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "lower-h": {
+    "solids": 1,
+    "volume_mm3": 5210.875463016,
+    "cut_bounds": [
+      -10.807199999999998,
+      -19.0,
+      10.8072,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-i": {
+    "solids": 1,
+    "volume_mm3": 5400.299596645726,
+    "cut_bounds": [
+      -3.274162162162163,
+      -19.0,
+      3.274162162162163,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 4.872216216216216,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-j": {
+    "solids": 1,
+    "volume_mm3": 5424.07007333393,
+    "cut_bounds": [
+      -6.138989169675091,
+      -19.0,
+      6.138989169675091,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 3.6977354775188704,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-k": {
+    "solids": 1,
+    "volume_mm3": 5241.998685658469,
+    "cut_bounds": [
+      -10.510799999999998,
+      -19.0,
+      10.5108,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-l": {
+    "solids": 1,
+    "volume_mm3": 5390.960974368001,
+    "cut_bounds": [
+      -2.6714,
+      -19.0,
+      2.6713999999999998,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-m": {
+    "solids": 1,
+    "volume_mm3": 4983.979100998342,
+    "cut_bounds": [
+      -19.0,
+      -14.066059225512529,
+      19.0,
+      14.066059225512529
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-n": {
+    "solids": 1,
+    "volume_mm3": 4857.247663469825,
+    "cut_bounds": [
+      -17.26369230769231,
+      -19.0,
+      17.263692307692306,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-o": {
+    "solids": 1,
+    "volume_mm3": 4905.2416990401925,
+    "cut_bounds": [
+      -16.950420673076923,
+      -19.0,
+      16.950420673076927,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.6,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "lower-p": {
+    "solids": 1,
+    "volume_mm3": 5156.113359300991,
+    "cut_bounds": [
+      -12.045387994143482,
+      -19.0,
+      12.01393159834293,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.5999999999999994,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "lower-q": {
+    "solids": 1,
+    "volume_mm3": 5176.018069808875,
+    "cut_bounds": [
+      -11.179042041413927,
+      -19.0,
+      11.179042041413926,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "lower-r": {
+    "solids": 1,
+    "volume_mm3": 5103.219361704143,
+    "cut_bounds": [
+      -14.159384615384617,
+      -19.0,
+      14.159384615384617,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-s": {
+    "solids": 1,
+    "volume_mm3": 4990.469541997965,
+    "cut_bounds": [
+      -13.736177884615385,
+      -19.0,
+      13.736177884615387,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-t": {
+    "solids": 1,
+    "volume_mm3": 5239.648730051257,
+    "cut_bounds": [
+      -10.311444206519154,
+      -19.0,
+      10.311444206519152,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-u": {
+    "solids": 1,
+    "volume_mm3": 4867.847949804049,
+    "cut_bounds": [
+      -17.359461114513163,
+      -19.0,
+      17.359461114513167,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-v": {
+    "solids": 1,
+    "volume_mm3": 5004.671611078302,
+    "cut_bounds": [
+      -19.0,
+      -18.822871348663764,
+      19.0,
+      18.822871348663764
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-w": {
+    "solids": 1,
+    "volume_mm3": 5096.233668512991,
+    "cut_bounds": [
+      -19.0,
+      -13.277509864094696,
+      19.0,
+      13.277509864094696
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-x": {
+    "solids": 1,
+    "volume_mm3": 4907.558639995902,
+    "cut_bounds": [
+      -18.344416562107902,
+      -19.0,
+      18.344416562107902,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-y": {
+    "solids": 1,
+    "volume_mm3": 5218.000626687061,
+    "cut_bounds": [
+      -13.51664161477346,
+      -19.0,
+      13.51664161477346,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "lower-z": {
+    "solids": 1,
+    "volume_mm3": 4943.669223657096,
+    "cut_bounds": [
+      -15.644604767879548,
+      -19.0,
+      15.644604767879548,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-01": {
+    "solids": 1,
+    "volume_mm3": 5238.760533023229,
+    "cut_bounds": [
+      -10.656432432432434,
+      -19.0,
+      10.656432432432434,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-02": {
+    "solids": 1,
+    "volume_mm3": 5165.408545258693,
+    "cut_bounds": [
+      -12.281835811247577,
+      -19.0,
+      12.281835811247577,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-03": {
+    "solids": 1,
+    "volume_mm3": 5172.513330215992,
+    "cut_bounds": [
+      -12.328459419368512,
+      -19.0,
+      12.32845941936851,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-04": {
+    "solids": 1,
+    "volume_mm3": 5176.010239288918,
+    "cut_bounds": [
+      -13.289729729729729,
+      -19.0,
+      13.28972972972973,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.6000000000000005,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "number-05": {
+    "solids": 1,
+    "volume_mm3": 5132.27891505645,
+    "cut_bounds": [
+      -11.901098901098903,
+      -19.0,
+      11.901098901098901,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-06": {
+    "solids": 1,
+    "volume_mm3": 5100.25629172257,
+    "cut_bounds": [
+      -12.642509006145374,
+      -19.0,
+      12.592856903568805,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "number-07": {
+    "solids": 1,
+    "volume_mm3": 5251.681273303849,
+    "cut_bounds": [
+      -12.879026955950033,
+      -19.0,
+      12.879026955950032,
+      19.0
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-08": {
+    "solids": 1,
+    "volume_mm3": 5078.355842435486,
+    "cut_bounds": [
+      -12.835770290315747,
+      -19.0,
+      12.835770290315748,
+      19.0
+    ],
+    "cut_components": 3,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 2,
+    "bridge_mm": 1.6
+  },
+  "number-09": {
+    "solids": 1,
+    "volume_mm3": 5107.709137424763,
+    "cut_bounds": [
+      -12.55355507078361,
+      -19.0,
+      12.606272515363425,
+      19.0
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "number-10": {
+    "solids": 1,
+    "volume_mm3": 5130.553982931744,
+    "cut_bounds": [
+      -19.0,
+      -14.245471877979027,
+      18.981090153397833,
+      14.245471877979027
+    ],
+    "cut_components": 3,
+    "min_gap_mm": 1.6,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "number-11": {
+    "solids": 1,
+    "volume_mm3": 5125.712159999998,
+    "cut_bounds": [
+      -19.0,
+      -15.416666666666668,
+      19.0,
+      15.416666666666668
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 3.626666666666665,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-12": {
+    "solids": 1,
+    "volume_mm3": 5142.334608809439,
+    "cut_bounds": [
+      -19.0,
+      -14.441369145103176,
+      19.0,
+      14.441369145103176
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 3.1863740583033113,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-13": {
+    "solids": 1,
+    "volume_mm3": 5147.3044402309315,
+    "cut_bounds": [
+      -19.0,
+      -14.53647859922179,
+      19.0,
+      14.53647859922179
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 3.154345006485082,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-14": {
+    "solids": 1,
+    "volume_mm3": 5186.087656298241,
+    "cut_bounds": [
+      -19.0,
+      -13.858224254849391,
+      19.0,
+      13.858224254849391
+    ],
+    "cut_components": 3,
+    "min_gap_mm": 1.5999999999999994,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "number-15": {
+    "solids": 1,
+    "volume_mm3": 5108.467545869975,
+    "cut_bounds": [
+      -19.0,
+      -14.664726426076832,
+      19.0,
+      14.664726426076832
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 3.2356560784965893,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-16": {
+    "solids": 1,
+    "volume_mm3": 5120.656152055657,
+    "cut_bounds": [
+      -19.0,
+      -14.354947166186356,
+      18.95167431012057,
+      14.354947166186356
+    ],
+    "cut_components": 3,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "number-17": {
+    "solids": 1,
+    "volume_mm3": 5210.6171484829365,
+    "cut_bounds": [
+      -19.0,
+      -14.17567349572512,
+      19.0,
+      14.17567349572512
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 6.485562187449587,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-18": {
+    "solids": 1,
+    "volume_mm3": 5119.230638427184,
+    "cut_bounds": [
+      -19.0,
+      -14.245471877979027,
+      19.0,
+      14.245471877979027
+    ],
+    "cut_components": 4,
+    "min_gap_mm": 1.5999999999999994,
+    "bridges": 2,
+    "bridge_mm": 1.6
+  },
+  "number-19": {
+    "solids": 1,
+    "volume_mm3": 5123.517768381699,
+    "cut_bounds": [
+      -19.0,
+      -14.375661375661375,
+      19.0,
+      14.375661375661375
+    ],
+    "cut_components": 3,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "number-20": {
+    "solids": 1,
+    "volume_mm3": 5149.665929201757,
+    "cut_bounds": [
+      -19.0,
+      -13.382238805970147,
+      18.98072531510912,
+      13.382238805970147
+    ],
+    "cut_components": 3,
+    "min_gap_mm": 1.6,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "number-21": {
+    "solids": 1,
+    "volume_mm3": 5142.33460880944,
+    "cut_bounds": [
+      -19.0,
+      -14.44136914510318,
+      19.0,
+      14.44136914510318
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 3.3855224369472623,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-22": {
+    "solids": 1,
+    "volume_mm3": 5158.594329339164,
+    "cut_bounds": [
+      -19.0,
+      -13.541001228501228,
+      19.0,
+      13.541001228501228
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 2.9877149877149876,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-23": {
+    "solids": 1,
+    "volume_mm3": 5163.192088860307,
+    "cut_bounds": [
+      -19.0,
+      -13.638728323699421,
+      19.0,
+      13.638728323699421
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 2.959537572254334,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-24": {
+    "solids": 1,
+    "volume_mm3": 5198.768991993741,
+    "cut_bounds": [
+      -19.0,
+      -13.069364161849713,
+      19.0,
+      13.069364161849713
+    ],
+    "cut_components": 3,
+    "min_gap_mm": 1.5999999999999996,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "number-25": {
+    "solids": 1,
+    "volume_mm3": 5128.519673706356,
+    "cut_bounds": [
+      -19.0,
+      -13.737186477644494,
+      19.0,
+      13.737186477644494
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 3.0310017136625618,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "number-26": {
+    "solids": 1,
+    "volume_mm3": 5140.783704562409,
+    "cut_bounds": [
+      -19.0,
+      -13.478803367408297,
+      18.951924496351126,
+      13.478803367408297
+    ],
+    "cut_components": 3,
+    "min_gap_mm": 1.5999999999999994,
+    "bridges": 1,
+    "bridge_mm": 1.6
+  },
+  "dots-01": {
+    "solids": 1,
+    "volume_mm3": 5542.683465323613,
+    "cut_bounds": [
+      -3.75,
+      -3.75,
+      3.75,
+      3.75
+    ],
+    "cut_components": 1,
+    "min_gap_mm": 999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-02": {
+    "solids": 1,
+    "volume_mm3": 5489.706930647186,
+    "cut_bounds": [
+      -9.901828996322962,
+      -9.901828996322962,
+      9.901828996322962,
+      9.901828996322962
+    ],
+    "cut_components": 2,
+    "min_gap_mm": 9.899999999999999,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-03": {
+    "solids": 1,
+    "volume_mm3": 5436.7303959708,
+    "cut_bounds": [
+      -9.901828996322962,
+      -9.901828996322962,
+      9.901828996322962,
+      9.901828996322962
+    ],
+    "cut_components": 3,
+    "min_gap_mm": 1.1999999999999995,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-04": {
+    "solids": 1,
+    "volume_mm3": 5383.753861294379,
+    "cut_bounds": [
+      -9.901828996322962,
+      -9.901828996322962,
+      9.901828996322962,
+      9.901828996322962
+    ],
+    "cut_components": 4,
+    "min_gap_mm": 4.803657992645926,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-05": {
+    "solids": 1,
+    "volume_mm3": 5330.77732661799,
+    "cut_bounds": [
+      -9.901828996322962,
+      -9.901828996322962,
+      9.901828996322962,
+      9.901828996322962
+    ],
+    "cut_components": 5,
+    "min_gap_mm": 1.1999999999999995,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-06": {
+    "solids": 1,
+    "volume_mm3": 5344.256424512394,
+    "cut_bounds": [
+      -16.217514421272206,
+      -8.900000000000002,
+      16.217514421272206,
+      8.900000000000002
+    ],
+    "cut_components": 6,
+    "min_gap_mm": 1.1999999999999997,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-07": {
+    "solids": 1,
+    "volume_mm3": 5302.355828597782,
+    "cut_bounds": [
+      -19.000000000000004,
+      -8.900000000000002,
+      19.000000000000004,
+      8.900000000000002
+    ],
+    "cut_components": 7,
+    "min_gap_mm": 1.1999999999999997,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-08": {
+    "solids": 1,
+    "volume_mm3": 5260.455232683167,
+    "cut_bounds": [
+      -19.000000000000004,
+      -8.900000000000002,
+      19.000000000000004,
+      8.900000000000002
+    ],
+    "cut_components": 8,
+    "min_gap_mm": 1.1999999999999997,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-09": {
+    "solids": 1,
+    "volume_mm3": 5218.554636768596,
+    "cut_bounds": [
+      -19.000000000000004,
+      -8.900000000000002,
+      19.000000000000004,
+      8.900000000000002
+    ],
+    "cut_components": 9,
+    "min_gap_mm": 1.1999999999999997,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-10": {
+    "solids": 1,
+    "volume_mm3": 5176.6540408539395,
+    "cut_bounds": [
+      -19.000000000000004,
+      -8.900000000000002,
+      19.000000000000004,
+      8.900000000000002
+    ],
+    "cut_components": 10,
+    "min_gap_mm": 1.1999999999999997,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-11": {
+    "solids": 1,
+    "volume_mm3": 5439.616601942003,
+    "cut_bounds": [
+      -17.203588257944162,
+      -5.533333333333334,
+      17.203588257944162,
+      5.533333333333334
+    ],
+    "cut_components": 11,
+    "min_gap_mm": 1.1999999999999984,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-12": {
+    "solids": 1,
+    "volume_mm3": 5425.430838482162,
+    "cut_bounds": [
+      -19.000000000000004,
+      -5.533333333333334,
+      19.000000000000004,
+      5.533333333333334
+    ],
+    "cut_components": 12,
+    "min_gap_mm": 1.1999999999999984,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-13": {
+    "solids": 1,
+    "volume_mm3": 5411.24507502236,
+    "cut_bounds": [
+      -19.000000000000004,
+      -5.533333333333334,
+      19.000000000000004,
+      5.533333333333334
+    ],
+    "cut_components": 13,
+    "min_gap_mm": 1.1999999999999984,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-14": {
+    "solids": 1,
+    "volume_mm3": 5397.059311562585,
+    "cut_bounds": [
+      -19.000000000000004,
+      -5.533333333333334,
+      19.000000000000004,
+      5.533333333333334
+    ],
+    "cut_components": 14,
+    "min_gap_mm": 1.1999999999999984,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-15": {
+    "solids": 1,
+    "volume_mm3": 5382.87354810273,
+    "cut_bounds": [
+      -19.000000000000004,
+      -5.533333333333334,
+      19.000000000000004,
+      5.533333333333334
+    ],
+    "cut_components": 15,
+    "min_gap_mm": 1.1999999999999984,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-16": {
+    "solids": 1,
+    "volume_mm3": 5368.687784642917,
+    "cut_bounds": [
+      -19.000000000000004,
+      -10.470254924610826,
+      19.000000000000004,
+      10.470254924610826
+    ],
+    "cut_components": 16,
+    "min_gap_mm": 1.1999999999999977,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-17": {
+    "solids": 1,
+    "volume_mm3": 5354.502021183092,
+    "cut_bounds": [
+      -19.000000000000004,
+      -12.266666666666667,
+      19.000000000000004,
+      12.266666666666667
+    ],
+    "cut_components": 17,
+    "min_gap_mm": 1.1999999999999977,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-18": {
+    "solids": 1,
+    "volume_mm3": 5340.316257723265,
+    "cut_bounds": [
+      -19.000000000000004,
+      -12.266666666666667,
+      19.000000000000004,
+      12.266666666666667
+    ],
+    "cut_components": 18,
+    "min_gap_mm": 1.1999999999999977,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-19": {
+    "solids": 1,
+    "volume_mm3": 5326.130494263435,
+    "cut_bounds": [
+      -19.000000000000004,
+      -12.266666666666667,
+      19.000000000000004,
+      12.266666666666667
+    ],
+    "cut_components": 19,
+    "min_gap_mm": 1.1999999999999977,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-20": {
+    "solids": 1,
+    "volume_mm3": 5311.944730803632,
+    "cut_bounds": [
+      -19.000000000000004,
+      -12.266666666666667,
+      19.000000000000004,
+      12.266666666666667
+    ],
+    "cut_components": 20,
+    "min_gap_mm": 1.1999999999999977,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-21": {
+    "solids": 1,
+    "volume_mm3": 5297.75896734382,
+    "cut_bounds": [
+      -19.000000000000004,
+      -12.266666666666667,
+      19.000000000000004,
+      12.266666666666667
+    ],
+    "cut_components": 21,
+    "min_gap_mm": 1.1999999999999977,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-22": {
+    "solids": 1,
+    "volume_mm3": 5283.573203883977,
+    "cut_bounds": [
+      -19.000000000000004,
+      -12.266666666666667,
+      19.000000000000004,
+      12.266666666666667
+    ],
+    "cut_components": 22,
+    "min_gap_mm": 1.1999999999999977,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-23": {
+    "solids": 1,
+    "volume_mm3": 5269.38744042418,
+    "cut_bounds": [
+      -19.000000000000004,
+      -12.266666666666667,
+      19.000000000000004,
+      12.266666666666667
+    ],
+    "cut_components": 23,
+    "min_gap_mm": 1.1999999999999977,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-24": {
+    "solids": 1,
+    "volume_mm3": 5255.201676964373,
+    "cut_bounds": [
+      -19.000000000000004,
+      -12.266666666666667,
+      19.000000000000004,
+      12.266666666666667
+    ],
+    "cut_components": 24,
+    "min_gap_mm": 1.1999999999999977,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-25": {
+    "solids": 1,
+    "volume_mm3": 5241.015913504518,
+    "cut_bounds": [
+      -19.000000000000004,
+      -12.266666666666667,
+      19.000000000000004,
+      12.266666666666667
+    ],
+    "cut_components": 25,
+    "min_gap_mm": 1.1999999999999977,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "dots-26": {
+    "solids": 1,
+    "volume_mm3": 5226.830150044732,
+    "cut_bounds": [
+      -19.000000000000004,
+      -12.266666666666667,
+      19.000000000000004,
+      12.266666666666667
+    ],
+    "cut_components": 26,
+    "min_gap_mm": 1.1999999999999977,
+    "bridges": 0,
+    "bridge_mm": 1.6
+  },
+  "band-A": {
+    "solids": 1,
+    "volume_mm3": 4214.3200000000015
+  },
+  "band-B": {
+    "solids": 1,
+    "volume_mm3": 4214.320000000002
+  },
+  "fit-test": {
+    "solids": 1,
+    "volume_mm3": 1015.6799999999994
+  }
+}

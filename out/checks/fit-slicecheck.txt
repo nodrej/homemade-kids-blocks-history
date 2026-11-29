@@ -1,0 +1,2 @@
+plate 1: 0 h 03 min, 1 g
+  ok   no bridges, overhang walls or supports
