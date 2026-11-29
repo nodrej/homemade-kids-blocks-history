@@ -1,3 +1,61 @@
+# Repair round 2 validation
+
+All 107 STLs were rebuilt. Cap openings have a 0.4 mm painter/bed-side bevel;
+the wood-contact face remains sharp and flat. Counter bridges are 2.4 mm at
+the wood face, preserving BRIDGE_MM=1.6 at the wider openings on the bed face.
+Dot spacing reserves the same 0.8 mm loss, retaining MIN_WEB_MM=1.0. Acute
+font corners use an explicit triangulated planar bevel shell, avoiding CAD
+chamfer/loft failures. Checks on both actual STL faces found no discrepancies
+above 0.08 mm², no missing openings, and no broken meshes.
+
+All 104 caps and both band masks have engraved outer-wall IDs, 0.6 mm deep,
+at least 0.6 mm stroke, leaving 1.0 mm wall. Exported side sections are compared
+with each specific ID, so blank or substituted IDs cannot pass. Coupon text
+is enlarged from 0.65 to 0.90 scale, raising strokes from about 0.35 to 0.48 mm.
+The 7/12/17/22 dot remainders now have adjacent pairs at normal in-group spacing;
+2 alone keeps the diagonal dice face. The contact sheet was viewed directly.
+
+All 107 supplied print orientations pass printcheck with no FAIL. The checker
+now explicitly validates the supplied orientation: the ranking heuristic
+otherwise chose an upside-down dots-05 due to many tiny 45-degree facet warnings,
+despite that inverted candidate having a cantilever FAIL. All 107 parts also
+sliced successfully. Caps have no Bridge or Support paths and under 0.5%
+overhang-wall extrusion. Sample upper-A, upper-R and dots-22 overhang shares:
+0.0013%, 0.0025%, 0.3371%. These are confined to the 45-degree bevel facets
+and shallow 0.6 mm label roofs. Band masks retain supports under hidden spans;
+their support-removal trial is still required. The updated band labels are
+upright in the supplied print orientation.
+
+The editable AD5X project passes the PLA fit settings check. slicecheck.py
+with ORCA_SLICER=/usr/bin/orca-slicer reports 24 min, 8 g rounded, and 1.26%
+internal bridge extrusion. The untouched GUI native export has current
+thumbnails and an estimate of 24 min 9 sec / 8.43 g. The native thumbnail was
+viewed. audit_native.py compares reconstructed G-code extrusion footprints
+with CURRENT CAD collar bodies, labels, coupon geometry and part heights.
+It allows rounded slicer text corners within 0.12 mm and independently checks
+each coupon web to 0.18 mm²; stored hashes record provenance only.
+
+Executed negative CAD controls rejected a widened 1.6-to-2.4 mm coupon web,
+a 70 mm block size, and every collar falsely labeled 0.6, with the native
+package unchanged. Regression tests additionally reject a blank cap, absent
+bevel, shifted opening geometry, a 0.5 mm plastic web inside a nominally wide
+bridge box, a blank skirt, and shifted hand-written dot/baseline references.
+Hand-written A/B/12 opening counts and areas bind three exports independently
+of design-generation formulas. The required full pytest verification follows
+the commit; its exact output is supplied in the worker handoff.
+
+No physical print, printer import, or filament-slot check was performed.
+Tool 0 is intended for physical slot 1, which must be confirmed on the printer.
+Use the fit plate before printing the set. The previous 1.2 mm full-font
+overshoot tolerance is retained; this dispatch did not authorize changing it.
+
+Undo: revert this round-2 commit to restore all earlier CAD, tests, STLs,
+previews and native packages. The pre-change snapshot is git commit
+77897a45e171558a54b09628756476fa21e0c317. No shared backlog or .context files
+were changed because they are outside this worker's allowed paths.
+
+---
+
 # Repair round 1 validation
 
 The owner measured the blocks at 49.2 mm (1 15/16 inch). All 107 STL exports,

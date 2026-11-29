@@ -15,13 +15,15 @@ DESIGNS=list(letters.designs())+list(numbers.designs())+list(dots.designs())
 @pytest.mark.parametrize('id,cuts,bridges',DESIGNS,ids=[x[0] for x in DESIGNS])
 def test_cutouts_webs_and_bridges(id,cuts,bridges):
     assert box(-p.DESIGN_MM/2,-p.DESIGN_MM/2,p.DESIGN_MM/2,p.DESIGN_MM/2).covers(cuts)
-    material=cap_plan(cuts)
+    material=cap_plan(cuts.buffer(p.BEVEL_MM,join_style="mitre"))
     assert material.geom_type=='Polygon', 'Loose counter'
     # Eroding half the required width must not break any material neck.
     assert len(polygons(material.buffer(-p.MIN_WEB_MM/2+0.001)))==1
     assert measure_plan(cuts)>=p.MIN_WEB_MM-1e-6
     for bridge in bridges:
-        assert bridge.bounds[3]-bridge.bounds[1]>=p.BRIDGE_MM-1e-6
+        # Measure the surviving plastic, with the bevel's loss at both edges.
+        plastic = material.intersection(bridge)
+        assert not plastic.buffer(-p.BRIDGE_MM/2+0.001).is_empty
         assert cuts.intersection(bridge).area<1e-6
 
 def test_output_counts():

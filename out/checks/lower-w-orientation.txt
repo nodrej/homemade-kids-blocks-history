@@ -1,3 +1,10 @@
-lower-w.stl: 124 triangles, material PLA (overhang limit 45 deg from vertical, bridge 20 mm)
+lower-w.stl: 834 triangles, material PLA (overhang limit 45 deg from vertical, bridge 20 mm)
  #    score fail warn  overhang  bridges     bed height  down (model coords)   Orca rotate X/Y/Z
- 1   -153.7    0    0        0        0    2601    7.2  [0, 0, -1]             [0.0, -0.0, 0.0]  <- as modelled
+ 1    156.4    0    5       60        0    2541    7.2  [0, 0, -1]             [0.0, -0.0, 0.0]  <- as modelled
+
+as modelled:
+  WARN overhang   slope 45 deg from vertical (limit 45) (11 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (6 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (21 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (19 mm2) at z=0.2
+  WARN overhang   slope 45 deg from vertical (limit 45) (2 mm2) at z=0.2

@@ -36,7 +36,7 @@ def bridge_coupon():
     model = solid_from_plan(plan,1.2)
     for x,width in zip((-11,-4,3,10),BRIDGE_WIDTHS):
         text = label(f'{width:.1f}',x,6)
-        text = affinity.scale(text,0.65,0.65,origin=(x,6))
+        text = affinity.scale(text,0.90,0.90,origin=(x,6))
         model = model.fuse(solid_from_plan(text,0.6,1.2))
     return model
 
