@@ -1,0 +1,3 @@
+# Managed by orca-setup-sync
+scripts:
+  setup: bash .orca/setup.sh
