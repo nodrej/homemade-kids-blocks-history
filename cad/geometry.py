@@ -26,7 +26,7 @@ def raw_text(text, font=None):
     pieces, x = [], 0
     for char in text:
         if char.isspace():
-            x += 2.4
+            x += 9.0   # a real word space at the 30-unit raw size (labels only)
             continue
         path = TextPath((0, 0), char, size=30, prop=FontProperties(fname=str(font or FONT)))
         outers, holes = [], []
@@ -111,7 +111,15 @@ def wall_label(model, text, outer, center_z, height=3.6):
     shape = centered(raw_text(text))
     factor = height/(shape.bounds[3]-shape.bounds[1])
     shape = affinity.scale(shape, factor, factor, origin=(0,0)).buffer(0.16)
-    tool = solid_from_plan(shape, 0.62).rotate(b.Axis.X,90).translate((0,outer+0.02,center_z))
+    # Owner 2026-11-29: read right way up while the stencil sits on the block.
+    # The part is flipped about Y after printing (x and z both negate), and the
+    # X-axis rotation below maps text-right to +x, which reads leftward from +Y.
+    # A vertical mirror is the transform that reads correctly in use (verified
+    # with a Blender render of dots-21 on a block).
+    shape = affinity.scale(shape, 1, -1, origin=(0,0))
+    # Rotating 180 deg about Z puts the label on the -Y wall, the side facing a
+    # painter who is reading the design upright.
+    tool = solid_from_plan(shape, 0.62).rotate(b.Axis.X,90).translate((0,outer+0.02,center_z)).rotate(b.Axis.Z,180)
     return model.cut(tool)
 
 

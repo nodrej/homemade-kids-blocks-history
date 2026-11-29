@@ -27,23 +27,18 @@ def test_font_height_consistency_preserves_andika_overshoot(chars,overshoot):
     assert max(heights)-min(heights)<=overshoot
 
 @pytest.mark.parametrize('n',range(1,27))
-def test_fixed_dot_grid_and_group_separation(n):
+def test_tens_rows_for_big_counts(n):
     pts,d=dots.layout(n)
-    groups=[5]*(n//5)+([n%5] if n%5 else [])
-    cursor=0; grouped=[]
-    for count in groups:
-        grouped.append(pts[cursor:cursor+count]);cursor+=count
-    for i,a in enumerate(grouped):
-        for other in grouped[i+1:]:
-            assert min(math.dist(x,y)-d for x in a for y in other)>=4.5-1e-6
-    assert max(abs(v)+d/2 for pt in pts for v in pt)<=19+1e-6
-    if n in (7,12,17,22):
-        a,b=pts[-2:]
-        assert a[1]==pytest.approx(b[1])
-        assert math.dist(a,b)-d==pytest.approx(1.8)
-    if n==2:
-        assert pts[0][0] < pts[1][0] and pts[0][1] > pts[1][1]
-
+    assert len(pts)==n and d>=3.5 and d<=6.6
+    rows=[pts[i:i+5] for i in range(0,n,5)]
+    for row in rows:
+        assert len({round(y,6) for _,y in row})==1          # each row is level
+        for a,b in zip(row,row[1:]):
+            assert math.dist(a,b)-d==pytest.approx(1.8)    # tight within a five
+    ys=[row[0][1] for row in rows]
+    for r,(a,b) in enumerate(zip(ys,ys[1:])):
+        assert (a-b)-d==pytest.approx(1.8 if r%2==0 else 4.0)  # wider gap between tens
+    assert max(abs(v)+d/2 for pt in pts for v in pt)<=p.DESIGN_MM/2+1e-6
 
 @pytest.mark.parametrize('c',CLEARANCES)
 def test_collars_have_independent_clearance_and_labels(c):
@@ -98,9 +93,9 @@ def test_native_package_matches_current_fit_source():
 
 
 @pytest.mark.parametrize('n,diameter,last',[
-    (2,12.6146319706,[(10.1926840147,-10.1926840147)]),
-    (7,4.8481276761,[(6.0509361620,0),(12.6990638380,0)]),
-    (12,4.8481276761,[(-12.6990638380,-9.375),(-6.0509361620,-9.375)]),
+    (2,5.56,[(3.68,0.0)]),
+    (7,5.56,[(-14.72,-3.68),(-7.36,-3.68)]),
+    (12,5.56,[(-14.72,-8.46),(-7.36,-8.46)]),
 ])
 def test_handwritten_dot_references(n,diameter,last):
     points,d=dots.layout(n)
@@ -132,7 +127,7 @@ def test_handwritten_references_reject_changed_layout_and_baseline(monkeypatch):
     original=dots.layout
     monkeypatch.setattr(dots,'layout',lambda n: ([(x+0.2,y) for x,y in original(n)[0]],original(n)[1]))
     with pytest.raises(AssertionError):
-        test_handwritten_dot_references(7,4.8481276761,[(6.0509361620,0),(12.6990638380,0)])
+        test_handwritten_dot_references(7,5.56,[(-14.72,-3.68),(-7.36,-3.68)])
     original_text=text_outline
     monkeypatch.setitem(globals(),'text_outline',lambda c:affinity.translate(original_text(c),yoff=0.2))
     with pytest.raises(AssertionError):

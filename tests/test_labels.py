@@ -11,14 +11,18 @@ from test_designs import ROOT, DESIGNS
 def expected_label(text,height):
     shape=centered(raw_text(text))
     factor=height/(shape.bounds[3]-shape.bounds[1])
-    return affinity.scale(shape,factor,factor,origin=(0,0)).buffer(0.16)
+    shape=affinity.scale(shape,factor,factor,origin=(0,0)).buffer(0.16)
+    # Mirrored vertically in print coordinates so it reads right way up on the block.
+    return affinity.scale(shape,1,-1,origin=(0,0))
 
 
 def side_opening(mesh,outer,center_z,height):
-    section=mesh.section(plane_origin=(0,outer-0.3,0),plane_normal=(0,1,0))
+    # Labels sit on the -Y wall (facing a painter reading the design upright).
+    section=mesh.section(plane_origin=(0,-(outer-0.3),0),plane_normal=(0,1,0))
     material=Polygon()
     for loop in section.discrete:
-        material=material.symmetric_difference(Polygon([(v[0],v[2]-center_z) for v in loop]).buffer(0))
+        # x negated: the -Y wall is the +Y wall rotated 180 deg about Z.
+        material=material.symmetric_difference(Polygon([(-v[0],v[2]-center_z) for v in loop]).buffer(0))
     return box(-23,-height/2-0.3,23,height/2+0.3).difference(material)
 
 
