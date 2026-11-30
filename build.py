@@ -37,18 +37,14 @@ def preview(id,cuts=None):
                               fill='#253d4b' if face.center().Z>4.1 else '#597f90')
 
     else:
-        half=p.BLOCK_MM/2; plug=half-p.BAND_MM; outer=half+p.CLEARANCE_MM+p.WALL_MM
-        d.rectangle([200-outer*scale,200-outer*scale,200+outer*scale,200+outer*scale],fill='#597f90')
-        v=(half+p.CLEARANCE_MM)*scale
-        d.rectangle([200-v,200-v,200+v,200+v],fill='white')
-        d.rectangle([200-plug*scale,200-plug*scale,200+plug*scale,200+plug*scale],fill='#597f90')
-        offset=(-1 if id.endswith('A') else 1)*p.BLOCK_MM*.18
-        for axis in (0,1):
-            for sign in (-1,1):
-                lo,hi=sorted((sign*(plug-p.BRIDGE_MM),sign*outer))
-                pts=[(lo,offset-p.BRIDGE_MM/2),(hi,offset-p.BRIDGE_MM/2),(hi,offset+p.BRIDGE_MM/2),(lo,offset+p.BRIDGE_MM/2)]
-                if axis: pts=[(y,x) for x,y in pts]
-                d.polygon(xy(pts),fill='#d09a4d')
+        # Project actual CAD faces, including all eight independent legs.
+        model=make_band(id[-1])
+        for face in model.faces():
+            if face.normal_at().Z < 0.99: continue
+            vertices, triangles = face.tessellate(0.05)
+            for tri in triangles:
+                d.polygon(xy([(vertices[j].X, vertices[j].Y) for j in tri]),
+                          fill='#597f90' if face.center().Z < 5 else '#d09a4d')
     font=ImageFont.truetype(str(ROOT/'fonts/Andika-Regular.ttf'),22)
     d.text((200,397),id,fill='#203543',font=font,anchor='mm')
     im.save(ROOT/'out/preview'/f'{id}.png')
@@ -77,6 +73,11 @@ def main():
         b.export_stl(model,ROOT/'out/stl'/f'{id}.stl',tolerance=.025,angular_tolerance=.1)
         preview(id); manifest[id]={'solids':len(model.solids()),'volume_mm3':model.volume}
         print(id,flush=True)
+    if args.only:
+        manifest_path = ROOT/'out/manifest.json'
+        existing = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+        existing.update(manifest)
+        manifest_path.write_text(json.dumps(existing,indent=2))
     if not args.only:
         (ROOT/'out/manifest.json').write_text(json.dumps(manifest,indent=2))
         tiles=[Image.open(ROOT/'out/preview'/f'{id}.png').resize((160,172)) for id in manifest]

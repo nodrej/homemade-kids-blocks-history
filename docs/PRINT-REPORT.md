@@ -1,3 +1,43 @@
+# Support-free band-mask v2 (supersedes the band-mask results below)
+
+The cancelled v1 mask is replaced by a 39.04 mm square solid plug, 4 mm thick,
+eight 3 mm arms and eight independent 2.4 mm radial legs. A uses offsets
++/-9 mm and B uses +/-16 mm. Their arm shadows do not overlap outside the plug.
+The roofs and plug top print flat on the bed; the wood-contact face finishes
+facing upward. Legs clear the first 6 mm of side paint by an additional 1 mm,
+then transition inward at 45 degrees across the next 1 mm. Both leg faces
+transition together, retaining 2.4 mm thickness. Grip inner faces retain the
+specified 0.8 mm clearance below that transition. No collar ring remains.
+Labels are deliberately omitted: the narrow legs cannot fit a legible ID
+without engraving roofs that introduce bridging.
+
+Plate 00 has five A and four B masks, supports OFF and 100% rectilinear infill.
+Solid infill removes the internal bridges that otherwise close sparse infill
+inside the plug. Its real slice has 0% support, 0% bridge (including internal
+bridges) and 0% overhang-wall extrusion. All nine supplied orientations have
+zero printcheck failures or warnings. Independent exported-mesh sections check
+the plug, eight legs, clearance and chamfer, and successive 0.2 mm layers
+within a 45-degree expansion of the preceding layer; no floating starts.
+Separate A/B STL slices and orientation records were also refreshed.
+
+The untouched OrcaSlicer 2.5.2 GUI export from isolated X display :94 passes
+orca/audit_plates.py: Flashforge-AD5X, white PLA, T0 only (intended physical
+slot 1), valid ZIP/MD5, matching native thumbnails, all nine objects, bed
+bounds, and no support or bridge paths. Every motion command matches the
+current checked CLI slice. Estimate: 3 h 20 min 23 sec, 79.24 g.
+The individual mask render, exact arranged plate silhouette and extracted
+native thumbnail were viewed. The native package was committed as c93d3a2
+before the PILOT READY handoff. The required final full test output follows
+in the worker handoff.
+
+Actual painted-block fit, sealing, printer import and physical filament slot
+are untested. No printer was contacted. Reopen the project in Orca after
+replacing an older copy. Reverting the v2 commits restores the pre-task
+snapshot d77e50d14fe32cb9024f0a6808ad905320fc3c28, including the cancelled v1
+package. Shared backlog and .context are outside this worker's allowed files.
+
+---
+
 # Repair round 2 validation
 
 All 107 STLs were rebuilt. Cap openings have a 0.4 mm painter/bed-side bevel;

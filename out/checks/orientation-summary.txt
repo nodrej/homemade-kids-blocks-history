@@ -1,1 +1,1 @@
-Checked 107 parts; 0 tool failures. Review band warnings: supports required.
+Checked 107 parts; 0 tool failures. V2 mask orientation reports refreshed: zero FAIL and zero WARN, no supports required.

@@ -26,16 +26,12 @@ def side_opening(mesh,outer,center_z,height):
     return box(-23,-height/2-0.3,23,height/2+0.3).difference(material)
 
 
-@pytest.mark.parametrize('id', [x[0] for x in DESIGNS]+['band-A','band-B'])
+@pytest.mark.parametrize('id', [x[0] for x in DESIGNS])
 def test_exported_wall_id(id):
     mesh=trimesh.load_mesh(ROOT/'out/stl'/f'{id}.stl')
     text=id.split('-',1)[1]
     height,center_z=3.6,p.PLATE_MM+p.SKIRT_MM/2
     if id.startswith('dots-'):text=str(int(text))+' dots'
-    if id.startswith('band-'):
-        text='BAND '+text
-        height=2.8
-        center_z=p.COLLAR_DROP_MM+p.COLLAR_HEIGHT_MM+p.ARCH_CLEAR_MM+p.BRIDGE_MM-p.COLLAR_HEIGHT_MM/2
     outer=(p.BLOCK_MM+2*p.CLEARANCE_MM)/2+p.WALL_MM
     actual=side_opening(mesh,outer,center_z,height)
     assert actual.symmetric_difference(expected_label(text,height)).area<0.04

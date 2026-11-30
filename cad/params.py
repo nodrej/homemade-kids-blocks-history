@@ -14,3 +14,9 @@ COLLAR_DROP_MM = 6.0  # below the 5.08 mm side band so it never sits on wet band
 COLLAR_HEIGHT_MM = 4.0
 
 BEVEL_MM = 0.4
+
+# Support-free edge-band masks (independent of cap skirt dimensions).
+BAND_ARM_MM = 3.0
+BAND_LEG_MM = 2.4
+BAND_RELIEF_MM = 1.0
+BAND_OFFSETS = {'A': 9.0, 'B': 16.0}

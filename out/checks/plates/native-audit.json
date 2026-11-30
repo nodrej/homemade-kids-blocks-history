@@ -1,8 +1,8 @@
 {
-  "package_sha256": "8555058fb9f7fae04599caeb92b6bd14fa351cf62d7a26c87b3ee00727575d0d",
-  "gcode_md5": "ff5fd53250e4a9f1c5867ff99f5858d2",
-  "seconds": 13839,
-  "grams": 85.06,
+  "package_sha256": "643bac02c6039a12b527f2d47b23ec4c71b9d35ee758dc0b66c0f6bb116cad6d",
+  "gcode_md5": "d00f75bf023a7b45e4ffedffc9f00d89",
+  "seconds": 12023,
+  "grams": 79.24,
   "printer_model_id": "Flashforge-AD5X",
   "tools": [
     0
@@ -15,226 +15,35 @@
   "native_motion_matches_current_checked_stls": true,
   "extrusion_bounds_mm": [
     [
-      11.722,
-      11.722,
+      13.721,
+      13.721,
       0.2
     ],
     [
-      208.278,
-      208.278,
+      206.279,
+      206.279,
       13.96
     ]
   ],
   "extrusion_percent": {
-    "Custom": 0.05143,
-    "Skirt": 0.0797,
-    "Support": 34.28813,
-    "Outer wall": 24.481,
-    "Inner wall": 8.90113,
-    "Top surface": 2.88667,
-    "Support interface": 13.72988,
-    "Overhang wall": 1.00601,
-    "Bridge": 2.05157,
-    "Internal solid infill": 12.52447
+    "Custom": 0.05022,
+    "Skirt": 0.07232,
+    "Inner wall": 9.51706,
+    "Outer wall": 35.08459,
+    "Bottom surface": 2.50192,
+    "Gap infill": 0.30209,
+    "Internal solid infill": 49.37293,
+    "Top surface": 3.09887
   },
   "per_object_special_paths": {
-    "1": {
-      "Support": {
-        "segments": 3953,
-        "z_min": 0.2,
-        "z_max": 8.969
-      },
-      "Support interface": {
-        "segments": 1527,
-        "z_min": 2.067,
-        "z_max": 9.8
-      },
-      "Overhang wall": {
-        "segments": 188,
-        "z_min": 2.92,
-        "z_max": 13.64
-      },
-      "Bridge": {
-        "segments": 215,
-        "z_min": 2.92,
-        "z_max": 2.92
-      }
-    },
-    "2": {
-      "Support": {
-        "segments": 3953,
-        "z_min": 0.2,
-        "z_max": 8.969
-      },
-      "Support interface": {
-        "segments": 1533,
-        "z_min": 2.067,
-        "z_max": 9.8
-      },
-      "Overhang wall": {
-        "segments": 184,
-        "z_min": 2.92,
-        "z_max": 13.64
-      },
-      "Bridge": {
-        "segments": 207,
-        "z_min": 2.92,
-        "z_max": 2.92
-      }
-    },
-    "3": {
-      "Support": {
-        "segments": 3953,
-        "z_min": 0.2,
-        "z_max": 8.969
-      },
-      "Support interface": {
-        "segments": 1527,
-        "z_min": 2.067,
-        "z_max": 9.8
-      },
-      "Overhang wall": {
-        "segments": 188,
-        "z_min": 2.92,
-        "z_max": 13.64
-      },
-      "Bridge": {
-        "segments": 215,
-        "z_min": 2.92,
-        "z_max": 2.92
-      }
-    },
-    "4": {
-      "Support": {
-        "segments": 3953,
-        "z_min": 0.2,
-        "z_max": 8.969
-      },
-      "Support interface": {
-        "segments": 1533,
-        "z_min": 2.067,
-        "z_max": 9.8
-      },
-      "Overhang wall": {
-        "segments": 184,
-        "z_min": 2.92,
-        "z_max": 13.64
-      },
-      "Bridge": {
-        "segments": 207,
-        "z_min": 2.92,
-        "z_max": 2.92
-      }
-    },
-    "5": {
-      "Support": {
-        "segments": 3953,
-        "z_min": 0.2,
-        "z_max": 8.969
-      },
-      "Support interface": {
-        "segments": 1527,
-        "z_min": 2.067,
-        "z_max": 9.8
-      },
-      "Overhang wall": {
-        "segments": 188,
-        "z_min": 2.92,
-        "z_max": 13.64
-      },
-      "Bridge": {
-        "segments": 215,
-        "z_min": 2.92,
-        "z_max": 2.92
-      }
-    },
-    "6": {
-      "Support": {
-        "segments": 3953,
-        "z_min": 0.2,
-        "z_max": 8.969
-      },
-      "Support interface": {
-        "segments": 1533,
-        "z_min": 2.067,
-        "z_max": 9.8
-      },
-      "Overhang wall": {
-        "segments": 184,
-        "z_min": 2.92,
-        "z_max": 13.64
-      },
-      "Bridge": {
-        "segments": 207,
-        "z_min": 2.92,
-        "z_max": 2.92
-      }
-    },
-    "7": {
-      "Support": {
-        "segments": 3953,
-        "z_min": 0.2,
-        "z_max": 8.969
-      },
-      "Support interface": {
-        "segments": 1527,
-        "z_min": 2.067,
-        "z_max": 9.8
-      },
-      "Overhang wall": {
-        "segments": 188,
-        "z_min": 2.92,
-        "z_max": 13.64
-      },
-      "Bridge": {
-        "segments": 215,
-        "z_min": 2.92,
-        "z_max": 2.92
-      }
-    },
-    "8": {
-      "Support": {
-        "segments": 3953,
-        "z_min": 0.2,
-        "z_max": 8.969
-      },
-      "Support interface": {
-        "segments": 1533,
-        "z_min": 2.067,
-        "z_max": 9.8
-      },
-      "Overhang wall": {
-        "segments": 184,
-        "z_min": 2.92,
-        "z_max": 13.64
-      },
-      "Bridge": {
-        "segments": 207,
-        "z_min": 2.92,
-        "z_max": 2.92
-      }
-    },
-    "9": {
-      "Support": {
-        "segments": 3953,
-        "z_min": 0.2,
-        "z_max": 8.969
-      },
-      "Support interface": {
-        "segments": 1527,
-        "z_min": 2.067,
-        "z_max": 9.8
-      },
-      "Overhang wall": {
-        "segments": 188,
-        "z_min": 2.92,
-        "z_max": 13.64
-      },
-      "Bridge": {
-        "segments": 215,
-        "z_min": 2.92,
-        "z_max": 2.92
-      }
-    }
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {}
   }
 }

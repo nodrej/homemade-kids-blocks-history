@@ -56,18 +56,20 @@ def paths(gc, objects):
         x,y,z=nx,ny,nz
     return output,allbounds,segments
 
-def main():
+def main(only=None):
     manifest=json.loads((ROOT/'plates/manifest.json').read_text());reports=[]
+    previous = json.loads((ROOT/'out/checks/plates/summary.json').read_text()) if only else []
+    if only: manifest = [p for p in manifest if p['name'] == only]
     for plate in manifest:
         name=plate['name']; project=ROOT/'plates'/f'{name}.3mf'
         folder=ROOT/'out/checks/plates'/name;folder.mkdir(parents=True,exist_ok=True)
         for index,obj in enumerate(plate['objects']):
             r=run([sys.executable,str(SKILL/'printcheck.py'),str(project),'--material','PLA','--current-only','--top','1','--object',str(index+1)],folder/f'orientation-{index+1}.txt')
-            # Checker uses one-based object selection. Unsupported bridge warnings
-            # for band masks are resolved by bed-only normal supports in the slice.
+            # Checker uses one-based object selection; masks must need no support.
             assert r.returncode==0,(name,index,r.stdout)
             assert not re.search(r'^\s*FAIL\b',r.stdout,re.M),(name,index,r.stdout)
         args=[sys.executable,str(SKILL/'printsettings.py'),'--material','PLA','--purpose','fit','--set','outer_wall_speed=40','--set','brim_type=no_brim']
+        if name == '00-band-masks': args += ['--set','sparse_infill_density=100%','--set','sparse_infill_pattern=rectilinear']
         if plate['supports']: args += ['--supports','--set','support_type=normal(auto)','--set','support_threshold_angle=40']
         r=run(args+['--check',str(project)],folder/'settings.txt')
         assert r.returncode==0,r.stdout
@@ -84,7 +86,7 @@ def main():
             pct=metrics(gc)
             per_object,bounds,segments=paths(gc,plate['objects'])
             if not plate['supports']:
-                assert not any(pct.get(k,0) for k in ('Bridge','Support','Support interface','Support transition')),pct
+                assert not any(pct.get(k,0) for k in ('Bridge','Internal Bridge','Support','Support interface','Support transition')),pct
                 assert pct.get('Overhang wall',0)<.5,pct
             else:
                 assert pct.get('Support',0)>0 and pct.get('Support interface',0)>0
@@ -95,7 +97,12 @@ def main():
         (folder/'metrics.json').write_text(json.dumps(rec,indent=2)+'\n')
         # This is checking evidence only, never a deliverable printer package.
         reports.append(rec)
-        (ROOT/'out/checks/plates/summary.json').write_text(json.dumps(reports,indent=2)+'\n')
+        merged = {r['name']: r for r in previous}
+        merged.update({r['name']: r for r in reports})
+        (ROOT/'out/checks/plates/summary.json').write_text(json.dumps([merged[n] for n in sorted(merged)],indent=2)+'\n')
         print(name,rec['seconds'],rec['grams'],pct,flush=True)
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--only');args=parser.parse_args()
+    main(args.only)
