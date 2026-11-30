@@ -1,0 +1,97 @@
+{
+  "package_sha256": "a2ee19e9d8a0e7bd6cdc3dc7c44b3f7647089b5666dd33b47a2a897622a253cf",
+  "gcode_md5": "43e88ce84c78f13704496713900a16da",
+  "seconds": 8086,
+  "grams": 48.9,
+  "printer_model_id": "Flashforge-AD5X",
+  "tools": [
+    0
+  ],
+  "material": "PLA",
+  "color": "#FFFFFF",
+  "physical_slot_intended": 1,
+  "physical_slot_verified": false,
+  "printer_import_tested": false,
+  "native_motion_matches_current_checked_stls": true,
+  "extrusion_bounds_mm": [
+    [
+      15.521,
+      15.521,
+      0.2
+    ],
+    [
+      204.479,
+      204.479,
+      7.24
+    ]
+  ],
+  "extrusion_percent": {
+    "Custom": 0.10643,
+    "Skirt": 0.15147,
+    "Inner wall": 22.39297,
+    "Outer wall": 27.68211,
+    "Bottom surface": 7.69014,
+    "Gap infill": 1.03594,
+    "Internal solid infill": 32.91684,
+    "Top surface": 8.00159,
+    "Overhang wall": 0.02251
+  },
+  "per_object_special_paths": {
+    "1": {
+      "Overhang wall": {
+        "segments": 5,
+        "z_min": 3.4,
+        "z_max": 6.28
+      }
+    },
+    "2": {
+      "Overhang wall": {
+        "segments": 5,
+        "z_min": 3.4,
+        "z_max": 6.28
+      }
+    },
+    "3": {
+      "Overhang wall": {
+        "segments": 1,
+        "z_min": 6.28,
+        "z_max": 6.28
+      }
+    },
+    "4": {
+      "Overhang wall": {
+        "segments": 1,
+        "z_min": 6.28,
+        "z_max": 6.28
+      }
+    },
+    "5": {
+      "Overhang wall": {
+        "segments": 2,
+        "z_min": 6.28,
+        "z_max": 6.28
+      }
+    },
+    "6": {
+      "Overhang wall": {
+        "segments": 3,
+        "z_min": 5.32,
+        "z_max": 6.28
+      }
+    },
+    "7": {
+      "Overhang wall": {
+        "segments": 1,
+        "z_min": 6.28,
+        "z_max": 6.28
+      }
+    },
+    "8": {
+      "Overhang wall": {
+        "segments": 5,
+        "z_min": 3.56,
+        "z_max": 6.28
+      }
+    }
+  }
+}
