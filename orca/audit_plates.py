@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only audit of the untouched GUI pilot; never repack a native archive."""
+"""Audit untouched native GUI packages; never repack a native archive."""
 import hashlib
 from collections import Counter
 import json
@@ -80,5 +80,5 @@ def audit(name='00-band-masks'):
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser(); parser.add_argument('--only'); args=parser.parse_args()
-    for name in ([args.only] if args.only else ['00a-band-test','00-band-masks']):
+    for name in ([args.only] if args.only else [p['name'] for p in json.loads((ROOT/'plates/manifest.json').read_text())]):
         r=audit(name); print(f"{name}: native audit passed: {r['seconds']} seconds, {r['grams']} g, AD5X / white PLA / T0 -> intended slot 1")
