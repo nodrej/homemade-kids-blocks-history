@@ -1,6 +1,4 @@
 {
-  "band-A": 0,
-  "band-B": 0,
   "dots-01": 0,
   "dots-02": 0,
   "dots-03": 0,
@@ -105,5 +103,6 @@
   "upper-W": 0,
   "upper-X": 0,
   "upper-Y": 0,
-  "upper-Z": 0
+  "upper-Z": 0,
+  "band": 0
 }

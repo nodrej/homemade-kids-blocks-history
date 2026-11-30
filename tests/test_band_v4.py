@@ -1,4 +1,4 @@
-"""Independent sections verify v3 mask lines, arms, clearances and engraving."""
+"""Independent sections verify v4 mask lines, arms, clearances and engraving."""
 import json
 import pytest
 import trimesh
@@ -25,9 +25,9 @@ def legs(offsets, inner, outer):
     return unary_union(shapes)
 
 
-@pytest.mark.parametrize('variant,offsets,count', [('A',[-16,0,16],12),('B',[-8,8],8)])
-def test_exported_band_sections(variant,offsets,count):
-    mesh=trimesh.load_mesh(ROOT/'out/stl'/f'band-{variant}.stl')
+def test_exported_band_sections():
+    offsets, count = [0], 4
+    mesh=trimesh.load_mesh(ROOT/'out/stl/band.stl')
     assert mesh.is_watertight and len(mesh.split())==1
     assert mesh.bounds[:,2]==pytest.approx([0,19.08])
     # Undo the supplied print transform to inspect wood-top z=0 coordinates.
@@ -48,25 +48,17 @@ def test_exported_band_sections(variant,offsets,count):
     assert section(mesh,3.999).symmetric_difference(plug.union(roof)).area<.01
 
 
-def test_variants_expose_each_others_arm_shadows():
-    a=trimesh.load_mesh(ROOT/'out/stl/band-A.stl')
-    b=trimesh.load_mesh(ROOT/'out/stl/band-B.stl')
-    white=box(-19.52,-19.52,19.52,19.52)
-    assert section(a,.1).difference(white).intersection(section(b,.1).difference(white)).area<.01
-
-
-@pytest.mark.parametrize('variant',['A','B'])
-def test_skirt_labels_and_remaining_wall(variant):
-    mesh=trimesh.load_mesh(ROOT/'out/stl'/f'band-{variant}.stl')
+def test_skirt_labels_and_remaining_wall():
+    mesh=trimesh.load_mesh(ROOT/'out/stl/band.stl')
     actual=side_opening(mesh,26.9,14.08,3.6)
-    assert actual.symmetric_difference(expected_label('BAND '+variant,3.6)).area<.04
+    assert actual.symmetric_difference(expected_label('BAND',3.6)).area<.04
     # At 0.61 mm below the outer surface the label is gone: >=1 mm wall remains.
     assert side_opening(mesh,26.59,14.08,3.6).area<.01
 
 
 def test_two_orientation_real_slice_comparison():
-    records=json.loads((ROOT/'out/checks/band-v3/comparison.json').read_text())
-    assert {(r['variant'],r['orientation']) for r in records}=={(v,o) for v in 'AB' for o in ('upside-down','right-side-up')}
+    records=json.loads((ROOT/'out/checks/band-v4/comparison.json').read_text())
+    assert {(r['variant'],r['orientation']) for r in records}=={('band',o) for o in ('upside-down','right-side-up')}
     for r in records:
         shares=r['extrusion_percent']
         assert r['seconds']>0 and r['grams']>0
@@ -80,9 +72,36 @@ def test_native_support_contact_heights():
     import zipfile
     sys.path.insert(0,str(ROOT/'orca'))
     from audit_plates import support_contacts
-    objects=json.loads((ROOT/'plates/manifest.json').read_text())[0]['objects']
+    objects=next(p['objects'] for p in json.loads((ROOT/'plates/manifest.json').read_text()) if p['name']=='00-band-masks')
     with zipfile.ZipFile(ROOT/'plates/00-band-masks.gcode.3mf') as archive:
         text=archive.read('Metadata/plate_1.gcode').decode()
     report=support_contacts(text,objects)
     assert report['all_support_bases_on_bed']
     assert report['support_max_z_mm']<report['skirt_starts_z_mm']
+
+
+def test_dense_grid_support_coverage_and_reported_first_layer_paths():
+    import sys
+    import zipfile
+    sys.path.insert(0,str(ROOT/'orca'))
+    from audit_supports import audit
+    plates=json.loads((ROOT/'plates/manifest.json').read_text())
+    for name in ('00a-band-test','00-band-masks'):
+        plate=next(p for p in plates if p['name']==name)
+        with zipfile.ZipFile(ROOT/'plates'/f'{name}.gcode.3mf') as z:
+            cfg=json.loads(z.read('Metadata/project_settings.config'))
+            assert cfg['support_type']=='normal(auto)' and cfg['support_style']=='grid'
+            assert cfg['support_interface_spacing']=='0'
+            assert int(cfg['support_interface_top_layers'])>=3
+            assert .16<=float(cfg['support_top_z_distance'])<=.2
+            assert float(cfg['support_object_xy_distance'])<=.1
+            report=audit(z.read('Metadata/plate_1.gcode').decode(),plate['objects'])
+        for rec in report.values():
+            assert max(rec['inner_edge_max_uncovered_distance_mm'].values())<=.5
+            assert rec['interface_only_max_inner_edge_gap_away_from_legs_mm']<=.5
+            assert rec['whole_skirt_max_uncovered_distance_mm']<=.5
+            assert rec['min_support_and_model_base_radial_width_mm']>=3
+            assert rec['first_layers_bridge_segments']==0
+            # Keep Orca's first-layer overhang classification visible; never hide
+            # it by disabling overhang detection just to make a report pass.
+            assert rec['literal_no_overhang_path_requirement_passed'] is (rec['first_layers_overhang_wall_segments']==0)

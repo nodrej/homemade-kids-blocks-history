@@ -18,12 +18,12 @@ SKILL=Path.home()/'homelab/agent-skills/fdm-print-design/scripts'
 ENV=dict(os.environ,ORCA_SLICER='/usr/bin/orca-slicer');ENV.pop('APPDIR',None)
 
 def main():
-    folder=ROOT/'out/checks/band-v3';folder.mkdir(exist_ok=True,parents=True)
+    folder=ROOT/'out/checks/band-v4';folder.mkdir(exist_ok=True,parents=True)
     result=[]
     for orientation in ('upside-down','right-side-up'):
-        for variant in ('A','B'):
+        for variant in ('band',):
             stem=f'{variant}-{orientation}'
-            stl=folder/(stem+'.stl');b.export_stl(make_band(variant,orientation),stl,tolerance=.025,angular_tolerance=.1)
+            stl=folder/(stem+'.stl');b.export_stl(make_band(orientation),stl,tolerance=.025,angular_tolerance=.1)
             with zipfile.ZipFile(ROOT/'plates/00-band-masks.3mf') as z:
                 data={n:z.read(n) for n in z.namelist()}
             model=ET.Element(f'{{{NS}}}model',unit='millimeter')
@@ -42,7 +42,7 @@ def main():
                 r=subprocess.run([sys.executable,str(SKILL/(tool+'.py')),str(project),*args],env=ENV,capture_output=True,text=True)
                 (folder/(stem+'-'+tool+'.txt')).write_text(r.stdout+r.stderr)
                 assert 'slice FAILED' not in r.stdout,r.stdout
-            dest=ROOT/'out/checks/tmp/band-v3'/stem;dest.mkdir(exist_ok=True,parents=True)
+            dest=ROOT/'out/checks/tmp/band-v4'/stem;dest.mkdir(exist_ok=True,parents=True)
             r=subprocess.run(['/usr/bin/orca-slicer','--slice','0','--outputdir',str(dest),'--export-3mf','sliced.3mf',str(project)],env=ENV,capture_output=True,text=True)
             (folder/(stem+'-slice.log')).write_text(r.stdout+r.stderr)
             with zipfile.ZipFile(dest/'sliced.3mf') as z:

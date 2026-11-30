@@ -5,9 +5,7 @@ from . import params as p
 from .geometry import solid_from_plan, wall_label
 
 
-def make_band(variant, orientation='upside-down'):
-    if variant not in p.BAND_OFFSETS:
-        raise ValueError(variant)
+def make_band(orientation='upside-down'):
     plug = p.BLOCK_MM / 2 - p.BAND_MM
     inner = p.BLOCK_MM / 2 + p.BAND_CLEARANCE_MM
     outer = inner + p.WALL_MM
@@ -18,7 +16,7 @@ def make_band(variant, orientation='upside-down'):
     result = solid_from_plan(ring, p.BAND_SKIRT_HEIGHT_MM, -p.BAND_MM-p.BAND_SKIRT_HEIGHT_MM)
     arms = []
     for angle in (0, 90, 180, 270):
-        for along in p.BAND_OFFSETS[variant]:
+        for along in p.BAND_OFFSETS:
             roof = solid_from_plan(box(plug-.2, along-p.BAND_ARM_MM/2,
                                        leg_outer, along+p.BAND_ARM_MM/2),
                                    top-p.ARCH_CLEAR_MM, p.ARCH_CLEAR_MM)
@@ -30,7 +28,7 @@ def make_band(variant, orientation='upside-down'):
     # Existing label routine engraves 0.60 mm deep, retaining 1.00 mm wall.
     # Apply in the supplied print coordinates to retain its established reading direction.
     result = result.mirror(b.Plane.XY).translate((0,0,top))
-    result = wall_label(result, 'BAND '+variant, outer,
+    result = wall_label(result, 'BAND', outer,
                         top+p.BAND_MM+p.BAND_SKIRT_HEIGHT_MM/2)
     if orientation == 'upside-down':
         return result

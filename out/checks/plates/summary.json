@@ -1,171 +1,35 @@
 [
   {
-    "name": "00-band-masks",
-    "seconds": 23594,
-    "grams": 142.35,
+    "name": "00a-band-test",
+    "seconds": 2354,
+    "grams": 15.89,
     "extrusion_percent": {
-      "Custom": 0.02956,
-      "Skirt": 0.0458,
-      "Support": 17.47195,
-      "Inner wall": 15.3051,
-      "Outer wall": 29.59895,
-      "Bottom surface": 1.48062,
-      "Gap infill": 0.18676,
-      "Internal solid infill": 30.00319,
-      "Top surface": 2.12489,
-      "Support interface": 3.45383,
-      "Overhang wall": 0.29934
+      "Custom": 0.31033,
+      "Skirt": 0.18354,
+      "Support": 20.01069,
+      "Inner wall": 14.77853,
+      "Outer wall": 23.90522,
+      "Bottom surface": 1.68625,
+      "Gap infill": 0.0935,
+      "Internal solid infill": 33.21957,
+      "Top surface": 2.05234,
+      "Support interface": 3.39269,
+      "Overhang wall": 0.36733
     },
     "per_object_special_paths": {
       "1": {
         "Support": {
-          "segments": 6104,
+          "segments": 5801,
           "z_min": 0.2,
           "z_max": 8.725
         },
         "Support interface": {
-          "segments": 1356,
+          "segments": 1608,
           "z_min": 8.45,
           "z_max": 9.0
         },
         "Overhang wall": {
-          "segments": 216,
-          "z_min": 9.32,
-          "z_max": 16.2
-        }
-      },
-      "2": {
-        "Support": {
-          "segments": 4517,
-          "z_min": 0.2,
-          "z_max": 8.175
-        },
-        "Support interface": {
-          "segments": 1239,
-          "z_min": 8.45,
-          "z_max": 9.0
-        },
-        "Overhang wall": {
-          "segments": 178,
-          "z_min": 9.32,
-          "z_max": 16.2
-        }
-      },
-      "3": {
-        "Support": {
-          "segments": 6104,
-          "z_min": 0.2,
-          "z_max": 8.725
-        },
-        "Support interface": {
-          "segments": 1356,
-          "z_min": 8.45,
-          "z_max": 9.0
-        },
-        "Overhang wall": {
-          "segments": 216,
-          "z_min": 9.32,
-          "z_max": 16.2
-        }
-      },
-      "4": {
-        "Support": {
-          "segments": 4517,
-          "z_min": 0.2,
-          "z_max": 8.175
-        },
-        "Support interface": {
-          "segments": 1239,
-          "z_min": 8.45,
-          "z_max": 9.0
-        },
-        "Overhang wall": {
-          "segments": 178,
-          "z_min": 9.32,
-          "z_max": 16.2
-        }
-      },
-      "5": {
-        "Support": {
-          "segments": 6104,
-          "z_min": 0.2,
-          "z_max": 8.725
-        },
-        "Support interface": {
-          "segments": 1356,
-          "z_min": 8.45,
-          "z_max": 9.0
-        },
-        "Overhang wall": {
-          "segments": 216,
-          "z_min": 9.32,
-          "z_max": 16.2
-        }
-      },
-      "6": {
-        "Support": {
-          "segments": 4517,
-          "z_min": 0.2,
-          "z_max": 8.175
-        },
-        "Support interface": {
-          "segments": 1239,
-          "z_min": 8.45,
-          "z_max": 9.0
-        },
-        "Overhang wall": {
-          "segments": 178,
-          "z_min": 9.32,
-          "z_max": 16.2
-        }
-      },
-      "7": {
-        "Support": {
-          "segments": 6104,
-          "z_min": 0.2,
-          "z_max": 8.725
-        },
-        "Support interface": {
-          "segments": 1356,
-          "z_min": 8.45,
-          "z_max": 9.0
-        },
-        "Overhang wall": {
-          "segments": 216,
-          "z_min": 9.32,
-          "z_max": 16.2
-        }
-      },
-      "8": {
-        "Support": {
-          "segments": 4517,
-          "z_min": 0.2,
-          "z_max": 8.175
-        },
-        "Support interface": {
-          "segments": 1239,
-          "z_min": 8.45,
-          "z_max": 9.0
-        },
-        "Overhang wall": {
-          "segments": 178,
-          "z_min": 9.32,
-          "z_max": 16.2
-        }
-      },
-      "9": {
-        "Support": {
-          "segments": 6104,
-          "z_min": 0.2,
-          "z_max": 8.725
-        },
-        "Support interface": {
-          "segments": 1356,
-          "z_min": 8.45,
-          "z_max": 9.0
-        },
-        "Overhang wall": {
-          "segments": 216,
+          "segments": 131,
           "z_min": 9.32,
           "z_max": 16.2
         }
@@ -173,18 +37,205 @@
     },
     "extrusion_bounds_mm": [
       [
-        11.722,
-        11.722,
+        76.037,
+        76.037,
         0.2
       ],
       [
-        208.278,
-        208.278,
+        143.963,
+        143.963,
         19.08
       ]
     ],
     "slicecheck_returncode": 1,
-    "source_project_sha256": "8347c5b9e91bad736553b7891672db5b279083ba3eb3fa75e3f89e1db9ca684e"
+    "source_project_sha256": "88f96f6d85d13d0a86e0137f5f69876eafa7359c4006b8d2e248fcdf0c272de5"
+  },
+  {
+    "name": "00-band-masks",
+    "seconds": 20442,
+    "grams": 142.38,
+    "extrusion_percent": {
+      "Custom": 0.0346,
+      "Skirt": 0.05345,
+      "Support": 20.08184,
+      "Inner wall": 14.82853,
+      "Outer wall": 23.9861,
+      "Bottom surface": 1.69196,
+      "Gap infill": 0.09382,
+      "Internal solid infill": 33.33196,
+      "Top surface": 2.08696,
+      "Support interface": 3.44222,
+      "Overhang wall": 0.36857
+    },
+    "per_object_special_paths": {
+      "1": {
+        "Support": {
+          "segments": 5801,
+          "z_min": 0.2,
+          "z_max": 8.725
+        },
+        "Support interface": {
+          "segments": 1608,
+          "z_min": 8.45,
+          "z_max": 9.0
+        },
+        "Overhang wall": {
+          "segments": 131,
+          "z_min": 9.32,
+          "z_max": 16.2
+        }
+      },
+      "2": {
+        "Support": {
+          "segments": 5801,
+          "z_min": 0.2,
+          "z_max": 8.725
+        },
+        "Support interface": {
+          "segments": 1608,
+          "z_min": 8.45,
+          "z_max": 9.0
+        },
+        "Overhang wall": {
+          "segments": 131,
+          "z_min": 9.32,
+          "z_max": 16.2
+        }
+      },
+      "3": {
+        "Support": {
+          "segments": 5801,
+          "z_min": 0.2,
+          "z_max": 8.725
+        },
+        "Support interface": {
+          "segments": 1608,
+          "z_min": 8.45,
+          "z_max": 9.0
+        },
+        "Overhang wall": {
+          "segments": 131,
+          "z_min": 9.32,
+          "z_max": 16.2
+        }
+      },
+      "4": {
+        "Support": {
+          "segments": 5801,
+          "z_min": 0.2,
+          "z_max": 8.725
+        },
+        "Support interface": {
+          "segments": 1608,
+          "z_min": 8.45,
+          "z_max": 9.0
+        },
+        "Overhang wall": {
+          "segments": 131,
+          "z_min": 9.32,
+          "z_max": 16.2
+        }
+      },
+      "5": {
+        "Support": {
+          "segments": 5801,
+          "z_min": 0.2,
+          "z_max": 8.725
+        },
+        "Support interface": {
+          "segments": 1608,
+          "z_min": 8.45,
+          "z_max": 9.0
+        },
+        "Overhang wall": {
+          "segments": 131,
+          "z_min": 9.32,
+          "z_max": 16.2
+        }
+      },
+      "6": {
+        "Support": {
+          "segments": 5801,
+          "z_min": 0.2,
+          "z_max": 8.725
+        },
+        "Support interface": {
+          "segments": 1608,
+          "z_min": 8.45,
+          "z_max": 9.0
+        },
+        "Overhang wall": {
+          "segments": 131,
+          "z_min": 9.32,
+          "z_max": 16.2
+        }
+      },
+      "7": {
+        "Support": {
+          "segments": 5801,
+          "z_min": 0.2,
+          "z_max": 8.725
+        },
+        "Support interface": {
+          "segments": 1608,
+          "z_min": 8.45,
+          "z_max": 9.0
+        },
+        "Overhang wall": {
+          "segments": 131,
+          "z_min": 9.32,
+          "z_max": 16.2
+        }
+      },
+      "8": {
+        "Support": {
+          "segments": 5801,
+          "z_min": 0.2,
+          "z_max": 8.725
+        },
+        "Support interface": {
+          "segments": 1608,
+          "z_min": 8.45,
+          "z_max": 9.0
+        },
+        "Overhang wall": {
+          "segments": 131,
+          "z_min": 9.32,
+          "z_max": 16.2
+        }
+      },
+      "9": {
+        "Support": {
+          "segments": 5801,
+          "z_min": 0.2,
+          "z_max": 8.725
+        },
+        "Support interface": {
+          "segments": 1608,
+          "z_min": 8.45,
+          "z_max": 9.0
+        },
+        "Overhang wall": {
+          "segments": 131,
+          "z_min": 9.32,
+          "z_max": 16.2
+        }
+      }
+    },
+    "extrusion_bounds_mm": [
+      [
+        12.037,
+        12.037,
+        0.2
+      ],
+      [
+        207.963,
+        207.963,
+        19.08
+      ]
+    ],
+    "slicecheck_returncode": 1,
+    "source_project_sha256": "454528b24cd583630255458b3160cce895641a20555da3f69c56e1f1fc0e5964"
   },
   {
     "name": "01-upper-A-I",

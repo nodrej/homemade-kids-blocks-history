@@ -6,8 +6,8 @@ import zipfile
 from PIL import Image, ImageDraw
 ROOT=Path(__file__).resolve().parents[1]
 
-def main():
-    with zipfile.ZipFile(ROOT/'plates/00-band-masks.gcode.3mf') as archive:
+def main(name='00-band-masks'):
+    with zipfile.ZipFile(ROOT/'plates'/f'{name}.gcode.3mf') as archive:
         text=archive.read('Metadata/plate_1.gcode').decode()
     segments=[];x=y=z=0.;kind='';width=.42
     for line in text.splitlines():
@@ -32,5 +32,23 @@ def main():
                 color='#43bf76' if support else '#eeeede'
                 draw.line((origin+x*scale,55+(220-y)*scale,origin+nx*scale,55+(220-ny)*scale),fill=color,width=max(1,round(width*scale)))
         draw.text((origin+12,950),'Green = support / interface; cream = mask. T0 -> intended physical slot 1.',fill='#203543',font_size=17)
-    image.save(ROOT/'out/preview/plates/00-band-masks-supports.png')
-if __name__=='__main__':main()
+    image.save(ROOT/'out/preview/plates'/f'{name}-supports.png')
+    if name=='00a-band-test':
+        from audit_supports import segments as actual_segments
+        ss=actual_segments(text)
+        im=Image.new('RGB',(1560,880),'#ece8df'); d=ImageDraw.Draw(im)
+        for panel,height in enumerate((.2,9.0)):
+            ox=panel*780+25; oy=90; scale=12
+            d.rectangle((ox,oy,ox+744,oy+744),fill='#212b36')
+            d.text((ox,22),'Support base Z=0.20 mm' if panel==0 else 'Solid skirt interface Z=9.00 mm',fill='#203543',font_size=24)
+            for kind,x,y,nx,ny,z,w,e in ss:
+                if abs(z-height)>.001:continue
+                color='#55d884' if kind.startswith('Support') else '#eeeede'
+                d.line((ox+(x-79)*scale,oy+(141-y)*scale,ox+(nx-79)*scale,oy+(141-ny)*scale),fill=color,width=max(1,round(w*scale)))
+            for radial,color in ((25.3,'#ff875c'),(26.9,'#47baff')):
+                d.rectangle((ox+(31-radial)*scale,oy+(31-radial)*scale,ox+(31+radial)*scale,oy+(31+radial)*scale),outline=color,width=2)
+            d.text((ox,842),'Orange = inner paint edge; blue = skirt outside; green = support',fill='#203543',font_size=17)
+        im.save(ROOT/'out/preview/plates/00a-band-test-skirt-support-detail.png')
+
+if __name__=='__main__':
+    main('00a-band-test'); main()

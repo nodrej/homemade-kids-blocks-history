@@ -22,4 +22,4 @@ BAND_RELIEF_MM = 1.0
 BAND_CLEARANCE_MM = 0.7
 BAND_PLUG_MM = 4.0
 BAND_SKIRT_HEIGHT_MM = 10.0
-BAND_OFFSETS = {'A': (-16.0, 0.0, 16.0), 'B': (-8.0, 8.0)}
+BAND_OFFSETS = (0.0,)  # one centered connector per side

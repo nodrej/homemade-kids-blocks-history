@@ -13,13 +13,13 @@ NS = {'m':'http://schemas.microsoft.com/3dmanufacturing/core/2015/02'}
 MANIFEST = json.loads((ROOT/'plates/manifest.json').read_text())
 
 def expected_inventory():
-    result=[('00-band-masks',Counter({'band-A':5,'band-B':4}))]
+    result=[('00-band-masks',Counter({'band':9}))]
     for kind,labels in [('upper','ABCDEFGHIJKLMNOPQRSTUVWXYZ'),('lower','abcdefghijklmnopqrstuvwxyz'),
                         ('number',[f'{i:02d}' for i in range(1,27)]),('dots',[f'{i:02d}' for i in range(1,27)])]:
         for start in (0,9,18):
             group=labels[start:start+9]
             result.append((f'{len(result):02d}-{kind}-{group[0]}-{group[-1]}',Counter(f'{kind}-{x}' for x in group)))
-    return result
+    return [('00a-band-test',Counter({'band':1}))]+result
 
 def read_project(plate):
     with zipfile.ZipFile(ROOT/'plates'/f"{plate['name']}.3mf") as z:
@@ -27,7 +27,7 @@ def read_project(plate):
 
 def test_inventory_order_and_cap_uniqueness():
     expected=expected_inventory()
-    assert len(MANIFEST)==13
+    assert len(MANIFEST)==14
     assert [p['name'] for p in MANIFEST]==[n for n,_ in expected]
     actual=[]
     for p,(name,counts) in zip(MANIFEST,expected):
@@ -77,7 +77,7 @@ def test_bed_clearance_and_nonoverlap_including_adhesion_margin():
             ys=[float(v.attrib['y'])+t[10] for v in vertices]
             # Masks have 6.4 mm between boxes. The single global skirt is
             # audited by extrusion width in the native G-code bounds check.
-            margin = 3.1 if plate['name']=='00-band-masks' else 4.5
+            margin = 3.1 if plate['name'].startswith('00') else 4.5
             b=(min(xs)-margin,min(ys)-margin,max(xs)+margin,max(ys)+margin)
             assert b[0]>0 and b[1]>0 and b[2]<220 and b[3]<219
             bounds.append(b)
@@ -87,7 +87,7 @@ def test_bed_clearance_and_nonoverlap_including_adhesion_margin():
 
 def test_support_settings_and_actual_slices():
     reports=json.loads((ROOT/'out/checks/plates/summary.json').read_text())
-    assert len(reports)==13
+    assert len(reports)==14
     for plate,report in zip(MANIFEST,reports):
         _,metadata,cfg=read_project(plate)
         assert cfg['enable_support']==('1' if plate['name'].startswith('00') else '0')
@@ -101,7 +101,7 @@ def test_support_settings_and_actual_slices():
         project=ROOT/'plates'/f"{plate['name']}.3mf"
         assert hashlib.sha256(project.read_bytes()).hexdigest()==report['source_project_sha256']
         assert report['seconds']>0 and report['grams']>0
-        if plate['name']=='00-band-masks':
+        if plate['name'].startswith('00'):
             assert cfg['sparse_infill_density']=='100%'
             assert cfg['sparse_infill_pattern']=='rectilinear'
             assert all(paths.get('Support',{}).get('segments',0)>0 and paths.get('Support interface',{}).get('segments',0)>0 for paths in report['per_object_special_paths'].values())
@@ -118,24 +118,33 @@ def test_support_settings_and_actual_slices():
         assert 'all recommended settings already match' in (logs/'settings.txt').read_text()
         assert 'slice FAILED' not in (logs/'slicecheck.txt').read_text()
 
-def test_native_pilot_only_and_audit_provenance():
-    assert [p.name for p in (ROOT/'plates').glob('*.gcode.3mf')]==['00-band-masks.gcode.3mf']
-    report=json.loads((ROOT/'out/checks/plates/native-audit.json').read_text())
-    path=ROOT/'plates/00-band-masks.gcode.3mf'
-    assert hashlib.sha256(path.read_bytes()).hexdigest()==report['package_sha256']
-    assert report['native_motion_matches_current_checked_stls'] is True
-    assert not any(report['extrusion_percent'].get(k,0) for k in ('Bridge','Internal Bridge'))
-    assert report['extrusion_percent']['Support']>0 and report['extrusion_percent']['Support interface']>0
-    assert report['printer_model_id']=='Flashforge-AD5X'
-    assert report['tools']==[0] and report['physical_slot_intended']==1
-    assert report['physical_slot_verified'] is False and report['printer_import_tested'] is False
-    with zipfile.ZipFile(path) as z:
-        assert z.testzip() is None
-        gc=z.read('Metadata/plate_1.gcode')
-        assert hashlib.md5(gc).hexdigest()==z.read('Metadata/plate_1.gcode.md5').decode().strip().lower()
-        assert set(re.findall(rb'^T(\d+)\b',gc,re.M))=={b'0'}
-        assert z.read('Metadata/plate_1.png')==(ROOT/'out/preview/plates/00-band-masks-native.png').read_bytes()
+def test_native_packages_and_audit_provenance():
+    names = ['00a-band-test','00-band-masks']
+    assert {p.name for p in (ROOT/'plates').glob('*.gcode.3mf')}=={n+'.gcode.3mf' for n in names}
+    for name in names:
+        report=json.loads((ROOT/'out/checks/plates'/f'{name}-native-audit.json').read_text())
+        path=ROOT/'plates'/f'{name}.gcode.3mf'
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==report['package_sha256']
+        assert report['native_motion_matches_current_checked_stls'] is True
+        assert not any(report['extrusion_percent'].get(k,0) for k in ('Bridge','Internal Bridge'))
+        assert report['extrusion_percent']['Support']>0 and report['extrusion_percent']['Support interface']>0
+        assert report['printer_model_id']=='Flashforge-AD5X'
+        assert report['tools']==[0] and report['physical_slot_intended']==1
+        assert report['physical_slot_verified'] is False and report['printer_import_tested'] is False
+        with zipfile.ZipFile(path) as z:
+            assert z.testzip() is None
+            gc=z.read('Metadata/plate_1.gcode')
+            assert hashlib.md5(gc).hexdigest()==z.read('Metadata/plate_1.gcode.md5').decode().strip().lower()
+            assert set(re.findall(rb'^T(\d+)\b',gc,re.M))=={b'0'}
+            assert z.read('Metadata/plate_1.png')==(ROOT/'out/preview/plates'/f'{name}-native.png').read_bytes()
     for p in MANIFEST:
         image=ROOT/'out/preview/plates'/f"{p['name']}.png"
         assert image.read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
         assert image.stat().st_size>1000
+
+
+def test_pilot_center_and_four_arm_inventory():
+    pilot = next(p for p in MANIFEST if p['name']=='00a-band-test')
+    assert len(pilot['objects'])==1
+    assert pilot['objects'][0]['id']=='band'
+    assert pilot['objects'][0]['center_mm']==[110,110]

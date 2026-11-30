@@ -30,8 +30,8 @@ def test_output_counts():
     ids=json.loads((ROOT/'out/manifest.json').read_text())
     for prefix in ('upper','lower','number','dots'):
         assert sum(id.startswith(prefix+'-') for id in ids)==26
-    assert sum(id.startswith('band-') for id in ids)==2
-    assert 'fit-test' in ids and len(ids)==107
+    assert 'band' in ids and not any(id.startswith('band-') for id in ids)
+    assert 'fit-test' in ids and len(ids)==106
     assert {f.stem for f in (ROOT/'out/stl').glob('*.stl')}==set(ids)
 
 @pytest.mark.parametrize('path',sorted((ROOT/'out/stl').glob('*.stl')),ids=lambda p:p.stem)
@@ -61,7 +61,7 @@ def test_cap_socket_measured_from_cad():
 
 def test_band_masks_and_fit_valid():
     assert make_fit().is_valid and len(make_fit().solids())==6
-    for model in (make_band('A'),make_band('B')):
+    for model in (make_band(),):
         assert model.is_valid and len(model.solids())==1
     assert p.ARCH_CLEAR_MM>=2
     assert p.COLLAR_DROP_MM>p.BAND_MM

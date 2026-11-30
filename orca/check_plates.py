@@ -69,7 +69,7 @@ def main(only=None):
             assert r.returncode==0,(name,index,r.stdout)
             assert not re.search(r'^\s*FAIL\b',r.stdout,re.M),(name,index,r.stdout)
         args=[sys.executable,str(SKILL/'printsettings.py'),'--material','PLA','--purpose','fit','--set','outer_wall_speed=40','--set','brim_type=no_brim']
-        if name == '00-band-masks': args += ['--set','sparse_infill_density=100%','--set','sparse_infill_pattern=rectilinear']
+        if name.startswith('00'): args += ['--set','sparse_infill_density=100%','--set','sparse_infill_pattern=rectilinear']
         if plate['supports']: args += ['--supports','--set','support_type=normal(auto)','--set','support_threshold_angle=40']
         r=run(args+['--check',str(project)],folder/'settings.txt')
         assert r.returncode==0,r.stdout
@@ -99,7 +99,7 @@ def main(only=None):
         reports.append(rec)
         merged = {r['name']: r for r in previous}
         merged.update({r['name']: r for r in reports})
-        (ROOT/'out/checks/plates/summary.json').write_text(json.dumps([merged[n] for n in sorted(merged)],indent=2)+'\n')
+        (ROOT/'out/checks/plates/summary.json').write_text(json.dumps([merged[p['name']] for p in json.loads((ROOT/'plates/manifest.json').read_text()) if p['name'] in merged],indent=2)+'\n')
         print(name,rec['seconds'],rec['grams'],pct,flush=True)
 
 if __name__=='__main__':

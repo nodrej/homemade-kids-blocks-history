@@ -1455,16 +1455,12 @@
     "bridges": 0,
     "bridge_mm": 1.6
   },
-  "band-A": {
-    "solids": 1,
-    "volume_mm3": 10544.012405378748
-  },
-  "band-B": {
-    "solids": 1,
-    "volume_mm3": 10164.512180843916
-  },
   "fit-test": {
     "solids": 6,
     "volume_mm3": 7699.605417161253
+  },
+  "band": {
+    "solids": 1,
+    "volume_mm3": 9792.464682653066
   }
 }
