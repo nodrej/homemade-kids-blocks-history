@@ -119,7 +119,7 @@ def test_support_settings_and_actual_slices():
         assert 'slice FAILED' not in (logs/'slicecheck.txt').read_text()
 
 def test_native_packages_and_audit_provenance():
-    names = ['00a-band-test','00-band-masks']
+    names = [plate['name'] for plate in MANIFEST]
     assert {p.name for p in (ROOT/'plates').glob('*.gcode.3mf')}=={n+'.gcode.3mf' for n in names}
     for name in names:
         report=json.loads((ROOT/'out/checks/plates'/f'{name}-native-audit.json').read_text())
@@ -136,6 +136,15 @@ def test_native_packages_and_audit_provenance():
             gc=z.read('Metadata/plate_1.gcode')
             assert hashlib.md5(gc).hexdigest()==z.read('Metadata/plate_1.gcode.md5').decode().strip().lower()
             assert set(re.findall(rb'^T(\d+)\b',gc,re.M))=={b'0'}
+            for key,value in {'filament_type':'PLA','nozzle_temperature':'210',
+                              'nozzle_temperature_initial_layer':'215','textured_plate_temp':'60',
+                              'textured_plate_temp_initial_layer':'60','curr_bed_type':'Textured PEI Plate'}.items():
+                assert re.search(rb'^; '+key.encode()+rb' = '+re.escape(value.encode())+rb'$',gc,re.M)
+            info=ET.fromstring(z.read('Metadata/slice_info.config'))
+            objects=info.findall('.//plate/object')
+            plate=next(p for p in MANIFEST if p['name']==name)
+            assert Counter(re.sub(r'_id_\d+_copy_\d+$','',o.attrib['name']) for o in objects)==Counter(o['id'] for o in plate['objects'])
+            assert all(o.attrib['skipped']=='false' for o in objects)
             assert z.read('Metadata/plate_1.png')==(ROOT/'out/preview/plates'/f'{name}-native.png').read_bytes()
     for p in MANIFEST:
         image=ROOT/'out/preview/plates'/f"{p['name']}.png"

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Read-only audit of the untouched GUI pilot; never repack a native archive."""
+"""Audit untouched native GUI packages; never repack a native archive."""
 import hashlib
+from collections import Counter
 import json
 from pathlib import Path
 import re
@@ -41,7 +42,7 @@ def audit(name='00-band-masks'):
         assert '; thumbnail begin ' in text
         objects=info.findall('.//plate/object')
         assert len(objects)==len(plate['objects']) and all(o.attrib.get('skipped')=='false' for o in objects)
-        assert all(o.attrib['name'].startswith('band') for o in objects)
+        assert Counter(re.sub(r'_id_\d+_copy_\d+$','',o.attrib['name']) for o in objects)==Counter(o['id'] for o in plate['objects']), 'Object inventory differs from manifest'
         for n in ('Metadata/plate_1.png','Metadata/plate_1_small.png','Metadata/top_1.png','Metadata/pick_1.png','Metadata/plate_no_light_1.png'):
             data=z.read(n);assert data.startswith(b'\x89PNG\r\n\x1a\n') and len(data)>100
         for member in z.namelist():
@@ -57,6 +58,10 @@ def audit(name='00-band-masks'):
         assert cfg['enable_support']=='0'
         assert cfg['nozzle_temperature_initial_layer']==['215'] and cfg['nozzle_temperature']==['210']
         assert cfg['textured_plate_temp']==['60']
+        for key,value in {'filament_type':'PLA','nozzle_temperature':'210',
+                          'nozzle_temperature_initial_layer':'215','textured_plate_temp':'60',
+                          'textured_plate_temp_initial_layer':'60','curr_bed_type':'Textured PEI Plate'}.items():
+            assert re.search(r'^; '+key+r' = '+re.escape(value)+r'$',text,re.M), (key,value)
         cli=(ROOT/'out/checks/plates'/name/'plate_1.gcode').read_text()
         assert motion(text)==motion(cli),'Native geometry/motion differs from checked current STL slice'
         regions,bounds,_=paths(text,plate['objects'])
@@ -75,5 +80,5 @@ def audit(name='00-band-masks'):
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser(); parser.add_argument('--only'); args=parser.parse_args()
-    for name in ([args.only] if args.only else ['00a-band-test','00-band-masks']):
+    for name in ([args.only] if args.only else [p['name'] for p in json.loads((ROOT/'plates/manifest.json').read_text())]):
         r=audit(name); print(f"{name}: native audit passed: {r['seconds']} seconds, {r['grams']} g, AD5X / white PLA / T0 -> intended slot 1")

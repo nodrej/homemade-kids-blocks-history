@@ -1,0 +1,104 @@
+{
+  "package_sha256": "3d54c38094ae3ed1a1a97ba35a4edfacea97a6db314e2143cd9068c917dcf4b3",
+  "gcode_md5": "97ac0293453b2f0190fd26b8f7704bd4",
+  "seconds": 9037,
+  "grams": 55.84,
+  "printer_model_id": "Flashforge-AD5X",
+  "tools": [
+    0
+  ],
+  "material": "PLA",
+  "color": "#FFFFFF",
+  "physical_slot_intended": 1,
+  "physical_slot_verified": false,
+  "printer_import_tested": false,
+  "native_motion_matches_current_checked_stls": true,
+  "extrusion_bounds_mm": [
+    [
+      15.521,
+      15.521,
+      0.2
+    ],
+    [
+      204.479,
+      204.479,
+      7.24
+    ]
+  ],
+  "extrusion_percent": {
+    "Custom": 0.09348,
+    "Skirt": 0.13957,
+    "Inner wall": 21.92987,
+    "Outer wall": 27.56753,
+    "Bottom surface": 7.83299,
+    "Gap infill": 0.86248,
+    "Internal solid infill": 33.54839,
+    "Top surface": 7.96802,
+    "Overhang wall": 0.05767
+  },
+  "per_object_special_paths": {
+    "1": {
+      "Overhang wall": {
+        "segments": 3,
+        "z_min": 6.12,
+        "z_max": 6.28
+      }
+    },
+    "2": {
+      "Overhang wall": {
+        "segments": 2,
+        "z_min": 4.52,
+        "z_max": 6.28
+      }
+    },
+    "3": {
+      "Overhang wall": {
+        "segments": 5,
+        "z_min": 3.88,
+        "z_max": 6.28
+      }
+    },
+    "4": {
+      "Overhang wall": {
+        "segments": 2,
+        "z_min": 4.52,
+        "z_max": 6.28
+      }
+    },
+    "5": {
+      "Overhang wall": {
+        "segments": 7,
+        "z_min": 3.72,
+        "z_max": 6.28
+      }
+    },
+    "6": {
+      "Overhang wall": {
+        "segments": 3,
+        "z_min": 3.4,
+        "z_max": 6.28
+      }
+    },
+    "7": {
+      "Overhang wall": {
+        "segments": 3,
+        "z_min": 3.4,
+        "z_max": 6.28
+      }
+    },
+    "8": {
+      "Overhang wall": {
+        "segments": 3,
+        "z_min": 4.52,
+        "z_max": 6.28
+      }
+    },
+    "9": {
+      "Overhang wall": {
+        "segments": 1,
+        "z_min": 6.28,
+        "z_max": 6.28
+      }
+    }
+  }
+}
