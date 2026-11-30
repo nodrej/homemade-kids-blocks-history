@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Slice every STL separately, checking actual tool paths, including supports.
 
-Uses the same AD5X settings as the fit coupon. Band masks get normal supports
-from the plate with a 0.16 mm top gap, under the hidden plug/collar surfaces.
+Uses the same AD5X settings as the fit coupon. V2 masks use solid infill
+and supports OFF so no internal bridges close sparse infill.
 CLI outputs here are CHECKS ONLY, never stock-firmware printer packages.
 """
 import json,os,subprocess,tempfile,zipfile,sys
@@ -15,9 +15,10 @@ from slicecheck import line_types
 def check(path):
     settings=json.loads((ROOT/'orca/ad5x-fit-settings.json').read_text())
     band=path.stem.startswith('band-')
-    settings.update({'enable_support':'1' if band else '0','support_type':'normal(auto)',
+    settings.update({'enable_support':'0','support_type':'normal(auto)',
                      'support_on_build_plate_only':'1','support_top_z_distance':'0.16',
                      'support_interface_top_layers':'3'})
+    if band: settings.update(sparse_infill_density='100%', sparse_infill_pattern='rectilinear')
     with tempfile.TemporaryDirectory(prefix='stencil-slice-') as t:
         t=Path(t); config=t/'settings.json';config.write_text(json.dumps(settings))
         env=dict(os.environ);env.pop('APPDIR',None)
@@ -31,7 +32,7 @@ def check(path):
             gc=z.read('Metadata/plate_1.gcode').decode()
             types=line_types(gc)
             total=sum(types.values())
-            return path.stem,{'supported':band,'extrusion_percent':{k:round(100*v/total,4) for k,v in types.items()},
+            return path.stem,{'supported':False,'extrusion_percent':{k:round(100*v/total,4) for k,v in types.items()},
                               'slice_info':z.read('Metadata/slice_info.config').decode()}
 
 if __name__=='__main__':

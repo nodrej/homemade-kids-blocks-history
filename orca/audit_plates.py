@@ -54,14 +54,12 @@ def audit():
         cfg=json.loads(z.read('Metadata/project_settings.config'))
         assert cfg['curr_bed_type']=='Textured PEI Plate'
         assert cfg['printer_model']=='Flashforge AD5X'
-        assert cfg['support_on_build_plate_only']=='1' and cfg['enable_support']=='1'
+        assert cfg['support_on_build_plate_only']=='1' and cfg['enable_support']=='0'
         assert cfg['support_top_z_distance']=='0.16' and cfg['support_interface_top_layers']=='3'
         cli=(ROOT/'out/checks/plates/00-band-masks/plate_1.gcode').read_text()
         assert motion(text)==motion(cli),'Native geometry/motion differs from checked current STL slice'
         regions,bounds,_=paths(text,plate['objects'])
-        for region in regions.values():
-            assert region['Support interface']['z_max']<=9.81
-            assert region['Bridge']['z_max']<=2.93
+        assert not any(metrics(text).get(k,0) for k in ('Support','Support interface','Support transition','Bridge','Internal Bridge'))
         report={'package_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'gcode_md5':md5,
                 'seconds':int(meta['prediction']),'grams':float(meta['weight']),
                 'printer_model_id':meta['printer_model_id'],'tools':[0],'material':'PLA','color':'#FFFFFF',

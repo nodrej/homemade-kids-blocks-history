@@ -84,7 +84,7 @@ def png(path, objects):
     raw = b''.join(b'\0'+pixels[y*w*3:(y+1)*w*3] for y in range(h))
     path.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>2I5B',w,h,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b''))
 
-def main():
+def main(only=None):
     with zipfile.ZipFile(ROOT/'orca/fit-test.3mf') as z:
         base = {n:z.read(n) for n in z.namelist() if not n.startswith('3D/Objects/') and not n.endswith('.png')}
     # Retain only the model relationship; the fit project's thumbnails do not
@@ -107,9 +107,16 @@ def main():
                      'support_threshold_angle':'40', 'support_object_xy_distance':'0.3'})
     for k in ('name','type','from'): settings.pop(k,None)
     all_records = []
+    previous = {r['name']: r for r in json.loads((ROOT/'plates/manifest.json').read_text())} if only else {}
     for name, ids in plan():
-        cfg = dict(settings, enable_support='1' if name.startswith('00') else '0')
+        if only and name != only:
+            all_records.append(previous[name])
+            continue
+        cfg = dict(settings, enable_support='0')
+        if name.startswith('00'):
+            cfg.update(sparse_infill_density='100%', sparse_infill_pattern='rectilinear')
         changed = 'enable_support;outer_wall_speed;brim_type;brim_width;skirt_loops;skirt_distance;support_type;support_on_build_plate_only;support_top_z_distance;support_interface_top_layers;support_threshold_angle;support_object_xy_distance'
+        if name.startswith('00'): changed += ';sparse_infill_density;sparse_infill_pattern'
         cfg['different_settings_to_system'] = [changed, 'machine_start_gcode', 'filament_colour']
         model = ET.Element(f'{{{NS}}}model',unit='millimeter')
         ET.SubElement(model,f'{{{NS}}}metadata',name='Application').text='OrcaSlicer-2.5.2'
@@ -147,4 +154,7 @@ def main():
         print(name, len(ids), flush=True)
     (ROOT/'plates/manifest.json').write_text(json.dumps(all_records,indent=2)+'\n')
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--only');args=parser.parse_args()
+    main(args.only)
