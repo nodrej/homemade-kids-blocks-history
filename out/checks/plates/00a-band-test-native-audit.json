@@ -67,6 +67,11 @@
   "skirt_support_coverage": {
     "1": {
       "interface_top_z_mm": 9.0,
+      "interface_layer_z_mm": [
+        8.45,
+        8.725,
+        9.0
+      ],
       "bearing_includes_four_existing_legs": true,
       "inner_edge_max_uncovered_distance_mm": {
         "X-1": 0.30000050000000156,

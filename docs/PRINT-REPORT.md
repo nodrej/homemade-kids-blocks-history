@@ -15,6 +15,11 @@ resolved or the owner accepts measured coverage as the criterion.
 
 Pilot: 39m 14s, 15.89 g, support+interface 23.40338%.
 Batch: 5h 40m 42s, 142.38 g, support+interface 23.52406%.
+Both native packages passed ZIP/MD5, AD5X/PLA/T0, thumbnails, bed bounds,
+current-STL motion and measured skirt coverage audits. CAD-on-block, native
+plate thumbnails, support toolpaths and the skirt-region close-up were viewed.
+The pilot candidate is committed as b36787a. No PILOT READY marker was issued
+because the latest literal zero-Overhang requirement remains unmet.
 No printer contact, upload, or physical-slot verification.
 
 ---

@@ -34,7 +34,9 @@ def audit(text, objects):
         ss = [(k,x-cx,y-cy,u-cx,v-cy,z,w,e) for k,x,y,u,v,z,w,e in all_segments
               if max(abs(x-cx),abs(y-cy),abs(u-cx),abs(v-cy))<32]
         interface = [s for s in ss if s[0]=='Support interface']
-        top = max(s[5] for s in interface)
+        levels = sorted({s[5] for s in interface})
+        assert len(levels)>=3, 'Missing interface layers'
+        top = max(levels)
         interface = [s for s in interface if abs(s[5]-top)<.001]
         bearing = interface + [s for s in ss if not s[0].startswith('Support') and abs(s[5]-top)<.081]
         base = [s for s in ss if abs(s[5]-.2)<.001]
@@ -65,7 +67,7 @@ def audit(text, objects):
         first = [s for s in ss if not s[0].startswith('Support') and
                  9.08<=s[5]<=9.5 and max(abs(s[1]),abs(s[2]),abs(s[3]),abs(s[4]))>=25.2]
         exceptional = [s for s in first if s[0] in ('Bridge','Internal Bridge','Overhang wall')]
-        rec = {'interface_top_z_mm':top,'bearing_includes_four_existing_legs':True,'inner_edge_max_uncovered_distance_mm':side_gaps,
+        rec = {'interface_top_z_mm':top,'interface_layer_z_mm':levels,'bearing_includes_four_existing_legs':True,'inner_edge_max_uncovered_distance_mm':side_gaps,
                'whole_skirt_max_uncovered_distance_mm':max(footprint_gaps),
                'interface_only_max_inner_edge_gap_away_from_legs_mm':max(interface_edge_gaps),
                'min_support_and_model_base_radial_width_mm':min(base_widths),

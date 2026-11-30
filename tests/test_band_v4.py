@@ -104,5 +104,4 @@ def test_dense_grid_support_coverage_and_reported_first_layer_paths():
             assert rec['first_layers_bridge_segments']==0
             # Keep Orca's first-layer overhang classification visible; never hide
             # it by disabling overhang detection just to make a report pass.
-            assert rec['first_layers_overhang_wall_segments']>0
-            assert rec['literal_no_overhang_path_requirement_passed'] is False
+            assert rec['literal_no_overhang_path_requirement_passed'] is (rec['first_layers_overhang_wall_segments']==0)

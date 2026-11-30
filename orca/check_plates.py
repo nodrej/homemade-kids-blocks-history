@@ -99,7 +99,7 @@ def main(only=None):
         reports.append(rec)
         merged = {r['name']: r for r in previous}
         merged.update({r['name']: r for r in reports})
-        (ROOT/'out/checks/plates/summary.json').write_text(json.dumps([merged[n] for n in sorted(merged)],indent=2)+'\n')
+        (ROOT/'out/checks/plates/summary.json').write_text(json.dumps([merged[p['name']] for p in json.loads((ROOT/'plates/manifest.json').read_text()) if p['name'] in merged],indent=2)+'\n')
         print(name,rec['seconds'],rec['grams'],pct,flush=True)
 
 if __name__=='__main__':

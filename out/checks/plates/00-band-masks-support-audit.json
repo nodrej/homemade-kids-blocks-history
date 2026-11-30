@@ -1,6 +1,11 @@
 {
   "1": {
     "interface_top_z_mm": 9.0,
+    "interface_layer_z_mm": [
+      8.45,
+      8.725,
+      9.0
+    ],
     "bearing_includes_four_existing_legs": true,
     "inner_edge_max_uncovered_distance_mm": {
       "X-1": 0.300000499999998,
@@ -23,6 +28,11 @@
   },
   "2": {
     "interface_top_z_mm": 9.0,
+    "interface_layer_z_mm": [
+      8.45,
+      8.725,
+      9.0
+    ],
     "bearing_includes_four_existing_legs": true,
     "inner_edge_max_uncovered_distance_mm": {
       "X-1": 0.30000050000000156,
@@ -45,6 +55,11 @@
   },
   "3": {
     "interface_top_z_mm": 9.0,
+    "interface_layer_z_mm": [
+      8.45,
+      8.725,
+      9.0
+    ],
     "bearing_includes_four_existing_legs": true,
     "inner_edge_max_uncovered_distance_mm": {
       "X-1": 0.30000050000000156,
@@ -67,6 +82,11 @@
   },
   "4": {
     "interface_top_z_mm": 9.0,
+    "interface_layer_z_mm": [
+      8.45,
+      8.725,
+      9.0
+    ],
     "bearing_includes_four_existing_legs": true,
     "inner_edge_max_uncovered_distance_mm": {
       "X-1": 0.300000499999998,
@@ -89,6 +109,11 @@
   },
   "5": {
     "interface_top_z_mm": 9.0,
+    "interface_layer_z_mm": [
+      8.45,
+      8.725,
+      9.0
+    ],
     "bearing_includes_four_existing_legs": true,
     "inner_edge_max_uncovered_distance_mm": {
       "X-1": 0.30000050000000156,
@@ -111,6 +136,11 @@
   },
   "6": {
     "interface_top_z_mm": 9.0,
+    "interface_layer_z_mm": [
+      8.45,
+      8.725,
+      9.0
+    ],
     "bearing_includes_four_existing_legs": true,
     "inner_edge_max_uncovered_distance_mm": {
       "X-1": 0.30000050000000156,
@@ -133,6 +163,11 @@
   },
   "7": {
     "interface_top_z_mm": 9.0,
+    "interface_layer_z_mm": [
+      8.45,
+      8.725,
+      9.0
+    ],
     "bearing_includes_four_existing_legs": true,
     "inner_edge_max_uncovered_distance_mm": {
       "X-1": 0.300000499999998,
@@ -155,6 +190,11 @@
   },
   "8": {
     "interface_top_z_mm": 9.0,
+    "interface_layer_z_mm": [
+      8.45,
+      8.725,
+      9.0
+    ],
     "bearing_includes_four_existing_legs": true,
     "inner_edge_max_uncovered_distance_mm": {
       "X-1": 0.30000050000000156,
@@ -177,6 +217,11 @@
   },
   "9": {
     "interface_top_z_mm": 9.0,
+    "interface_layer_z_mm": [
+      8.45,
+      8.725,
+      9.0
+    ],
     "bearing_includes_four_existing_legs": true,
     "inner_edge_max_uncovered_distance_mm": {
       "X-1": 0.30000050000000156,

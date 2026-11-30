@@ -87,8 +87,8 @@ support mass percentages. Estimates include explicit T0 selection.
 
 | Plate | Pieces | Time | PLA grams | Support % | Bridge % | Overhang wall % |
 |---|---:|---:|---:|---:|---:|---:|
-| 00-band-masks | 9 | 5h 40m 42s | 142.38 | 23.52406 | 0.00000 | 0.36857 |
 | 00a-band-test | 1 | 0h 39m 14s | 15.89 | 23.40338 | 0.00000 | 0.36733 |
+| 00-band-masks | 9 | 5h 40m 42s | 142.38 | 23.52406 | 0.00000 | 0.36857 |
 | 01-upper-A-I | 9 | 2h 31m 44s | 55.00 | 0.00000 | 0.00000 | 0.01213 |
 | 02-upper-J-R | 9 | 2h 32m 36s | 54.86 | 0.00000 | 0.00000 | 0.02025 |
 | 03-upper-S-Z | 8 | 2h 14m 46s | 48.90 | 0.00000 | 0.00000 | 0.02251 |
@@ -129,6 +129,11 @@ Previews in `out/preview/plates/`:
 
 Contact sheets are refreshed. Superseded A/B STLs, previews and checks are removed.
 Historical print-report entries below v4 describe earlier versions only.
+
+Native package SHA-256 values:
+
+- `00a-band-test.gcode.3mf`: `369e7f5aacfd58b1396ed80f3b48769c95e187d58987d12022b3a1888970b6dc`
+- `00-band-masks.gcode.3mf`: `1f14da1261f5e525341f15cde6410b1ceba42ad0e7e4bd5109138179d93286ab`
 
 ## Rebuild and rollback
 
