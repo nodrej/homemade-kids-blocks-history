@@ -1,0 +1,11 @@
+00-band-masks.3mf: 3000 triangles, material PLA (overhang limit 45 deg from vertical, bridge 20 mm)
+ #    score fail warn  overhang  bridges     bed height  down (model coords)   Orca rotate X/Y/Z
+ 1    410.0    0    6        1     1839      58   14.0  [0, 0, -1]             [0.0, -0.0, 0.0]  <- as modelled
+
+as modelled:
+  WARN bridge     bridge about 34.7 mm (limit 20 mm) (53 mm2) at z=10.0
+  WARN bridge     bridge about 39.8 mm (limit 20 mm) (81 mm2) at z=10.0
+  WARN bridge     bridge about 39.8 mm (limit 20 mm) (81 mm2) at z=10.0
+  WARN bridge     bridge about 55.2 mm (limit 20 mm) (1514 mm2) at z=2.8
+  WARN bridge     bridge about 70.1 mm (limit 20 mm) (110 mm2) at z=10.0
+  WARN overhang   slope 85 deg from vertical (limit 45) (1 mm2) at z=13.4
