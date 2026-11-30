@@ -143,7 +143,7 @@ def test_native_packages_and_audit_provenance():
         assert image.stat().st_size>1000
 
 
-def test_pilot_center_and_four_arm_inventory():
+def test_pilot_center_and_band_inventory():
     pilot = next(p for p in MANIFEST if p['name']=='00a-band-test')
     assert len(pilot['objects'])==1
     assert pilot['objects'][0]['id']=='band'

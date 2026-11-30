@@ -7,7 +7,7 @@ The retired 3D edge mask and its support evidence remain available in git histor
 | Plate | Contents | Time | PLA grams | Supports | Bridge paths |
 |---|---|---|---|---|---|
 | 00a-band-test | 1 band cap, centered | 16m 39s | 5.15 | 0 | 0 |
-| 00-band-masks | 9 band caps, 3 × 3 | Pending native export | Pending | Required 0 | Required 0 |
+| 00-band-masks | 9 band caps, 3 × 3 | 2h 22m 35s | 45.79 | 0 | 0 |
 
 The other 12 letter/number/dot plates retain their existing inventory and checks.
 Their times and grams are recorded in `out/checks/plates/summary.json`.
@@ -30,6 +30,11 @@ Rebuild: `build.py --only band`, `orca/build_plates.py --only NAME`,
 `orca/slice_parts.py --only-band`; then repeat native GUI exports,
 `orca/audit_plates.py`, and `orca/render_band.py` before running the tests.
 
-Rollback: restore the baseline git revision a49284e or revert the band-face commits.
+Rollback: restore the baseline git revision b899265 or revert the band-face commits.
 A read-only baseline archive is also in ignored `out/checks/tmp/backup-band-face/`.
 Shared backlog and .context are outside this worker's allowed write scope.
+
+Native package SHA-256:
+
+- `00a-band-test.gcode.3mf`: `28dd5a9c1e8623ca5151944db23d83a58733bd27c896335ab645f424338b1270`
+- `00-band-masks.gcode.3mf`: `a48dc52cb3cc828f16d31e8d1038f043144e712b8cbe8bfdb7c4e1bb1e1c941f`

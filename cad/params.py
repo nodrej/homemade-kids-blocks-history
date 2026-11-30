@@ -9,9 +9,6 @@ PLATE_MM = 1.2
 SKIRT_MM = 6.0
 WALL_MM = 1.6
 DOT_GAP_MM = 1.2
-ARCH_CLEAR_MM = 2.4
-COLLAR_DROP_MM = 6.0  # below the 5.08 mm side band so it never sits on wet band paint
-COLLAR_HEIGHT_MM = 4.0
 
 BEVEL_MM = 0.4
 

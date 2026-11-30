@@ -63,8 +63,6 @@ def test_band_masks_and_fit_valid():
     assert make_fit().is_valid and len(make_fit().solids())==6
     for model in (make_band(),):
         assert model.is_valid and len(model.solids())==1
-    assert p.ARCH_CLEAR_MM>=2
-    assert p.COLLAR_DROP_MM>p.BAND_MM
 
 def test_stencil_font_is_fredoka_semibold():
     from fontTools.ttLib import TTFont
