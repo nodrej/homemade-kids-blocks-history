@@ -75,8 +75,10 @@ def test_bed_clearance_and_nonoverlap_including_adhesion_margin():
             vertices=objects[int(item.attrib['objectid'])].findall('m:mesh/m:vertices/m:vertex',NS)
             xs=[float(v.attrib['x'])+t[9] for v in vertices]
             ys=[float(v.attrib['y'])+t[10] for v in vertices]
-            # 4.5 mm covers the 3 mm skirt plus line width and pilot support foot.
-            b=(min(xs)-4.5,min(ys)-4.5,max(xs)+4.5,max(ys)+4.5)
+            # Masks have 6.4 mm between boxes. The single global skirt is
+            # audited by extrusion width in the native G-code bounds check.
+            margin = 3.1 if plate['name']=='00-band-masks' else 4.5
+            b=(min(xs)-margin,min(ys)-margin,max(xs)+margin,max(ys)+margin)
             assert b[0]>0 and b[1]>0 and b[2]<220 and b[3]<219
             bounds.append(b)
         for i,a in enumerate(bounds):
@@ -88,9 +90,8 @@ def test_support_settings_and_actual_slices():
     assert len(reports)==13
     for plate,report in zip(MANIFEST,reports):
         _,metadata,cfg=read_project(plate)
-        pilot=plate['name']=='00-band-masks'
-        assert cfg['enable_support']==('1' if pilot else '0')
-        assert plate['supports']==pilot
+        assert cfg['enable_support']=='0'
+        assert plate['supports'] is False
         assert cfg['curr_bed_type']=='Textured PEI Plate'
         assert cfg['filament_type']==['PLA'] and cfg['filament_colour']==['#FFFFFF']
         assert cfg['machine_start_gcode'].splitlines()[0]=='T0'
@@ -100,16 +101,14 @@ def test_support_settings_and_actual_slices():
         project=ROOT/'plates'/f"{plate['name']}.3mf"
         assert hashlib.sha256(project.read_bytes()).hexdigest()==report['source_project_sha256']
         assert report['seconds']>0 and report['grams']>0
+        if plate['name']=='00-band-masks':
+            assert cfg['sparse_infill_density']=='100%'
+            assert cfg['sparse_infill_pattern']=='rectilinear'
+            assert report['slicecheck_returncode']==0
+            assert all(not paths for paths in report['per_object_special_paths'].values())
         shares=report['extrusion_percent']
-        if pilot:
-            assert cfg['support_type']=='normal(auto)'
-            assert cfg['support_on_build_plate_only']=='1'
-            assert cfg['support_top_z_distance']=='0.16'
-            assert cfg['support_interface_top_layers']=='3'
-            assert shares['Support']>0 and shares['Support interface']>0
-        else:
-            assert not any(shares.get(k,0) for k in ('Bridge','Internal Bridge','Support','Support interface','Support transition'))
-            assert shares.get('Overhang wall',0)<0.5
+        assert not any(shares.get(k,0) for k in ('Bridge','Internal Bridge','Support','Support interface','Support transition'))
+        assert shares.get('Overhang wall',0)<0.5
         logs=ROOT/'out/checks/plates'/plate['name']
         for i in range(1,len(plate['objects'])+1):
             text=(logs/f'orientation-{i}.txt').read_text()
@@ -124,6 +123,7 @@ def test_native_pilot_only_and_audit_provenance():
     path=ROOT/'plates/00-band-masks.gcode.3mf'
     assert hashlib.sha256(path.read_bytes()).hexdigest()==report['package_sha256']
     assert report['native_motion_matches_current_checked_stls'] is True
+    assert not any(report['extrusion_percent'].get(k,0) for k in ('Bridge','Internal Bridge','Support','Support interface','Support transition'))
     assert report['printer_model_id']=='Flashforge-AD5X'
     assert report['tools']==[0] and report['physical_slot_intended']==1
     assert report['physical_slot_verified'] is False and report['printer_import_tested'] is False

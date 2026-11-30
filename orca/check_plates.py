@@ -97,7 +97,9 @@ def main(only=None):
         (folder/'metrics.json').write_text(json.dumps(rec,indent=2)+'\n')
         # This is checking evidence only, never a deliverable printer package.
         reports.append(rec)
-        (ROOT/'out/checks/plates/summary.json').write_text(json.dumps(reports + [r for r in previous if r['name'] != only],indent=2)+'\n')
+        merged = {r['name']: r for r in previous}
+        merged.update({r['name']: r for r in reports})
+        (ROOT/'out/checks/plates/summary.json').write_text(json.dumps([merged[n] for n in sorted(merged)],indent=2)+'\n')
         print(name,rec['seconds'],rec['grams'],pct,flush=True)
 
 if __name__=='__main__':
