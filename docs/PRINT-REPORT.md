@@ -1,3 +1,26 @@
+# v4 edge-band mask and support review (2026-11-29)
+
+One `band` design replaces the A/B pair: four centered 3 mm connectors and
+BAND engraving. One centered pilot and nine identical masks are prepared.
+Dense grid supports and solid three-layer interfaces preserve the owner’s
+shape and support the skirt's inner paint edge. See `PLATES.md` for settings,
+actual coverage measurements, estimates, native package audits and rollback.
+
+**Hold:** the literal zero-Overhang-wall-path criterion is not satisfied:
+113 segments per mask remain at Z=9.32, despite measured full interface
+coverage away from the four structural legs and <=0.300001 mm gap everywhere
+sampled. Bridges are zero. Overhang detection has not been disabled.
+The files must not be described as unconditionally ready until this is
+resolved or the owner accepts measured coverage as the criterion.
+
+Pilot: 39m 14s, 15.89 g, support+interface 23.40338%.
+Batch: 5h 40m 42s, 142.38 g, support+interface 23.52406%.
+No printer contact, upload, or physical-slot verification.
+
+---
+
+The following entries are historical and retain their original estimates.
+
 # Edge-band mask v3 validation (supersedes prior band-mask reports)
 
 V3 preserves the owner's functional geometry: a 39.04 mm square solid plug,

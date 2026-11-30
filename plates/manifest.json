@@ -1,10 +1,37 @@
 [
   {
+    "name": "00a-band-test",
+    "supports": true,
+    "objects": [
+      {
+        "id": "band",
+        "object_id": 1,
+        "center_mm": [
+          110,
+          110
+        ],
+        "local_bounds_mm": [
+          [
+            -28.0,
+            -28.0,
+            0.0
+          ],
+          [
+            28.0,
+            28.0,
+            19.079999923706055
+          ]
+        ],
+        "stl_sha256": "c3e1a583e304d1519dab71ae5ab0623e26becd57035d05570c303a192bc23153"
+      }
+    ]
+  },
+  {
     "name": "00-band-masks",
     "supports": true,
     "objects": [
       {
-        "id": "band-A",
+        "id": "band",
         "object_id": 1,
         "center_mm": [
           46,
@@ -22,10 +49,10 @@
             19.079999923706055
           ]
         ],
-        "stl_sha256": "c1316eddf696bd81fcea15bd15afe2b7ea8ab6bc624c096395ef31449a9366a1"
+        "stl_sha256": "c3e1a583e304d1519dab71ae5ab0623e26becd57035d05570c303a192bc23153"
       },
       {
-        "id": "band-B",
+        "id": "band",
         "object_id": 2,
         "center_mm": [
           110,
@@ -43,10 +70,10 @@
             19.079999923706055
           ]
         ],
-        "stl_sha256": "aef9f45e35611d5e776baf286237f3d15fd770ad5aa1de7bba45c43684372d83"
+        "stl_sha256": "c3e1a583e304d1519dab71ae5ab0623e26becd57035d05570c303a192bc23153"
       },
       {
-        "id": "band-A",
+        "id": "band",
         "object_id": 3,
         "center_mm": [
           174,
@@ -64,10 +91,10 @@
             19.079999923706055
           ]
         ],
-        "stl_sha256": "c1316eddf696bd81fcea15bd15afe2b7ea8ab6bc624c096395ef31449a9366a1"
+        "stl_sha256": "c3e1a583e304d1519dab71ae5ab0623e26becd57035d05570c303a192bc23153"
       },
       {
-        "id": "band-B",
+        "id": "band",
         "object_id": 4,
         "center_mm": [
           46,
@@ -85,10 +112,10 @@
             19.079999923706055
           ]
         ],
-        "stl_sha256": "aef9f45e35611d5e776baf286237f3d15fd770ad5aa1de7bba45c43684372d83"
+        "stl_sha256": "c3e1a583e304d1519dab71ae5ab0623e26becd57035d05570c303a192bc23153"
       },
       {
-        "id": "band-A",
+        "id": "band",
         "object_id": 5,
         "center_mm": [
           110,
@@ -106,10 +133,10 @@
             19.079999923706055
           ]
         ],
-        "stl_sha256": "c1316eddf696bd81fcea15bd15afe2b7ea8ab6bc624c096395ef31449a9366a1"
+        "stl_sha256": "c3e1a583e304d1519dab71ae5ab0623e26becd57035d05570c303a192bc23153"
       },
       {
-        "id": "band-B",
+        "id": "band",
         "object_id": 6,
         "center_mm": [
           174,
@@ -127,10 +154,10 @@
             19.079999923706055
           ]
         ],
-        "stl_sha256": "aef9f45e35611d5e776baf286237f3d15fd770ad5aa1de7bba45c43684372d83"
+        "stl_sha256": "c3e1a583e304d1519dab71ae5ab0623e26becd57035d05570c303a192bc23153"
       },
       {
-        "id": "band-A",
+        "id": "band",
         "object_id": 7,
         "center_mm": [
           46,
@@ -148,10 +175,10 @@
             19.079999923706055
           ]
         ],
-        "stl_sha256": "c1316eddf696bd81fcea15bd15afe2b7ea8ab6bc624c096395ef31449a9366a1"
+        "stl_sha256": "c3e1a583e304d1519dab71ae5ab0623e26becd57035d05570c303a192bc23153"
       },
       {
-        "id": "band-B",
+        "id": "band",
         "object_id": 8,
         "center_mm": [
           110,
@@ -169,10 +196,10 @@
             19.079999923706055
           ]
         ],
-        "stl_sha256": "aef9f45e35611d5e776baf286237f3d15fd770ad5aa1de7bba45c43684372d83"
+        "stl_sha256": "c3e1a583e304d1519dab71ae5ab0623e26becd57035d05570c303a192bc23153"
       },
       {
-        "id": "band-A",
+        "id": "band",
         "object_id": 9,
         "center_mm": [
           174,
@@ -190,7 +217,7 @@
             19.079999923706055
           ]
         ],
-        "stl_sha256": "c1316eddf696bd81fcea15bd15afe2b7ea8ab6bc624c096395ef31449a9366a1"
+        "stl_sha256": "c3e1a583e304d1519dab71ae5ab0623e26becd57035d05570c303a192bc23153"
       }
     ]
   },

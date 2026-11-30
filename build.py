@@ -38,7 +38,7 @@ def preview(id,cuts=None):
 
     else:
         # Project actual CAD faces, including the closed skirt and independent arms.
-        model=make_band(id[-1])
+        model=make_band()
         for face in model.faces():
             if face.normal_at().Z < 0.99: continue
             vertices, triangles = face.tessellate(0.05)
@@ -67,7 +67,7 @@ def main():
                           'cut_components':len(polygons(cuts)),'min_gap_mm':measure_plan(cuts),
                           'bridges':len(bridges),'bridge_mm':p.BRIDGE_MM}
             print(id,flush=True)
-    for id,fn in [('band-A',lambda:make_band('A')),('band-B',lambda:make_band('B')),('fit-test',make_fit)]:
+    for id,fn in [('band',make_band),('fit-test',make_fit)]:
         if args.only and args.only!=id: continue
         model=fn(); assert len(model.solids())==(6 if id=='fit-test' else 1),id; assert model.is_valid,id
         b.export_stl(model,ROOT/'out/stl'/f'{id}.stl',tolerance=.025,angular_tolerance=.1)

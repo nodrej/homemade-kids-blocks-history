@@ -17,13 +17,13 @@ ET.register_namespace('', NS)
 CENTERS = [(x, y) for y in (174, 110, 46) for x in (46, 110, 174)]
 
 def plan():
-    result = [('00-band-masks', ['band-A', 'band-B'] * 4 + ['band-A'])]
+    result = [('00-band-masks', ['band'] * 9)]
     for kind, labels in [('upper', list(string.ascii_uppercase)), ('lower', list(string.ascii_lowercase)),
                          ('number', [f'{i:02d}' for i in range(1, 27)]), ('dots', [f'{i:02d}' for i in range(1, 27)])]:
         for first in (0, 9, 18):
             group = labels[first:first+9]
             result.append((f'{len(result):02d}-{kind}-{group[0]}-{group[-1]}', [f'{kind}-{v}' for v in group]))
-    return result
+    return [('00a-band-test', ['band'])] + result
 
 def triangles(path):
     data = path.read_bytes()
@@ -104,7 +104,9 @@ def main(only=None):
                      'brim_type':'no_brim', 'brim_width':'0', 'skirt_loops':'1', 'skirt_distance':'3',
                      'support_type':'normal(auto)', 'support_on_build_plate_only':'1',
                      'support_top_z_distance':'0.16', 'support_interface_top_layers':'3',
-                     'support_threshold_angle':'40', 'support_object_xy_distance':'0.3'})
+                     'support_threshold_angle':'40', 'support_object_xy_distance':'0.1', 'support_style':'grid',
+                     'support_interface_spacing':'0', 'support_base_pattern':'rectilinear-grid',
+                     'support_base_pattern_spacing':'1.2', 'support_expansion':'1.5'})
     for k in ('name','type','from'): settings.pop(k,None)
     all_records = []
     previous = {r['name']: r for r in json.loads((ROOT/'plates/manifest.json').read_text())} if only else {}
@@ -115,7 +117,7 @@ def main(only=None):
         cfg = dict(settings, enable_support='1' if name.startswith('00') else '0')
         if name.startswith('00'):
             cfg.update(sparse_infill_density='100%', sparse_infill_pattern='rectilinear')
-        changed = 'enable_support;outer_wall_speed;brim_type;brim_width;skirt_loops;skirt_distance;support_type;support_on_build_plate_only;support_top_z_distance;support_interface_top_layers;support_threshold_angle;support_object_xy_distance'
+        changed = 'enable_support;outer_wall_speed;brim_type;brim_width;skirt_loops;skirt_distance;support_type;support_on_build_plate_only;support_top_z_distance;support_interface_top_layers;support_threshold_angle;support_object_xy_distance;support_style;support_interface_spacing;support_base_pattern;support_base_pattern_spacing;support_expansion'
         if name.startswith('00'): changed += ';sparse_infill_density;sparse_infill_pattern'
         cfg['different_settings_to_system'] = [changed, 'machine_start_gcode', 'filament_colour']
         model = ET.Element(f'{{{NS}}}model',unit='millimeter')
@@ -124,7 +126,7 @@ def main(only=None):
         metadata=ET.Element('config');plate=ET.SubElement(metadata,'plate')
         for k,v in [('plater_id','1'),('plater_name',name),('locked','false')]: ET.SubElement(plate,'metadata',key=k,value=v)
         records=[]
-        for ident,(part,(x,y)) in enumerate(zip(ids,CENTERS),1):
+        for ident,(part,(x,y)) in enumerate(zip(ids,[(110,110)] if len(ids)==1 else CENTERS),1):
             source=ROOT/'out/stl'/f'{part}.stl'; tris=triangles(source)
             resources.append(mesh_element(ident,tris))
             ET.SubElement(build,f'{{{NS}}}item',objectid=str(ident),transform=f'1 0 0 0 1 0 0 0 1 {x} {y} 0',printable='1')
