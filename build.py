@@ -37,7 +37,7 @@ def preview(id,cuts=None):
                               fill='#253d4b' if face.center().Z>4.1 else '#597f90')
 
     else:
-        # Project actual CAD faces, including all eight independent legs.
+        # Project actual CAD faces, including the closed skirt and independent arms.
         model=make_band(id[-1])
         for face in model.faces():
             if face.normal_at().Z < 0.99: continue

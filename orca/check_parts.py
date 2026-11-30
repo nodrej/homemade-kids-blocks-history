@@ -12,7 +12,11 @@ def check(path):
     return path.stem,result.returncode
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--only-band',action='store_true');args=parser.parse_args()
+    paths=sorted((ROOT/'out/stl').glob('band-*.stl' if args.only_band else '*.stl'))
+    results=json.loads((ROOT/'out/checks/orientation-status.json').read_text()) if args.only_band else {}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results=dict(pool.map(check,sorted((ROOT/'out/stl').glob('*.stl'))))
+        results.update(pool.map(check,paths))
     (ROOT/'out/checks/orientation-status.json').write_text(json.dumps(results,indent=2))
-    print(f'Checked {len(results)} parts; {sum(v!=0 for v in results.values())} tool failures. V2 masks require no supports.')
+    print(f'Checked {len(results)} parts; {sum(v!=0 for v in results.values())} tool failures. V3 masks use build-plate supports.')
