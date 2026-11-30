@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw,ImageFont
 from cad import params as p
 from cad import letters,numbers,dots
 from cad.geometry import polygons,make_cap,cap_plan,measure_plan
-from cad.band_mask import make_band
+from cad.band import make_band, band_plan
 from cad.fit_test import make_fit, fit_parts
 
 ROOT=Path(__file__).resolve().parent
@@ -36,15 +36,6 @@ def preview(id,cuts=None):
                     d.polygon(xy([(vertices[j].X, vertices[j].Y) for j in tri]),
                               fill='#253d4b' if face.center().Z>4.1 else '#597f90')
 
-    else:
-        # Project actual CAD faces, including the closed skirt and independent arms.
-        model=make_band()
-        for face in model.faces():
-            if face.normal_at().Z < 0.99: continue
-            vertices, triangles = face.tessellate(0.05)
-            for tri in triangles:
-                d.polygon(xy([(vertices[j].X, vertices[j].Y) for j in tri]),
-                          fill='#597f90' if face.center().Z < 5 else '#d09a4d')
     font=ImageFont.truetype(str(ROOT/'fonts/Andika-Regular.ttf'),22)
     d.text((200,397),id,fill='#203543',font=font,anchor='mm')
     im.save(ROOT/'out/preview'/f'{id}.png')
@@ -71,7 +62,7 @@ def main():
         if args.only and args.only!=id: continue
         model=fn(); assert len(model.solids())==(6 if id=='fit-test' else 1),id; assert model.is_valid,id
         b.export_stl(model,ROOT/'out/stl'/f'{id}.stl',tolerance=.025,angular_tolerance=.1)
-        preview(id); manifest[id]={'solids':len(model.solids()),'volume_mm3':model.volume}
+        preview(id,band_plan() if id=='band' else None); manifest[id]={'solids':len(model.solids()),'volume_mm3':model.volume}
         print(id,flush=True)
     if args.only:
         manifest_path = ROOT/'out/manifest.json'

@@ -1,51 +1,38 @@
 {
   "name": "00a-band-test",
-  "seconds": 2354,
-  "grams": 15.89,
+  "seconds": 999,
+  "grams": 5.15,
   "extrusion_percent": {
-    "Custom": 0.31033,
-    "Skirt": 0.18354,
-    "Support": 20.01069,
-    "Inner wall": 14.77853,
-    "Outer wall": 23.90522,
-    "Bottom surface": 1.68625,
-    "Gap infill": 0.0935,
-    "Internal solid infill": 33.21957,
-    "Top surface": 2.05234,
-    "Support interface": 3.39269,
-    "Overhang wall": 0.36733
+    "Custom": 0.92524,
+    "Skirt": 0.49919,
+    "Inner wall": 27.12815,
+    "Outer wall": 37.34543,
+    "Bottom surface": 5.54865,
+    "Internal solid infill": 22.5644,
+    "Top surface": 5.88721,
+    "Overhang wall": 0.10172
   },
   "per_object_special_paths": {
     "1": {
-      "Support": {
-        "segments": 5801,
-        "z_min": 0.2,
-        "z_max": 8.725
-      },
-      "Support interface": {
-        "segments": 1608,
-        "z_min": 8.45,
-        "z_max": 9.0
-      },
       "Overhang wall": {
-        "segments": 131,
-        "z_min": 9.32,
-        "z_max": 16.2
+        "segments": 18,
+        "z_min": 3.56,
+        "z_max": 6.28
       }
     }
   },
   "extrusion_bounds_mm": [
     [
-      76.037,
-      76.037,
+      79.521,
+      79.521,
       0.2
     ],
     [
-      143.963,
-      143.963,
-      19.08
+      140.479,
+      140.479,
+      7.24
     ]
   ],
-  "slicecheck_returncode": 1,
-  "source_project_sha256": "88f96f6d85d13d0a86e0137f5f69876eafa7359c4006b8d2e248fcdf0c272de5"
+  "slicecheck_returncode": 0,
+  "source_project_sha256": "053ced8f09e84d67722e42249ba7c07df412c554c0aa6c01ad0ef69ba94aff2b"
 }

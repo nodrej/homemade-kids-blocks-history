@@ -7,7 +7,7 @@ from shapely.ops import unary_union
 from cad import params as p, letters, numbers, dots
 from cad.geometry import cap_plan, polygons, measure_plan, make_cap
 from cad.fit_test import make_fit
-from cad.band_mask import make_band
+from cad.band import make_band
 
 ROOT=Path(__file__).resolve().parents[1]
 DESIGNS=list(letters.designs())+list(numbers.designs())+list(dots.designs())
@@ -63,8 +63,6 @@ def test_band_masks_and_fit_valid():
     assert make_fit().is_valid and len(make_fit().solids())==6
     for model in (make_band(),):
         assert model.is_valid and len(model.solids())==1
-    assert p.ARCH_CLEAR_MM>=2
-    assert p.COLLAR_DROP_MM>p.BAND_MM
 
 def test_stencil_font_is_fredoka_semibold():
     from fontTools.ttLib import TTFont

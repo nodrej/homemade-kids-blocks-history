@@ -1,5 +1,0 @@
-plate 1: 0 h 51 min, 23 g
-  ok   bridges             0.92% of the filament
-  ok   overhang walls      0.22% of the filament
-  WARN support            45.73% of the filament
-  WARN support interface   5.70% of the filament
