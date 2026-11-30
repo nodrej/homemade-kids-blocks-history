@@ -1,34 +1,42 @@
-"""Support-free mask: use wood top z=0, then flip the flat roof onto the bed."""
+"""Two-face edge mask. Functional coordinates: wood top z=0, wood below."""
 import build123d as b
 from shapely.geometry import box
 from . import params as p
-from .geometry import solid_from_plan
+from .geometry import solid_from_plan, wall_label
 
 
-def make_band(variant):
-    if variant not in ('A', 'B'):
+def make_band(variant, orientation='upside-down'):
+    if variant not in p.BAND_OFFSETS:
         raise ValueError(variant)
     plug = p.BLOCK_MM / 2 - p.BAND_MM
-    inner = p.BLOCK_MM / 2 + p.CLEARANCE_MM
-    outer = inner + p.BAND_LEG_MM + p.BAND_RELIEF_MM
-    top = p.ARCH_CLEAR_MM + p.BRIDGE_MM
-    result = solid_from_plan(box(-plug, -plug, plug, plug), top)
-    offset = p.BAND_OFFSETS[variant]
+    inner = p.BLOCK_MM / 2 + p.BAND_CLEARANCE_MM
+    outer = inner + p.WALL_MM
+    leg_inner = p.BLOCK_MM / 2 + p.BAND_RELIEF_MM
+    leg_outer = leg_inner + p.BAND_LEG_MM
+    top = p.BAND_PLUG_MM
+    ring = box(-outer, -outer, outer, outer).difference(box(-inner, -inner, inner, inner))
+    result = solid_from_plan(ring, p.BAND_SKIRT_HEIGHT_MM, -p.BAND_MM-p.BAND_SKIRT_HEIGHT_MM)
+    arms = []
     for angle in (0, 90, 180, 270):
-        for along in (-offset, offset):
-            roof = solid_from_plan(box(plug - 0.2, along-p.BAND_ARM_MM/2,
-                                       outer, along+p.BAND_ARM_MM/2), p.BRIDGE_MM,
-                                   p.ARCH_CLEAR_MM)
-            # Grip below the painted strip; expand inward at 45 degrees when printed.
-            profile = [(inner+p.BAND_RELIEF_MM, top), (outer, top),
-                       (outer, -p.COLLAR_DROP_MM),
-                       (outer-p.BAND_RELIEF_MM, -p.COLLAR_DROP_MM-p.BAND_RELIEF_MM),
-                       (outer-p.BAND_RELIEF_MM, -p.COLLAR_DROP_MM-p.COLLAR_HEIGHT_MM),
-                       (inner, -p.COLLAR_DROP_MM-p.COLLAR_HEIGHT_MM),
-                       (inner, -p.COLLAR_DROP_MM-p.BAND_RELIEF_MM),
-                       (inner+p.BAND_RELIEF_MM, -p.COLLAR_DROP_MM)]
-            wire = b.Wire.make_polygon([(x, along-p.BAND_ARM_MM/2, z) for x,z in profile], close=True)
-            leg = b.Solid.extrude(b.Face(wire), (0, p.BAND_ARM_MM, 0))
-            result = result.fuse(roof.rotate(b.Axis.Z, angle), leg.rotate(b.Axis.Z, angle))
-    # No engraving: leg width cannot fit a legible ID without bridge roofs.
-    return result.mirror(b.Plane.XY).translate((0, 0, top))
+        for along in p.BAND_OFFSETS[variant]:
+            roof = solid_from_plan(box(plug-.2, along-p.BAND_ARM_MM/2,
+                                       leg_outer, along+p.BAND_ARM_MM/2),
+                                   top-p.ARCH_CLEAR_MM, p.ARCH_CLEAR_MM)
+            leg = solid_from_plan(box(leg_inner, along-p.BAND_ARM_MM/2,
+                                      leg_outer, along+p.BAND_ARM_MM/2),
+                                  top+p.BAND_MM, -p.BAND_MM)
+            arms.append(roof.fuse(leg).rotate(b.Axis.Z, angle))
+    result = result.fuse(*arms, solid_from_plan(box(-plug,-plug,plug,plug),top))
+    # Existing label routine engraves 0.60 mm deep, retaining 1.00 mm wall.
+    # Apply in the supplied print coordinates to retain its established reading direction.
+    result = result.mirror(b.Plane.XY).translate((0,0,top))
+    result = wall_label(result, 'BAND '+variant, outer,
+                        top+p.BAND_MM+p.BAND_SKIRT_HEIGHT_MM/2)
+    if orientation == 'upside-down':
+        return result
+    in_use = result.mirror(b.Plane.XY).translate((0,0,top))
+    if orientation == 'in-use':
+        return in_use
+    if orientation == 'right-side-up':
+        return in_use.translate((0,0,p.BAND_MM+p.BAND_SKIRT_HEIGHT_MM))
+    raise ValueError(orientation)

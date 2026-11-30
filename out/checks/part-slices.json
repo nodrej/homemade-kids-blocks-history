@@ -1,29 +1,35 @@
 {
   "band-A": {
-    "supported": false,
+    "supported": true,
     "extrusion_percent": {
-      "Custom": 0.4501,
-      "Inner wall": 9.4783,
-      "Outer wall": 34.9808,
-      "Bottom surface": 2.4509,
-      "Gap infill": 0.3612,
-      "Internal solid infill": 49.1725,
-      "Top surface": 3.1062
+      "Custom": 0.2536,
+      "Support": 17.8576,
+      "Inner wall": 15.1176,
+      "Outer wall": 30.6729,
+      "Bottom surface": 1.4358,
+      "Gap infill": 0.178,
+      "Internal solid infill": 28.9447,
+      "Top surface": 2.1111,
+      "Support interface": 3.1625,
+      "Overhang wall": 0.2663
     },
-    "slice_info": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n  <header>\n    <header_item key=\"X-BBL-Client-Type\" value=\"slicer\"/>\n    <header_item key=\"X-BBL-Client-Version\" value=\"02.08.01.55\"/>\n    <header_item key=\"OrcaSlicer-Version\" value=\"2.5.2\"/>\n  </header>\n  <plate>\n    <metadata key=\"index\" value=\"1\"/>\n    <metadata key=\"extruder_type\" value=\"0\"/>\n    <metadata key=\"nozzle_volume_type\" value=\"0\"/>\n    <metadata key=\"printer_model_id\" value=\"\"/>\n    <metadata key=\"nozzle_diameters\" value=\"0.4\"/>\n    <metadata key=\"timelapse_type\" value=\"0\"/>\n    <metadata key=\"prediction\" value=\"1461\"/>\n    <metadata key=\"weight\" value=\"8.84\"/>\n    <metadata key=\"first_layer_time\" value=\"130.256348\"/>\n    <metadata key=\"outside\" value=\"false\"/>\n    <metadata key=\"support_used\" value=\"false\"/>\n    <metadata key=\"label_object_enabled\" value=\"true\"/>\n    <metadata key=\"enable_filament_dynamic_map\" value=\"false\"/>\n    <metadata key=\"has_filament_switcher\" value=\"false\"/>\n    <metadata key=\"filament_maps\" value=\"1 1 1\"/>\n    <metadata key=\"limit_filament_maps\" value=\"0 0 0\"/>\n    <object identify_id=\"22\" name=\"band-A.stl_id_0_copy_0\" skipped=\"false\" />\n    <filament id=\"1\" tray_info_idx=\"OFJ3F2jm\" type=\"PLA\" color=\"#FFFFFF\" used_m=\"2.97\" used_g=\"8.84\" group_id=\"0\" nozzle_diameter=\"0.40\" volume_type=\"Standard\" used_for_object=\"true\" used_for_support=\"false\"/>\n    <warning msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  />\n    <nozzle id=\"0\" extruder_id=\"1\" nozzle_diameter=\"0.4\" volume_type=\"Standard\"/>\n    <layer_filament_lists>\n      <layer_filament_list filament_list=\"0\" layer_ranges=\"0 86\" />\n    </layer_filament_lists>\n  </plate>\n</config>\n"
+    "slice_info": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n  <header>\n    <header_item key=\"X-BBL-Client-Type\" value=\"slicer\"/>\n    <header_item key=\"X-BBL-Client-Version\" value=\"02.08.01.55\"/>\n    <header_item key=\"OrcaSlicer-Version\" value=\"2.5.2\"/>\n  </header>\n  <plate>\n    <metadata key=\"index\" value=\"1\"/>\n    <metadata key=\"extruder_type\" value=\"0\"/>\n    <metadata key=\"nozzle_volume_type\" value=\"0\"/>\n    <metadata key=\"printer_model_id\" value=\"\"/>\n    <metadata key=\"nozzle_diameters\" value=\"0.4\"/>\n    <metadata key=\"timelapse_type\" value=\"0\"/>\n    <metadata key=\"prediction\" value=\"2375\"/>\n    <metadata key=\"weight\" value=\"16.05\"/>\n    <metadata key=\"first_layer_time\" value=\"236.627090\"/>\n    <metadata key=\"outside\" value=\"false\"/>\n    <metadata key=\"support_used\" value=\"true\"/>\n    <metadata key=\"label_object_enabled\" value=\"true\"/>\n    <metadata key=\"enable_filament_dynamic_map\" value=\"false\"/>\n    <metadata key=\"has_filament_switcher\" value=\"false\"/>\n    <metadata key=\"filament_maps\" value=\"1 1 1\"/>\n    <metadata key=\"limit_filament_maps\" value=\"0 0 0\"/>\n    <object identify_id=\"22\" name=\"band-A.stl_id_0_copy_0\" skipped=\"false\" />\n    <filament id=\"1\" tray_info_idx=\"OFJ3F2jm\" type=\"PLA\" color=\"#FFFFFF\" used_m=\"5.38\" used_g=\"16.05\" group_id=\"0\" nozzle_diameter=\"0.40\" volume_type=\"Standard\" used_for_object=\"true\" used_for_support=\"true\"/>\n    <warning msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  />\n    <nozzle id=\"0\" extruder_id=\"1\" nozzle_diameter=\"0.4\" volume_type=\"Standard\"/>\n    <layer_filament_lists>\n      <layer_filament_list filament_list=\"0\" layer_ranges=\"0 149\" />\n    </layer_filament_lists>\n  </plate>\n</config>\n"
   },
   "band-B": {
-    "supported": false,
+    "supported": true,
     "extrusion_percent": {
-      "Custom": 0.4514,
-      "Inner wall": 9.5038,
-      "Outer wall": 34.9867,
-      "Bottom surface": 2.5496,
-      "Internal solid infill": 49.3032,
-      "Top surface": 2.9793,
-      "Gap infill": 0.226
+      "Custom": 0.2847,
+      "Support": 16.2569,
+      "Inner wall": 15.6451,
+      "Outer wall": 28.2404,
+      "Bottom surface": 1.5509,
+      "Gap infill": 0.2,
+      "Internal solid infill": 31.6391,
+      "Top surface": 2.098,
+      "Support interface": 3.7377,
+      "Overhang wall": 0.3473
     },
-    "slice_info": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n  <header>\n    <header_item key=\"X-BBL-Client-Type\" value=\"slicer\"/>\n    <header_item key=\"X-BBL-Client-Version\" value=\"02.08.01.55\"/>\n    <header_item key=\"OrcaSlicer-Version\" value=\"2.5.2\"/>\n  </header>\n  <plate>\n    <metadata key=\"index\" value=\"1\"/>\n    <metadata key=\"extruder_type\" value=\"0\"/>\n    <metadata key=\"nozzle_volume_type\" value=\"0\"/>\n    <metadata key=\"printer_model_id\" value=\"\"/>\n    <metadata key=\"nozzle_diameters\" value=\"0.4\"/>\n    <metadata key=\"timelapse_type\" value=\"0\"/>\n    <metadata key=\"prediction\" value=\"1459\"/>\n    <metadata key=\"weight\" value=\"8.84\"/>\n    <metadata key=\"first_layer_time\" value=\"128.293839\"/>\n    <metadata key=\"outside\" value=\"false\"/>\n    <metadata key=\"support_used\" value=\"false\"/>\n    <metadata key=\"label_object_enabled\" value=\"true\"/>\n    <metadata key=\"enable_filament_dynamic_map\" value=\"false\"/>\n    <metadata key=\"has_filament_switcher\" value=\"false\"/>\n    <metadata key=\"filament_maps\" value=\"1 1 1\"/>\n    <metadata key=\"limit_filament_maps\" value=\"0 0 0\"/>\n    <object identify_id=\"22\" name=\"band-B.stl_id_0_copy_0\" skipped=\"false\" />\n    <filament id=\"1\" tray_info_idx=\"OFJ3F2jm\" type=\"PLA\" color=\"#FFFFFF\" used_m=\"2.97\" used_g=\"8.84\" group_id=\"0\" nozzle_diameter=\"0.40\" volume_type=\"Standard\" used_for_object=\"true\" used_for_support=\"false\"/>\n    <warning msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  />\n    <nozzle id=\"0\" extruder_id=\"1\" nozzle_diameter=\"0.4\" volume_type=\"Standard\"/>\n    <layer_filament_lists>\n      <layer_filament_list filament_list=\"0\" layer_ranges=\"0 86\" />\n    </layer_filament_lists>\n  </plate>\n</config>\n"
+    "slice_info": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n  <header>\n    <header_item key=\"X-BBL-Client-Type\" value=\"slicer\"/>\n    <header_item key=\"X-BBL-Client-Version\" value=\"02.08.01.55\"/>\n    <header_item key=\"OrcaSlicer-Version\" value=\"2.5.2\"/>\n  </header>\n  <plate>\n    <metadata key=\"index\" value=\"1\"/>\n    <metadata key=\"extruder_type\" value=\"0\"/>\n    <metadata key=\"nozzle_volume_type\" value=\"0\"/>\n    <metadata key=\"printer_model_id\" value=\"\"/>\n    <metadata key=\"nozzle_diameters\" value=\"0.4\"/>\n    <metadata key=\"timelapse_type\" value=\"0\"/>\n    <metadata key=\"prediction\" value=\"2159\"/>\n    <metadata key=\"weight\" value=\"15.62\"/>\n    <metadata key=\"first_layer_time\" value=\"226.382431\"/>\n    <metadata key=\"outside\" value=\"false\"/>\n    <metadata key=\"support_used\" value=\"true\"/>\n    <metadata key=\"label_object_enabled\" value=\"true\"/>\n    <metadata key=\"enable_filament_dynamic_map\" value=\"false\"/>\n    <metadata key=\"has_filament_switcher\" value=\"false\"/>\n    <metadata key=\"filament_maps\" value=\"1 1 1\"/>\n    <metadata key=\"limit_filament_maps\" value=\"0 0 0\"/>\n    <object identify_id=\"22\" name=\"band-B.stl_id_0_copy_0\" skipped=\"false\" />\n    <filament id=\"1\" tray_info_idx=\"OFJ3F2jm\" type=\"PLA\" color=\"#FFFFFF\" used_m=\"5.24\" used_g=\"15.62\" group_id=\"0\" nozzle_diameter=\"0.40\" volume_type=\"Standard\" used_for_object=\"true\" used_for_support=\"true\"/>\n    <warning msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  />\n    <nozzle id=\"0\" extruder_id=\"1\" nozzle_diameter=\"0.4\" volume_type=\"Standard\"/>\n    <layer_filament_lists>\n      <layer_filament_list filament_list=\"0\" layer_ranges=\"0 149\" />\n    </layer_filament_lists>\n  </plate>\n</config>\n"
   },
   "dots-01": {
     "supported": false,

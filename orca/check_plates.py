@@ -65,7 +65,7 @@ def main(only=None):
         folder=ROOT/'out/checks/plates'/name;folder.mkdir(parents=True,exist_ok=True)
         for index,obj in enumerate(plate['objects']):
             r=run([sys.executable,str(SKILL/'printcheck.py'),str(project),'--material','PLA','--current-only','--top','1','--object',str(index+1)],folder/f'orientation-{index+1}.txt')
-            # Checker uses one-based object selection; masks must need no support.
+            # Checker is geometry-only: supported mask overhangs are expected.
             assert r.returncode==0,(name,index,r.stdout)
             assert not re.search(r'^\s*FAIL\b',r.stdout,re.M),(name,index,r.stdout)
         args=[sys.executable,str(SKILL/'printsettings.py'),'--material','PLA','--purpose','fit','--set','outer_wall_speed=40','--set','brim_type=no_brim']

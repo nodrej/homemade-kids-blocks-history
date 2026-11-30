@@ -1,0 +1,81 @@
+[
+  {
+    "variant": "A",
+    "orientation": "upside-down",
+    "seconds": 2798,
+    "grams": 16.07,
+    "extrusion_percent": {
+      "Custom": 0.25324,
+      "Skirt": 0.15097,
+      "Support": 17.8306,
+      "Inner wall": 15.09475,
+      "Outer wall": 30.62661,
+      "Bottom surface": 1.43365,
+      "Gap infill": 0.17771,
+      "Internal solid infill": 28.90103,
+      "Top surface": 2.10788,
+      "Support interface": 3.15769,
+      "Overhang wall": 0.26587
+    },
+    "project_sha256": "ffba7f302bff54483f397dfadcb69a1013455a47bfbdb8225ff9cc02775dfcd3"
+  },
+  {
+    "variant": "B",
+    "orientation": "upside-down",
+    "seconds": 2558,
+    "grams": 15.65,
+    "extrusion_percent": {
+      "Custom": 0.28424,
+      "Skirt": 0.16945,
+      "Support": 16.22932,
+      "Inner wall": 15.61855,
+      "Outer wall": 28.19254,
+      "Bottom surface": 1.54829,
+      "Gap infill": 0.19968,
+      "Internal solid infill": 31.58547,
+      "Top surface": 2.09445,
+      "Support interface": 3.73134,
+      "Overhang wall": 0.34666
+    },
+    "project_sha256": "3ad518043fcf339f3f79a62472804b9b875033a127063929c75b479b91d100da"
+  },
+  {
+    "variant": "A",
+    "orientation": "right-side-up",
+    "seconds": 3426,
+    "grams": 20.58,
+    "extrusion_percent": {
+      "Custom": 0.18512,
+      "Skirt": 0.1034,
+      "Support": 37.52539,
+      "Inner wall": 10.79959,
+      "Outer wall": 22.40419,
+      "Overhang wall": 0.3047,
+      "Support interface": 4.96954,
+      "Top surface": 1.73544,
+      "Bridge": 0.90118,
+      "Internal solid infill": 20.99736,
+      "Gap infill": 0.07408
+    },
+    "project_sha256": "9cdbcf70a6c3f63e05ca6a4c4ffb7eb004060ef7bdad917c09264e9c64b41e3c"
+  },
+  {
+    "variant": "B",
+    "orientation": "right-side-up",
+    "seconds": 3075,
+    "grams": 19.28,
+    "extrusion_percent": {
+      "Custom": 0.21181,
+      "Skirt": 0.11574,
+      "Support": 35.80965,
+      "Inner wall": 11.41373,
+      "Outer wall": 21.05775,
+      "Overhang wall": 0.28307,
+      "Support interface": 5.02349,
+      "Top surface": 1.66103,
+      "Bridge": 1.00736,
+      "Internal solid infill": 23.41638
+    },
+    "project_sha256": "16d469059acc30efbb6917d50022e1b7888565829c97cf9b1d752d5f3370b850"
+  }
+]

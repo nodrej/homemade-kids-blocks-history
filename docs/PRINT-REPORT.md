@@ -1,3 +1,53 @@
+# Edge-band mask v3 validation (supersedes prior band-mask reports)
+
+V3 preserves the owner's functional geometry: a 39.04 mm square solid plug,
+4 mm thick; a closed 50.6 mm inner-square skirt, 1.6 mm thick and 10 mm tall,
+whose mask edge sits 5.08 mm below the wood top; 3 mm roofs at Z=2.4..4.0;
+and straight 2.4 mm legs that clear wet side paint by 1 mm. A has 12 arms
+at 0 and +/-16 mm; B has 8 at +/-8 mm, per the manager's correction. Arms
+do not overlap across variants. Each mask is one closed solid, with its
+BAND A / BAND B skirt engraving and at least 1 mm wall remaining. Cap
+clearance stays 0.8 mm; band clearance is independently 0.7 mm.
+
+Independent exported-mesh sections check both sharp mask lines, plug
+thickness and dimensions, skirt opening/height, roofs, straight legs,
+arm counts and separation, connectedness, and actual engraved IDs.
+The masks-on-block render, STL plate silhouette, native thumbnail and
+actual native support-path preview were all viewed.
+
+Both orientations were checked with printcheck and real slices. Upside
+down keeps supports off the plug wood face and takes less time/material.
+It has zero printcheck failures, supported skirt spans, no bridge paths,
+and only shallow-label/skirt first-layer overhang paths. Right side up
+requires support beneath the plug wood face and has about twice the support.
+Full measurements and remaining removal/fit risks are in docs/PLATES.md.
+Geometry was never reshaped to remove support requirements.
+
+Plate 00 contains five A and four B masks with normal build-plate-only
+supports, three interface layers, 0.16 mm top gap and 0.3 mm XY separation.
+It slices to 6 h 33 min 14 sec / 142.35 g, with 17.47195% body support and
+3.45383% interface, zero bridges (including internal), and 0.29934%
+overhang-wall extrusion. Actual per-mask support starts on the bed and
+stops below the skirt; support avoids the plug wood face and skirt inner
+vertical face. Individual orientation and STL-slice evidence was refreshed.
+All caps retain their prior geometry, slices and support-free settings.
+
+The untouched native OrcaSlicer 2.5.2 GUI export from isolated X display :95
+passes the native audit: AD5X model ID, white PLA, T0 only (intended physical
+slot 1), ZIP CRC, G-code MD5, current thumbnails, all nine objects, estimates,
+actual extrusion-width bed bounds, support placement and empty connection
+fields. Every physical motion command matches the current CLI slice.
+The printer package is committed before the required final pytest run;
+the exact final verification output is provided in the worker handoff.
+
+No printer was contacted. Physical import, actual filament slot/material,
+paint sealing, fit and support removal remain untested. Inspect the skirt
+mask edge after support removal and trial both variants on a painted block.
+Reverting the v3 commit restores pre-v3 baseline 134392c. No shared backlog
+or .context files were changed. Older reports below are historical.
+
+---
+
 # Support-free band-mask v2 (supersedes the band-mask results below)
 
 The cancelled v1 mask is replaced by a 39.04 mm square solid plug, 4 mm thick,

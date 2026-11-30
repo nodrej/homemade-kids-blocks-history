@@ -1457,11 +1457,11 @@
   },
   "band-A": {
     "solids": 1,
-    "volume_mm3": 7167.078400000001
+    "volume_mm3": 10544.012405378748
   },
   "band-B": {
     "solids": 1,
-    "volume_mm3": 7167.0784
+    "volume_mm3": 10164.512180843916
   },
   "fit-test": {
     "solids": 6,

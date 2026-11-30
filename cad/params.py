@@ -15,8 +15,11 @@ COLLAR_HEIGHT_MM = 4.0
 
 BEVEL_MM = 0.4
 
-# Support-free edge-band masks (independent of cap skirt dimensions).
+# Edge-band masks (independent of cap skirt clearance).
 BAND_ARM_MM = 3.0
 BAND_LEG_MM = 2.4
 BAND_RELIEF_MM = 1.0
-BAND_OFFSETS = {'A': 9.0, 'B': 16.0}
+BAND_CLEARANCE_MM = 0.7
+BAND_PLUG_MM = 4.0
+BAND_SKIRT_HEIGHT_MM = 10.0
+BAND_OFFSETS = {'A': (-16.0, 0.0, 16.0), 'B': (-8.0, 8.0)}

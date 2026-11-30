@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Slice every STL separately, checking actual tool paths, including supports.
 
-Uses the same AD5X settings as the fit coupon. V2 masks use solid infill
-and supports OFF so no internal bridges close sparse infill.
+Uses the same AD5X settings as the fit coupon. V3 masks use solid infill and build-plate supports; caps stay support-free.
 CLI outputs here are CHECKS ONLY, never stock-firmware printer packages.
 """
 import json,os,subprocess,tempfile,zipfile,sys
@@ -15,9 +14,10 @@ from slicecheck import line_types
 def check(path):
     settings=json.loads((ROOT/'orca/ad5x-fit-settings.json').read_text())
     band=path.stem.startswith('band-')
-    settings.update({'enable_support':'0','support_type':'normal(auto)',
+    settings.update({'enable_support':'1' if band else '0','support_type':'normal(auto)',
                      'support_on_build_plate_only':'1','support_top_z_distance':'0.16',
-                     'support_interface_top_layers':'3'})
+                     'support_interface_top_layers':'3','support_threshold_angle':'40',
+                     'support_object_xy_distance':'0.3'})
     if band: settings.update(sparse_infill_density='100%', sparse_infill_pattern='rectilinear')
     with tempfile.TemporaryDirectory(prefix='stencil-slice-') as t:
         t=Path(t); config=t/'settings.json';config.write_text(json.dumps(settings))
@@ -32,12 +32,16 @@ def check(path):
             gc=z.read('Metadata/plate_1.gcode').decode()
             types=line_types(gc)
             total=sum(types.values())
-            return path.stem,{'supported':False,'extrusion_percent':{k:round(100*v/total,4) for k,v in types.items()},
+            return path.stem,{'supported':band,'extrusion_percent':{k:round(100*v/total,4) for k,v in types.items()},
                               'slice_info':z.read('Metadata/slice_info.config').decode()}
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--only-band',action='store_true');args=parser.parse_args()
+    paths=sorted((ROOT/'out/stl').glob('band-*.stl' if args.only_band else '*.stl'))
+    results=json.loads((ROOT/'out/checks/part-slices.json').read_text()) if args.only_band else {}
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results=dict(pool.map(check,sorted((ROOT/'out/stl').glob('*.stl'))))
+        results.update(pool.map(check,paths))
     (ROOT/'out/checks/part-slices.json').write_text(json.dumps(results,indent=2))
     errors={k:v for k,v in results.items() if 'error' in v}
     print(f'Sliced {len(results)} parts. Errors: {len(errors)}')
