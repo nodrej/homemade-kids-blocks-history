@@ -1,7 +1,7 @@
 [
   {
     "name": "00a-band-test",
-    "supports": true,
+    "supports": false,
     "objects": [
       {
         "id": "band",
@@ -12,17 +12,17 @@
         ],
         "local_bounds_mm": [
           [
-            -28.0,
-            -28.0,
+            -27.0,
+            -27.0,
             0.0
           ],
           [
-            28.0,
-            28.0,
-            19.079999923706055
+            27.0,
+            27.0,
+            7.199999809265137
           ]
         ],
-        "stl_sha256": "c3e1a583e304d1519dab71ae5ab0623e26becd57035d05570c303a192bc23153"
+        "stl_sha256": "f99f4fc293bc9c1fabac9d7bc4d242d6b229916313ddcb785018d702b035e54f"
       }
     ]
   },

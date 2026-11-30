@@ -19,4 +19,4 @@ if __name__=='__main__':
     with ThreadPoolExecutor(max_workers=4) as pool:
         results.update(pool.map(check,paths))
     (ROOT/'out/checks/orientation-status.json').write_text(json.dumps(results,indent=2))
-    print(f'Checked {len(results)} parts; {sum(v!=0 for v in results.values())} tool failures. V4 masks use build-plate supports.')
+    print(f'Checked {len(results)} parts; {sum(v!=0 for v in results.values())} tool failures. All caps are support-free.')

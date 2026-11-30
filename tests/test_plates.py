@@ -90,8 +90,8 @@ def test_support_settings_and_actual_slices():
     assert len(reports)==14
     for plate,report in zip(MANIFEST,reports):
         _,metadata,cfg=read_project(plate)
-        assert cfg['enable_support']==('1' if plate['name'].startswith('00') else '0')
-        assert plate['supports'] is plate['name'].startswith('00')
+        assert cfg['enable_support']=='0'
+        assert plate['supports'] is False
         assert cfg['curr_bed_type']=='Textured PEI Plate'
         assert cfg['filament_type']==['PLA'] and cfg['filament_colour']==['#FFFFFF']
         assert cfg['machine_start_gcode'].splitlines()[0]=='T0'
@@ -104,7 +104,7 @@ def test_support_settings_and_actual_slices():
         if plate['name'].startswith('00'):
             assert cfg['sparse_infill_density']=='100%'
             assert cfg['sparse_infill_pattern']=='rectilinear'
-            assert all(paths.get('Support',{}).get('segments',0)>0 and paths.get('Support interface',{}).get('segments',0)>0 for paths in report['per_object_special_paths'].values())
+            assert all(not any(v.get(k,{}).get('segments',0) for k in ('Support','Support interface')) for v in report['per_object_special_paths'].values())
         shares=report['extrusion_percent']
         assert not any(shares.get(k,0) for k in ('Bridge','Internal Bridge'))
         if not plate['supports']:
@@ -127,7 +127,7 @@ def test_native_packages_and_audit_provenance():
         assert hashlib.sha256(path.read_bytes()).hexdigest()==report['package_sha256']
         assert report['native_motion_matches_current_checked_stls'] is True
         assert not any(report['extrusion_percent'].get(k,0) for k in ('Bridge','Internal Bridge'))
-        assert report['extrusion_percent']['Support']>0 and report['extrusion_percent']['Support interface']>0
+        assert not any(report['extrusion_percent'].get(k,0) for k in ('Support','Support interface','Support transition'))
         assert report['printer_model_id']=='Flashforge-AD5X'
         assert report['tools']==[0] and report['physical_slot_intended']==1
         assert report['physical_slot_verified'] is False and report['printer_import_tested'] is False

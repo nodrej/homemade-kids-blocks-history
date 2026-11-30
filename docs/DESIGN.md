@@ -59,10 +59,11 @@ Owner decision 2026-11-29: animals and food are painted **freehand**, not stenci
 - The outer **1/5" (5.08 mm)** of every face is painted in the kid's color (owner 2026-11-29,
   parameter `BAND_MM`). The band wraps around each of the 12 cube edges. The face inside the band
   (about 39 mm square) stays white; designs use a 35 mm area (`DESIGN_MM`) so a white margin remains.
+- Paint ONE FACE AT A TIME with the flat band cap. Let it dry before turning the block.
 - Order: whole block white, let it dry, then the bands, then the face designs.
 
 ## Stencils (3D printed)
-- Stencil set: 26 uppercase, 26 lowercase, numbers 1-26, dots 1-26, band masks A and B (106 parts).
+- Stencil set: 26 uppercase, 26 lowercase, numbers 1-26, dots 1-26, one band cap and a fit-test plate (106 outputs).
 - **Cap stencils:** each stencil is a thin plate with a short skirt that slips over the block, so the
   design lands centered and square with no measuring or tape. A stencil is reused for all 3 sets.
 - **Letters and numbers with holes** (A B D O P Q R a b d e g o p q 0 4 6 8 9, etc.) use a
@@ -72,8 +73,13 @@ Owner decision 2026-11-29: animals and food are painted **freehand**, not stenci
   blocks; extra room for the white coat and band paint). Bridges stay 1.6 mm (owner: sturdier is
   better; the gaps get painted over by hand after the stencil comes off).
 - Kid-friendly letterforms: single-story "a" and "g" (school print style).
-- **Band mask:** covers the center of the face and leaves the outer band (plus the top strip of
-  the side faces) open so the paint wraps the edge.
+- **Band cap:** uses the same 1.2 mm plate, 6 mm skirt, 1.6 mm wall, 0.8 mm per-side
+  clearance and engraved BAND label as other caps. Four centered 4.0 mm bridges hold the
+  covered center; touch up those four gaps by hand. Openings run from 19.52 mm to 25.4 mm
+  from the center, extending to the rim so paint reaches the wood edge. The inner paint
+  edge has the standard 0.4 mm bevel; outer and bridge boundaries stay straight, preserving
+  the full 1.6 mm rim wall and 4 mm bridges. Print plate-down with no supports. The old
+  3D edge mask is retired; git history retains it.
 - Printer: Flashforge AD5X, 0.4 mm nozzle. Every part goes through the `fdm-print-design` check
   before it is called ready to print.
 

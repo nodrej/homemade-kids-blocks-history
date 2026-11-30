@@ -15,11 +15,5 @@ COLLAR_HEIGHT_MM = 4.0
 
 BEVEL_MM = 0.4
 
-# Edge-band masks (independent of cap skirt clearance).
-BAND_ARM_MM = 3.0
-BAND_LEG_MM = 2.4
-BAND_RELIEF_MM = 1.0
-BAND_CLEARANCE_MM = 0.7
-BAND_PLUG_MM = 4.0
-BAND_SKIRT_HEIGHT_MM = 10.0
-BAND_OFFSETS = (0.0,)  # one centered connector per side
+# One-face band cap bridges remain 4 mm throughout the plate.
+BAND_BRIDGE_MM = 4.0

@@ -114,7 +114,7 @@ def main(only=None):
         if only and name != only:
             all_records.append(previous[name])
             continue
-        cfg = dict(settings, enable_support='1' if name.startswith('00') else '0')
+        cfg = dict(settings, enable_support='0')
         if name.startswith('00'):
             cfg.update(sparse_infill_density='100%', sparse_infill_pattern='rectilinear')
         changed = 'enable_support;outer_wall_speed;brim_type;brim_width;skirt_loops;skirt_distance;support_type;support_on_build_plate_only;support_top_z_distance;support_interface_top_layers;support_threshold_angle;support_object_xy_distance;support_style;support_interface_spacing;support_base_pattern;support_base_pattern_spacing;support_expansion'

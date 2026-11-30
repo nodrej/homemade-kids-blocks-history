@@ -123,14 +123,25 @@ def wall_label(model, text, outer, center_z, height=3.6):
     return model.cut(tool)
 
 
-def beveled_plate(cuts):
+def beveled_plate(cuts, expanded=None):
     """Build a planar bevel shell with constrained triangles at acute corners.
 
     Both boundary profiles are exact offsets. No kernel loft correspondence or
     tiny-edge chamfer heuristics can silently distort a glyph.
     """
+    if expanded is not None:
+        # Band openings have matching six-corner profiles; loft each cutter
+        # explicitly so shared straight boundaries stay vertical to the bed.
+        plate = solid_from_plan(cap_plan(GeometryCollection()), p.PLATE_MM)
+        for top, bottom in zip(polygons(cuts), polygons(expanded)):
+            lower = b.Face(b.Wire.make_polygon([(x,y,0) for x,y in bottom.exterior.coords]))
+            upper = b.Face(b.Wire.make_polygon([(x,y,p.BEVEL_MM) for x,y in top.exterior.coords]))
+            cutter = b.loft([lower,upper], ruled=True).fuse(solid_from_plan(top,p.PLATE_MM,p.BEVEL_MM))
+            plate = plate.cut(cutter)
+        return plate
     from shapely import constrained_delaunay_triangles
-    expanded = cuts.buffer(p.BEVEL_MM,join_style='mitre')
+    if expanded is None:
+        expanded = cuts.buffer(p.BEVEL_MM,join_style='mitre')
     faces=[]
     def face(points):
         faces.append(b.Face(b.Wire.make_polygon(points)))
@@ -153,7 +164,7 @@ def beveled_plate(cuts):
     return b.Solid(b.Shell(faces)).fix()
 
 
-def make_cap(cuts, label=None):
+def make_cap(cuts, label=None, expanded=None):
     # The cavity opens up on the printer. Flip around Y to place on wood;
     # mirroring here makes the painted letters read correctly from outside.
     cuts=affinity.scale(cuts,xfact=-1,yfact=1,origin=(0,0))
@@ -161,7 +172,9 @@ def make_cap(cuts, label=None):
     outer = inner+p.WALL_MM
     ring = box(-outer,-outer,outer,outer).difference(box(-inner,-inner,inner,inner))
     # Flat plate on bed; the socket opens upward. Flip it over to paint.
-    plate = beveled_plate(cuts)
+    if expanded is not None:
+        expanded=affinity.scale(expanded,xfact=-1,yfact=1,origin=(0,0))
+    plate = beveled_plate(cuts, expanded)
     model = plate.fuse(solid_from_plan(ring, p.SKIRT_MM, p.PLATE_MM))
     return wall_label(model, label, outer, p.PLATE_MM+p.SKIRT_MM/2) if label else model
 
