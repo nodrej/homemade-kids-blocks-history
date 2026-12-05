@@ -1,7 +1,8 @@
 # 🧱 Homemade Alphabet Blocks
 
-Hand-painted 2" wooden alphabet blocks for three kids, made with **3D-printed paint stencils**.
+Hand-painted 2" wooden alphabet blocks, made with **3D-printed paint stencils**.
 Every letter, number and counting-dot face is stenciled; the animals and foods are painted freehand.
+Print the stencils once and paint as many sets as you like.
 
 ![The finished A block from three sides](docs/readme/finished-block-A.jpg)
 
@@ -13,13 +14,24 @@ Every letter, number and counting-dot face is stenciled; the animals and foods a
 
 | Item | Details |
 |---|---|
-| **Blocks** | 78 painted (3 sets of A–Z, one set per kid) from 84 blanks |
-| **Block size** | 49.2 mm (sold as 2", measured 1 15/16") |
+| **Blocks** | 26 per set (A–Z); the stencils are reusable, so make as many sets as you want |
+| **Block size** | 49.2 mm (sold as 2", measured 1 15/16"). [Where to get them](#-getting-the-blocks) |
 | **Faces per block** | Uppercase · Lowercase · Number · Dots · Animal · Food |
-| **Colors** | White base, one color per kid for the border and the designs |
+| **Colors** | White base plus one accent color for the border and designs (a different color per set keeps sets apart) |
 | **Stencils** | 104 letter / number / dot stencils + 18 border stencils |
 | **Font** | [Fredoka](https://fonts.google.com/specimen/Fredoka) SemiBold (SIL Open Font License) |
-| **Printer** | Flashforge AD5X, white PLA, no supports |
+| **Printer** | Any FDM printer, PLA, no supports (ready-made files for the Flashforge AD5X) |
+
+---
+
+## 🪵 Getting the blocks
+
+The blocks used here are plain, unfinished 2" hardwood cubes:
+**[wooden blocks on Amazon](https://a.co/d/0gONm27T)**, or cut your own.
+
+Blocks sold as 2" are often a little smaller. These measure **1 15/16" (49.2 mm)**, and the
+stencils are sized for exactly that. If yours are different, measure one with calipers and change
+`BLOCK_MM` in [`cad/params.py`](cad/params.py) (see "Make it your own" below).
 
 ---
 
@@ -133,7 +145,7 @@ OrcaSlicer projects sit next to them. Details: [`docs/PLATES.md`](docs/PLATES.md
 ## 🎨 Painting order
 
 1. Paint every block white and let it dry fully.
-2. **Borders:** border stencil on, dab the kid's color, one face at a time. Let each face dry before turning the block.
+2. **Borders:** border stencil on, dab the accent color, one face at a time. Let each face dry before turning the block.
 3. **Letters, numbers, dots:** matching stencil on, dab with a stencil brush and very little paint.
 4. Touch up the bridge gaps by hand, and outline in black if you like.
 5. Paint the animal and food freehand (reference shapes in [`art/`](art/)).
@@ -141,23 +153,37 @@ OrcaSlicer projects sit next to them. Details: [`docs/PLATES.md`](docs/PLATES.md
 
 ---
 
-## 🛠️ Rebuilding the stencils
+## 🛠️ Make it your own
 
-Everything is generated from [`cad/params.py`](cad/params.py) (block size, fit, border width, font, bridges).
+Everything is generated from [`cad/params.py`](cad/params.py): block size, fit, border width,
+bridges and the design area. The font is set in [`cad/geometry.py`](cad/geometry.py).
 
 ```sh
-~/.venvs/cad/bin/python build.py            # rebuild every STL and preview
-~/.venvs/cad/bin/python -m pytest -q tests  # dimensional and printability checks
-~/.venvs/cad/bin/python orca/build_plates.py  # rebuild the plate projects
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+
+python build.py              # rebuild every stencil STL and preview
+python -m pytest -q tests    # dimension and printability checks
+python orca/build_plates.py  # rebuild the OrcaSlicer plate projects (needs OrcaSlicer)
 ```
+
+Different blocks? Print the fit test first ([`orca/fit-test.gcode.3mf`](orca/fit-test.gcode.3mf),
+or slice `orca/fit-test.3mf` for your printer) on a white-painted block, then set `CLEARANCE_MM`.
+Full details: [`docs/TECHNICAL.md`](docs/TECHNICAL.md).
 
 | Folder | What's inside |
 |---|---|
 | `cad/` | Stencil geometry (letters, numbers, dots, border, rim labels) |
-| `out/stl/` | One STL per stencil |
-| `plates/` | Plate projects and printer-ready `.gcode.3mf` files |
-| `docs/` | Design decisions, plate report, printable checklist, technical notes |
+| `out/stl/` | One STL per stencil, ready to slice |
+| `plates/` | Plate projects and printer-ready AD5X files |
+| `docs/` | Design notes, plate details, printable checklist, technical notes |
 | `art/` | Reference drawings for the freehand animals and foods |
 | `fonts/` | Fredoka (stencils) and Andika (labels), with their licenses |
 
-Design decisions: [`docs/DESIGN.md`](docs/DESIGN.md) · Technical notes: [`docs/TECHNICAL.md`](docs/TECHNICAL.md)
+---
+
+## 📜 License
+
+Code is [MIT](LICENSE). Stencil models, drawings, photos and docs are
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use and remix them freely, just give credit.
+Fonts keep their own [SIL Open Font License](fonts/OFL-Fredoka.txt). See [`LICENSE`](LICENSE).

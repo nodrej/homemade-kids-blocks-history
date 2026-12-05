@@ -1,18 +1,11 @@
-# Silhouette sources
+# Artwork sources
 
-All 52 shapes are **drawn** for this project. The editable original construction
-is in `tools/draw_art.py`: hand-placed outlines, ellipses, and rounded centerlines
-are united into filled polygons; interior details are subtracted. No downloaded,
-traced, font, emoji, stock, or other third-party artwork is included. There are
-no third-party artwork licenses to carry forward. Intended use: JT's personal
-alphabet-block stencil project.
+All 52 shapes are original drawings made for this project. The editable source is
+`tools/draw_art.py`: hand-placed outlines, ellipses and rounded centerlines are united
+into filled polygons, and interior details are subtracted. No downloaded, traced, font,
+emoji, stock or other third-party artwork is included.
 
-Repair round 1 redraws animals B, D, F, H, I, L, N, P, R, U, Y and food C, G,
-Q, R, U with original hand-placed geometry in the same source script. All
-sixteen replacements remain **drawn**; no external reference assets or new
-licenses were introduced. Other SVG artwork is unchanged from `641d767`.
-
-| File | Approved word | Source / license |
+| File | Word | Source / license |
 |---|---|---|
 | animals/A.svg | Alligator | drawn |
 | animals/B.svg | Bear | drawn |
@@ -68,5 +61,5 @@ licenses were introduced. Other SVG artwork is unchanged from `641d767`.
 | food/Z.svg | Zucchini | drawn |
 
 The Twix entry is an unbranded pair of chocolate fingers, with no wrapper,
-lettering, or logo. Labels in `preview.png` identify the approved vocabulary;
+lettering, or logo. Labels in `preview.png` identify each word;
 they are not part of any stencil SVG.

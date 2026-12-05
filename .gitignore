@@ -22,3 +22,8 @@ out/checks/plates/gui-data/
 out/checks/plates/*/check-sliced.3mf
 out/checks/plates/*/plate_*.gcode
 out/checks/plates/gui*.png
+.fdm-tools
+.venv/
+orca.yaml
+.orca/
+.worktreeinclude

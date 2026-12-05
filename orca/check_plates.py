@@ -4,16 +4,20 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import os as _os
+FDM_TOOLS = Path(_os.environ.get('FDM_TOOLS', Path(__file__).resolve().parent.parent/'.fdm-tools'))
+ORCA = _os.environ.get('ORCA_SLICER', 'orca-slicer')
+
 import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = Path.home()/'homelab/agent-skills/fdm-print-design/scripts'
+SKILL = FDM_TOOLS
 spec = importlib.util.spec_from_file_location('slicecheck', SKILL/'slicecheck.py')
 sc = importlib.util.module_from_spec(spec); spec.loader.exec_module(sc)
-ENV = dict(os.environ, ORCA_SLICER='/usr/bin/orca-slicer'); ENV.pop('APPDIR',None)
+ENV = dict(os.environ, ORCA_SLICER=ORCA); ENV.pop('APPDIR',None)
 
 def run(args, log):
     r = subprocess.run(args,env=ENV,text=True,capture_output=True,cwd=ROOT)
@@ -77,7 +81,7 @@ def main(only=None):
         assert r.returncode in (0,1),r.stdout
         assert 'slice FAILED' not in r.stdout,r.stdout
         slicecheck_returncode=r.returncode
-        r=run(['/usr/bin/orca-slicer','--slice','0','--outputdir',str(folder),'--export-3mf','check-sliced.3mf',str(project)],folder/'slice.log')
+        r=run([ORCA,'--slice','0','--outputdir',str(folder),'--export-3mf','check-sliced.3mf',str(project)],folder/'slice.log')
         sliced=folder/'check-sliced.3mf';assert sliced.exists(),r.stdout[-2000:]
         with zipfile.ZipFile(sliced) as z:
             gc=z.read('Metadata/plate_1.gcode').decode()

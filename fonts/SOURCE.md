@@ -1,12 +1,11 @@
-Andika Regular, SIL Open Font License 1.1.
+# Fonts
 
-Source: https://github.com/google/fonts/tree/main/ofl/andika
+Both fonts are under the SIL Open Font License 1.1 and come from the official Google Fonts repository.
 
-Downloaded Andika-Regular.ttf and OFL.txt directly from that directory.
-No downloaded code was executed. Default cmap uses a.SngStory and g.SngBowl.
-
-## Fredoka SemiBold (stencil font since 2026-11-29, owner's pick)
+## Fredoka SemiBold (stencil letters and numbers)
 Source: https://github.com/google/fonts/tree/main/ofl/fredoka (variable font `Fredoka[wdth,wght].ttf`),
-SIL Open Font License 1.1 (`OFL-Fredoka.txt`). `Fredoka-SemiBold.ttf` is a static instance made with
-fontTools `instancer` at wght=600, wdth=100. No downloaded code was executed. Andika is kept for
-preview captions only.
+license in `OFL-Fredoka.txt`. `Fredoka-SemiBold.ttf` is a static instance made with fontTools
+`instancer` at wght=600, wdth=100.
+
+## Andika Regular (preview captions and fit-test labels)
+Source: https://github.com/google/fonts/tree/main/ofl/andika, license in `OFL.txt`.

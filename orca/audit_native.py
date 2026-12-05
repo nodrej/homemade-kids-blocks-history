@@ -2,8 +2,12 @@
 """Read-only validation of the untouched native AD5X package."""
 import hashlib,importlib.util,json,re,sys,zipfile
 from pathlib import Path
+import os as _os
+FDM_TOOLS = Path(_os.environ.get('FDM_TOOLS', Path(__file__).resolve().parent.parent/'.fdm-tools'))
+ORCA = _os.environ.get('ORCA_SLICER', 'orca-slicer')
+
 ROOT=Path(__file__).resolve().parent.parent
-SKILL=Path.home()/'homelab/agent-skills/fdm-print-design/scripts/slicecheck.py'
+SKILL=FDM_TOOLS/'slicecheck.py'
 spec=importlib.util.spec_from_file_location('slicecheck',SKILL)
 checker=importlib.util.module_from_spec(spec);spec.loader.exec_module(checker)
 

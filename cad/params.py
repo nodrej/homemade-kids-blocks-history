@@ -1,7 +1,7 @@
 """All dimensions in mm. Clearance is PER SIDE. Rebuild after editing."""
 BLOCK_MM = 49.2
-CLEARANCE_MM = 0.8  # owner fit test 2026-11-29: 0.6 snug on bare blocks; +paint
-BAND_MM = 5.08  # owner 2026-11-29: 1/5" band at every edge
+CLEARANCE_MM = 0.8  # per side; from the fit test (0.6 was snug on bare wood, plus room for paint)
+BAND_MM = 5.08  # 1/5" colored border at every edge
 MIN_WEB_MM = 1.0
 BRIDGE_MM = 1.6
 DESIGN_MM = 35.0  # white center is 49.2-2*5.08=39 mm; ~2 mm white margin

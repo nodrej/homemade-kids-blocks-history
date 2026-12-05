@@ -6,11 +6,15 @@ sliced file; the native export must remain untouched for the stock printer.
 """
 import os,subprocess,json,zipfile
 from pathlib import Path
+import os as _os
+FDM_TOOLS = Path(_os.environ.get('FDM_TOOLS', Path(__file__).resolve().parent.parent/'.fdm-tools'))
+ORCA = _os.environ.get('ORCA_SLICER', 'orca-slicer')
+
 ROOT=Path(__file__).resolve().parent.parent
 
 def main():
     env=dict(os.environ); env.pop('APPDIR',None)
-    cmd=['/usr/bin/orca-slicer','--load-settings',str(ROOT/'orca/ad5x-fit-settings.json'),
+    cmd=[ORCA,'--load-settings',str(ROOT/'orca/ad5x-fit-settings.json'),
          '--export-3mf',str(ROOT/'orca/fit-test.3mf'),str(ROOT/'out/stl/fit-test.stl')]
     result=subprocess.run(cmd,env=env,capture_output=True,text=True)
     (ROOT/'out/checks/fit-assemble.log').write_text(result.stdout+result.stderr)

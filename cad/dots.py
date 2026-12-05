@@ -7,7 +7,7 @@ PATTERNS = {1:[(0,0)], 2:[(-1,1),(1,-1)], 3:[(-1,1),(0,0),(1,-1)],
             4:[(-1,1),(1,1),(-1,-1),(1,-1)],
             5:[(-1,1),(1,1),(0,0),(-1,-1),(1,-1)]}
 
-TENS_FROM = 1    # owner 2026-11-29: all 26 use rows of five paired into tens
+TENS_FROM = 1    # all counts use rows of five, paired into tens
 TENS_GAP_MM = 4.0
 
 def tens_layout(n):

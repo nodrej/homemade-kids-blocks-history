@@ -6,9 +6,13 @@ CLI outputs here are CHECKS ONLY, never stock-firmware printer packages.
 """
 import json,os,subprocess,tempfile,zipfile,sys
 from pathlib import Path
+import os as _os
+FDM_TOOLS = Path(_os.environ.get('FDM_TOOLS', Path(__file__).resolve().parent.parent/'.fdm-tools'))
+ORCA = _os.environ.get('ORCA_SLICER', 'orca-slicer')
+
 from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parent.parent
-sys.path.insert(0,str(Path.home()/'homelab/agent-skills/fdm-print-design/scripts'))
+sys.path.insert(0,str(FDM_TOOLS))
 from slicecheck import line_types
 
 def check(path):
@@ -24,7 +28,7 @@ def check(path):
     with tempfile.TemporaryDirectory(prefix='stencil-slice-') as t:
         t=Path(t); config=t/'settings.json';config.write_text(json.dumps(settings))
         env=dict(os.environ);env.pop('APPDIR',None)
-        cmd=['/usr/bin/orca-slicer','--load-settings',str(config),'--slice','0',
+        cmd=[ORCA,'--load-settings',str(config),'--slice','0',
              '--outputdir',str(t),'--export-3mf','sliced.3mf',str(path)]
         r=subprocess.run(cmd,capture_output=True,text=True,env=env)
         sliced=t/'sliced.3mf'

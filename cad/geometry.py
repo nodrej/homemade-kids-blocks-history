@@ -10,7 +10,7 @@ import build123d as b
 from . import params as p
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT = ROOT / 'fonts/Fredoka-SemiBold.ttf'  # owner pick 2026-11-29
+FONT = ROOT / 'fonts/Fredoka-SemiBold.ttf'  # stencil font; any thick TTF works
 
 def polygons(shape):
     if shape.is_empty:
@@ -111,7 +111,7 @@ def wall_label(model, text, outer, center_z, height=3.6):
     shape = centered(raw_text(text))
     factor = height/(shape.bounds[3]-shape.bounds[1])
     shape = affinity.scale(shape, factor, factor, origin=(0,0)).buffer(0.16)
-    # Owner 2026-11-29: read right way up while the stencil sits on the block.
+    # The label reads right way up while the stencil sits on the block.
     # The part is flipped about Y after printing (x and z both negate), and the
     # X-axis rotation below maps text-right to +x, which reads leftward from +Y.
     # A vertical mirror is the transform that reads correctly in use (verified
@@ -187,6 +187,6 @@ def svg_stencil(path):
     """Future animal/food SVG hook. SVG must be closed, mm-sized, centered art.
 
     Import with build123d, tessellate the wires, then use the same bridge logic
-    as lettering. Deliberately not auto-built until the owner approves the art.
+    as lettering. Not part of the default build: the animals and foods are painted freehand.
     """
     return b.import_svg(str(path))

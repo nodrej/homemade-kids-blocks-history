@@ -2,9 +2,13 @@
 """Check the supplied plate-down orientation of every export; save inspectable logs."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import os as _os
+FDM_TOOLS = Path(_os.environ.get('FDM_TOOLS', Path(__file__).resolve().parent.parent/'.fdm-tools'))
+ORCA = _os.environ.get('ORCA_SLICER', 'orca-slicer')
+
 import subprocess,json
 ROOT=Path(__file__).resolve().parent.parent
-CHECK=Path.home()/'homelab/agent-skills/fdm-print-design/scripts/printcheck.py'
+CHECK=FDM_TOOLS/'printcheck.py'
 
 def check(path):
     result=subprocess.run(['python3',str(CHECK),str(path),'--material','PLA','--current-only','--top','1'],capture_output=True,text=True)

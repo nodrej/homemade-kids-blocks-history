@@ -1,60 +1,35 @@
-# AD5X stencil plates
+# Print plates
 
-Paint one face at a time; touch up the four 4 mm bridge gaps after removing the cap.
-The band cap has the same plate-down orientation and socket as the letter caps.
-The retired 3D edge mask and its support evidence remain available in git history.
+Ready-made plates for a **Flashforge AD5X** (220 mm bed, 0.4 mm nozzle, PLA, textured PEI).
+Each stencil is about 54 mm square, so nine fit on a plate. Everything prints plate-down,
+exactly as exported, with **no supports and no bridges**.
 
-| Plate | Contents | Time | PLA grams | Supports | Bridge paths |
-|---|---|---|---|---|---|
-| 00a-band-test | 1 band cap, centered | 16m 39s | 5.15 | 0 | 0 |
-| 00-band-masks | 9 band caps, 3 × 3 | 2h 22m 35s | 45.79 | 0 | 0 |
+| Plate | What's on it |
+|---|---|
+| `00a-band-test` | One border stencil (quick fit check, about 17 minutes) |
+| `00-band-masks` | Nine border stencils |
+| `01`-`03` | Uppercase A-I, J-R, S-Z |
+| `04`-`06` | Lowercase a-i, j-r, s-z |
+| `07`-`09` | Numbers 1-9, 10-18, 19-26 |
+| `10`-`12` | Dots 1-9, 10-18, 19-26 |
 
-All 12 letter/number/dot plates also have untouched native printer packages.
-Their editable projects, current STLs, orientations and plate layouts are unchanged.
-Native export times, grams and hashes are listed below; per-object slice evidence
-remains in `out/checks/plates/summary.json`.
+Stencils on each plate run left to right, back row to front row. Eight-stencil plates leave
+the front-right spot empty.
 
-Native `.gcode.3mf` files use installed OrcaSlicer 2.5.2 GUI **Export plate sliced file**
-on isolated X display :96, with a sanitized data directory. Archives are untouched.
-Audits check CRC, embedded G-code MD5, AD5X model ID, PLA, explicit T0 only,
-object inventory, thumbnails, bed bounds, no supports or bridges, and matching
-physical motions against the CLI slices bound to current STL hashes.
-Both package settings and the exported G-code confirm white PLA, 210 °C nozzle
-(215 °C first layer), 60 °C bed and Textured PEI Plate. No PETG substitution is used.
+## Files
 
-For repeat exports, initialize the isolated GUI with the installed **Flashforge
-AD5X** printer from Printer Selection, then reopen the unchanged source project.
-Installing the printer can replace the loaded process and filament defaults;
-reopen the original project before slicing. A missing printer profile produces
-an empty native model ID, which the audit rejects. Do not save altered GUI
-defaults back into the source project.
+- `plates/NAME.gcode.3mf`: printer-ready AD5X file with thumbnail and time/filament estimate.
+  It is set up for white PLA on tool 0 (filament slot 1). Check which filament is loaded before printing.
+- `plates/NAME.3mf`: editable OrcaSlicer project. **Using another printer?** Open this,
+  switch to your printer profile, and slice. The settings below carry over.
+- `plates/manifest.json`: which stencil sits where on each plate.
 
-On the 1440 × 1000 display :96, open each original project, confirm its title,
-slice, choose **Export plate sliced file** and save to `plates/NAME.gcode.3mf`.
-Wait for the native save dialog before entering the full output path. Audit each
-file with `python orca/audit_plates.py --only NAME` before committing it.
-The audit requires the current CLI comparison from `orca/check_plates.py --only NAME`.
+## Settings used
 
-T0 targets physical filament slot 1. Actual loaded slot and printer import are
-unverified because this task does not contact the printer. Preview color does not
-verify loaded filament. Reopen changed projects in OrcaSlicer before using them.
+0.16 mm layers (0.20 mm first layer), three walls, 210 °C nozzle (215 °C first layer), 60 °C bed,
+40 mm/s outer walls for clean stencil edges, one skirt, no brim, supports off.
 
-Previews: `out/preview/plates/band-on-block.png`, `00a-band-test.png`,
-`00-band-masks.png`, all 14 `*-native.png` files, and `caps-native-contact.png`.
-The native PNGs are extracted unchanged from each package.
-
-Rebuild: `build.py --only band`, `orca/build_plates.py --only NAME`,
-`orca/check_plates.py --only NAME`, `orca/check_parts.py --only-band`,
-`orca/slice_parts.py --only-band`; then repeat native GUI exports,
-`orca/audit_plates.py`, and `orca/render_band.py` before running the tests.
-
-Rollback: restore the baseline git revision b899265 or revert the band-face commits.
-A read-only baseline archive is also in ignored `out/checks/tmp/backup-band-face/`.
-Shared backlog and .context are outside this worker's allowed write scope.
-To undo only the cap exports, revert the cap-export commits after `a3b530b`.
-The source projects, STLs and layouts require no rollback because they are unchanged.
-
-Native package inventory (all use PLA / T0, zero supports and bridge paths):
+## Times and filament
 
 | Native package | Objects | Time | PLA grams | SHA-256 |
 |---|---:|---|---:|---|
@@ -72,3 +47,9 @@ Native package inventory (all use PLA / T0, zero supports and bridge paths):
 | 10-dots-01-09.gcode.3mf | 9 | 2h 38m 33s | 56.98 | `7038c3f56ed46af57706dab3402dee4f47c8a012e1dd9a27e26adc57e87cb568` |
 | 11-dots-10-18.gcode.3mf | 9 | 2h 58m 53s | 54.11 | `baabfc82040c896f6fccda31f5d5921529d6d10ee97790b16dd0eb69f0e240e7` |
 | 12-dots-19-26.gcode.3mf | 8 | 2h 53m 10s | 47.32 | `e3d5f67022f0e6e6715701ec958741da04e2ad87fe4c93d451964416cfe85456` |
+
+## Rebuilding
+
+After changing `cad/params.py`, run `python build.py`, then `python orca/build_plates.py` to
+rebuild the editable projects. Open each project in OrcaSlicer, slice it, and use
+**Export plate sliced file** to make a new printer-ready `.gcode.3mf`.
